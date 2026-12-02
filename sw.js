@@ -1,7 +1,7 @@
 // Offline: najpierw sieć (świeże rozpiski i aplikacja), a bez sieci ostatnia wersja z cache.
-const C = 'trening-v103';
+const C = 'trening-v104';
 const SHELL = ['./', 'index.html', 'strings.js', 'exercises.js', 'logic.js', 'moves.js', 'manifest.webmanifest', 'icons/icon-192px.png', 'icons/icon-512px.png', 'icons/badge-96.png',
-  'fonts/quicksand-latin.woff2', 'fonts/quicksand-latin-ext.woff2'];
+  'fonts/inter-tight-300.woff', 'fonts/inter-tight-400.woff', 'fonts/inter-tight-500.woff', 'fonts/inter-tight-600.woff', 'fonts/inter-tight-700.woff'];
 // Sieć zawsze z pytaniem do serwera o aktualną wersję. Bez tego przeglądarka przez 10 minut oddaje pliki z własnej pamięci
 // i po aktualizacji nowy index.html trafia na stary moves.js (karta ćwiczenia i trening się wtedy nie otwierają).
 const FRESH = { cache: 'no-cache' };

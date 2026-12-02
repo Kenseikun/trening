@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3F4A46">
+<meta name="theme-color" content="#E3E9EC">
 <title>Trening</title>
 <script>
 // Od 14.10.2026 aplikacja jest pod treningapp.com/aplikacja: stary adres przekierowuje tam od razu (z ?apk= i #kod=, żeby działały
@@ -13,182 +13,176 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192px.png">
 <link rel="apple-touch-icon" href="icons/icon-192px.png">
-<link rel="preload" href="fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-400.woff" as="font" type="font/woff" crossorigin>
 <style>
-  @font-face { font-family: 'Quicksand'; font-weight: 300 700; font-display: swap; src: url(fonts/quicksand-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: 'Quicksand'; font-weight: 300 700; font-display: swap; src: url(fonts/quicksand-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  /* Inter Tight (licencja OFL, fonts/OFL-inter-tight.txt) z własnego serwera, bez CDN. */
+  @font-face { font-family: 'Inter Tight'; font-weight: 300; font-display: swap; src: url(fonts/inter-tight-300.woff) format('woff') }
+  @font-face { font-family: 'Inter Tight'; font-weight: 400; font-display: swap; src: url(fonts/inter-tight-400.woff) format('woff') }
+  @font-face { font-family: 'Inter Tight'; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500.woff) format('woff') }
+  @font-face { font-family: 'Inter Tight'; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-600.woff) format('woff') }
+  @font-face { font-family: 'Inter Tight'; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-700.woff) format('woff') }
 
-  /* Ogród deszczu: czerwony deszcz = wysiłek i pracujące mięśnie, niebieski = regeneracja, jasne kropki = zrobione serie. */
+  /* Wygląd „jasna 2” (od 2.12.2026, decyzja właściciela): tło #E3E9EC wszędzie, białe karty, czerwień #C2412F tylko dla głównej akcji
+     i „zrobione”, czerwień mięśni #FF6B6B, niebieski = trener i przerwa. Animacje ćwiczeń wprost na tle, bez ramek.
+     Wzór i zasady: modele ekranów nowy-wyglad-2026-12 (lokalnie, poza repo). */
   :root {
-    --ground: #3F4A46; --deep: #333C39; --ink: #0F1113; --cream: #E7E8E2; --stone: #CDD1CE; --moss: #8DA38D;
-    --blue: #6AA7FF; --red: #FF6B6B; --red-txt: #FF9A9A; /* czerwony tekst (błędy, braki): 4,5:1 na tle, czytelny w słońcu */ --gear: #9DB89A; --panel: #37413D; --line: rgba(231,232,226,.2); --line-strong: rgba(231,232,226,.5);
-    --font: 'Quicksand', system-ui, sans-serif; --ease: cubic-bezier(.22,.8,.2,1);
-    color-scheme: dark;
+    --bg: #E3E9EC; --card: #fff; --ink: #121718; --ink2: #58656B; --ink3: #7C888E; --track: #D0D9DE; --line: #D0D9DE;
+    --red: #C2412F; --red-ink: #A3321F; --red-soft: #FBE7E3; --red-deep: #831C1E; --muscle: #FF6B6B;
+    --blue: #6AA7FF; --blue-ink: #1F5FBF; --blue-rest: #3C7BE0; --blue-soft: #E6F0FF; --navy: #0B2A55;
+    --ok: #1E7A4F; --ok-soft: #E2F3EA; --ink-mid: #3E4A50; --ph: #6B777D; --bar-last: #B7C3C9; --warn-bg: #FFF4D6; --warn-ink: #5A4300;
+    --sh: 0 1px 3px rgba(15,30,40,.07); --sh-up: 0 0 0 1px rgba(15,30,40,.06), 0 12px 30px -12px rgba(15,30,40,.3);
+    --r: 8px; --r-lg: 12px; --r-nav: 18px;
+    --font: 'Inter Tight', system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1);
+    /* Stare animacje ćwiczeń (bez klipu) zostają ciemne: rysują się kremową kreską na ciemnym polu. */
+    --cream: #E7E8E2; --panel: #37413D; --gear: #9DB89A; --stone: var(--ink2);
+    color-scheme: light;
   }
   * { box-sizing: border-box }
   [hidden] { display: none !important }
-  html { font-size: 112.5%; -webkit-text-size-adjust: 100%; scroll-padding-bottom: 190px }
-  body {
-    margin: 0; color: var(--cream); font: 500 1rem/1.45 var(--font);
-    background: radial-gradient(120% 60% at 50% -8%, #47534E 0%, transparent 62%), radial-gradient(130% 80% at 50% 115%, #2D3532 0%, transparent 60%), var(--ground);
-    min-height: 100dvh; -webkit-tap-highlight-color: transparent; caret-color: var(--blue);
-  }
-  ::selection { background: var(--blue); color: var(--ink) }
-  .sheet { max-width: 560px; margin: 0 auto; min-height: 100dvh; padding: 18px 18px 0; display: flex; flex-direction: column }
-  h1 { font-size: 2rem; line-height: 1.05; font-weight: 500; text-transform: lowercase; letter-spacing: .005em; margin: 4px 0 2px; text-wrap: balance }
-  h2 { display: flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin: 30px 0 12px }
+  html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-padding-bottom: 200px; background: var(--bg) }
+  body { margin: 0; color: var(--ink); font: 400 15px/1.45 var(--font); font-variant-numeric: tabular-nums; background: var(--bg); min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent; caret-color: var(--blue-rest); -webkit-font-smoothing: antialiased }
+  ::selection { background: var(--red); color: #fff }
+  .sheet { max-width: 560px; margin: 0 auto; min-height: 100dvh; padding: 14px 16px 0; display: flex; flex-direction: column }
+  h1 { font-size: 30px; line-height: 1.05; font-weight: 300; letter-spacing: -.03em; margin: 4px 0 2px; text-wrap: balance }
+  h2 { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: .01em; margin: 26px 0 10px }
   h2::after { content: ''; flex: 1; height: 1px; background: var(--line) }
-  p { margin: 6px 0 }
-  .stone { color: var(--stone) }
-  .lbl { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--stone) }
-  .note { border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; margin: 14px 0; color: var(--stone) }
-  a { color: var(--cream); text-underline-offset: 4px }
-  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; vertical-align: .55em; margin-left: 3px }
-  .dot.b { background: var(--blue) } .dot.r { background: var(--red) } .dot.c { background: var(--cream) }
+  p { margin: 6px 0; text-wrap: pretty }
+  .stone { color: var(--ink2) }
+  .lbl { font-size: 12px; font-weight: 600; color: var(--ink2) }
+  .note { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px; margin: 12px 0; color: var(--ink); font-size: 14px }
+  a { color: var(--ink); text-underline-offset: 3px }
+  /* Logo „trening” z niebieską i czerwoną kropką. */
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; vertical-align: .75em; margin-left: 2px }
+  .dot.b { background: var(--blue) } .dot.r { background: var(--muscle) } .dot.c { background: var(--muscle) }
 
   /* Nagłówek */
-  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px }
-  .brand { display: block; font-size: 1.35rem; font-weight: 600; letter-spacing: .02em; text-transform: lowercase; line-height: 1.15; white-space: nowrap }
-  .head .lbl { letter-spacing: .14em }
-  /* Ekran startowy od 2026-10-22 (decyzja właściciela): powitanie i ustawienia (samo kółko zębate) w prawym górnym rogu,
-     nawigacja w dolnym pasku pod „zacznij”, kontakt z trenerem jako większe zielone kółko na środku paska. */
-  .hright { display: flex; align-items: center; gap: 10px; min-width: 0 } .hright .hello { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .gear { position: relative; display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; flex: none }
-  .gear::after { content: ''; position: absolute; inset: -4px } .gear .ico { width: 18px; height: 18px }
-  #dolMenu { display: flex; align-items: end; margin: 8px -18px calc(-12px - env(safe-area-inset-bottom)); padding: 2px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--deep); border-top: 1px solid var(--line) }
-  #dolMenu > * { all: unset; flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 3px 0 0; min-height: 44px; color: var(--stone); font-size: .64rem; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
-  #dolMenu > [hidden] { display: none } #dolMenu > :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 10px }
-  #dolMenu .ico { width: 20px; height: 20px; stroke-width: 1.6 }
-  #dolMenu [aria-current] { color: var(--cream); font-weight: 600 } #dolMenu [aria-current] .ico { stroke-width: 2 }
-  #dolMenu .mid { color: var(--cream) }
-  /* Czerwona kropka na „dieta”: nowa albo zmieniona dieta, której osoba jeszcze nie otworzyła (od 2026-10-22). */
-  #dolMenu > * { position: relative } #dolMenu .kropka { position: absolute; top: 2px; left: calc(50% + 7px); width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px var(--deep) }
-  #dolMenu .kropka[hidden] { display: none }
-  #dolMenu .krag { display: grid; place-items: center; width: 42px; height: 42px; margin-top: -10px; border-radius: 50%; background: var(--gear); color: var(--ink); box-shadow: 0 0 0 4px var(--deep) }
-  #dolMenu .krag .ico { width: 24px; height: 24px; stroke-width: 1.8 }
-  #home > .dock { padding-top: 0; background: linear-gradient(to bottom, rgba(51,60,57,0) 0, rgba(51,60,57,0) 40%, var(--deep) calc(100% - 54px)) }
-  #home > .dock .primary { box-shadow: 0 6px 18px rgba(0,0,0,.35) }
-  /* Strzałki nad „zacznij” (od 2026-10-22, pomysł właściciela): niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
-  .wiecej { position: absolute; left: 50%; top: -34px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--cream); opacity: .9; animation: wiecej 1.4s ease-in-out .8s 3 }
-  .wiecej .ico { width: 26px; height: 26px; stroke-width: 2.2 } .wiecej[hidden] { display: none } .wiecej:active { background: none; transform: none }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px }
+  .brand { display: block; font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap }
+  .hright { display: flex; align-items: center; gap: 6px; min-width: 0 }
+  .gear { position: relative; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; box-shadow: none; flex: none; color: var(--ink) }
+  .gear .ico { width: 22px; height: 22px }
+  /* Menu dolne (wzór A6): pływa nad treścią jak szkło, „trener” wystaje na środku na niebiesko. */
+  #dolMenu { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 10px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
+    border-radius: var(--r-nav); background: rgba(255,255,255,.86); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--sh-up) }
+  #dolMenu > * { all: unset; position: relative; display: grid; justify-items: center; gap: 3px; min-height: 44px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
+  #dolMenu > [hidden] { display: none } #dolMenu > :focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px; border-radius: var(--r) }
+  #dolMenu .ico { width: 22px; height: 22px; stroke-width: 1.5 }
+  #dolMenu [aria-current] { color: var(--red-ink); font-weight: 600 } #dolMenu [aria-current] .ico { background: var(--red-soft); border-radius: 8px; padding: 2px 12px; width: 46px; box-sizing: content-box; margin: -2px 0 }
+  #dolMenu .mid { color: var(--blue-ink); font-weight: 600 }
+  #dolMenu .kropka { position: absolute; top: 0; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff }
+  #dolMenu .krag { display: grid; place-items: center; width: 50px; height: 50px; margin-top: -26px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--bg), 0 8px 18px -10px rgba(15,30,40,.45) }
+  #dolMenu .krag .ico { width: 24px; height: 24px; stroke-width: 1.6 }
+  #home > .dock { padding-top: 6px; background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
+  /* Strzałki nad „zacznij”: niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
+  .wiecej { display: none !important; position: absolute; left: 50%; top: -30px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink2); animation: wiecej 1.4s ease-in-out .8s 3 }
+  .wiecej .ico { width: 24px; height: 24px; stroke-width: 1.8 } .wiecej[hidden] { display: none } .wiecej:active { background: none; transform: none }
   @keyframes wiecej { 50% { transform: translateY(6px) } }
-  /* Nazwa treningu jest już na zakładce, więc duży tytuł zostaje tylko dla czytnika ekranu. */
-  #hName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap } #hSub { margin-top: 12px }
-  /* Statystyki ciaśniej: liczba i jednostka w jednej linii. */
-  #hBlock > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; padding: 6px 12px 7px } #hBlock small { flex-basis: 100% } #hBlock b { font-size: 1.2rem } #hBlock i { display: inline }
+  /* Start (A6): powitanie i data, duża nazwa treningu, krótkie dane po prawej. */
+  .hgreet { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 36px; margin-top: 2px }
+  .hgreet > span { display: flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden }
+  .hgreet .hello { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 500; color: var(--ink2) }
+  .hhero { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 4px }
+  #hName { font-size: 40px; font-weight: 300; letter-spacing: -.03em; line-height: 1; margin: 0; text-transform: none; min-width: 0; overflow-wrap: anywhere }
+  #hSub { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink); text-align: right; line-height: 1.35; white-space: pre-line; flex: none }
+  #hBlock { display: none } /* liczby serii, czasu i „ostatnio” są w spisie ćwiczeń i w opisie nad postacią */
   /* Wybór języka: na ekranie kodu (PL / EN) i w ustawieniach. */
-  .langs { display: flex; gap: 6px }
-  .langs button { min-height: 44px; min-width: 48px; padding: 0 12px; font-size: .9rem; text-transform: none; color: var(--stone) }
-  .langs button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream) }
+  .langs { display: flex; padding: 4px; gap: 2px; border-radius: var(--r); background: var(--track) }
+  .langs button { flex: 1; min-height: 36px; min-width: 48px; padding: 0 12px; border: 0; border-radius: 5px; font-size: 13px; background: none; color: var(--ink-mid); box-shadow: none }
+  .langs button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
+  .head .langs { width: 116px }
 
-  /* Tytuł w prostej linii (od 2026-10-19 bez falowania, prośba właściciela); litery tylko opadają przy otwarciu */
   .float .w { white-space: nowrap }
   .float .w span { display: inline-block }
-  .float.enter .w span { animation: drop .7s var(--ease) calc(var(--k) * 45ms) both }
-  @keyframes drop { from { translate: 0 -.45em; opacity: 0 } }
+  .float.enter .w span { animation: drop .6s var(--ease) calc(var(--k) * 35ms) both }
+  @keyframes drop { from { translate: 0 -.3em; opacity: 0 } }
 
-  /* Pastylki */
+  /* Przyciski: płaskie, rogi 8 px; czerwony tylko główna akcja. Małe litery na przyciskach. */
   button {
-    font: 600 1rem/1.1 var(--font); letter-spacing: .02em; text-transform: lowercase; color: var(--cream);
-    background: transparent; border: 1.5px solid var(--line-strong); border-radius: 999px; min-height: 48px; padding: 0 18px;
+    font: 600 15px/1.1 var(--font); letter-spacing: 0; text-transform: lowercase; color: var(--ink);
+    background: var(--card); border: 0; border-radius: var(--r); min-height: 48px; padding: 0 16px; box-shadow: var(--sh);
     display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
-    transition: background-color .15s, color .15s, border-color .15s, transform .12s;
+    transition: background-color .15s, color .15s, transform .12s var(--ease);
   }
-  button:active { transform: scale(.97); background: rgba(231,232,226,.1) }
-  button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
-  .primary { background: var(--cream); color: var(--ink); border-color: var(--cream); width: 100%; min-height: 54px; font-size: 1.05rem; font-weight: 700 }
-  .primary:active { background: #cdd0c6 }
-  .primary .ico { transition: translate .25s cubic-bezier(.22,.8,.2,1) } .primary:active .ico { translate: 4px 0 }
-  @media (hover: hover) { .primary:hover .ico { translate: 4px 0 } }
-  .bump { animation: bump .28s cubic-bezier(.22,.8,.2,1) } @keyframes bump { 40% { translate: 0 -5px } }
-  .ghost { border-color: transparent; color: var(--stone); text-decoration: underline; text-underline-offset: 5px; min-height: 44px; padding: 0 6px; font-size: .92rem; white-space: nowrap }
+  button:active { transform: scale(.98) }
+  button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px }
+  .primary { background: var(--red); color: #fff; box-shadow: none; width: 100%; min-height: 50px; font-size: 16px; justify-content: space-between; padding: 0 18px }
+  .primary:active { background: var(--red-ink) }
+  @media (hover: hover) { .primary:hover { background: #B13A29 } }
+  .primary .ico { transition: translate .25s var(--ease) } .primary:active .ico { translate: 4px 0 }
+  .bump { animation: bump .28s var(--ease) } @keyframes bump { 40% { translate: 0 -5px } }
+  .ghost { background: none; box-shadow: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 6px; font-size: 14px; white-space: nowrap }
   .round { width: 44px; min-height: 44px; height: 44px; padding: 0; flex: none }
-  .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-  .row { display: flex; gap: 10px } .row > * { flex: 1 }
-  .dock { position: sticky; bottom: 0; margin: auto -18px 0; padding: 18px 18px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(51,60,57,0), var(--deep) 18px); z-index: 2 }
-  .dock > * + * { margin-top: 12px }
+  .ico { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+  .row { display: flex; gap: 8px } .row > * { flex: 1 }
+  .dock { position: sticky; bottom: 0; margin: auto -16px 0; padding: 14px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 16px); z-index: 2 }
+  .dock > * + * { margin-top: 10px }
 
-  /* Zakładki treningów */
-  /* Treningi w siatce równych kolumn, zawijane do kolejnego rzędu (od 2026-10-28): przy 4+ treningach przewijany rząd chował dalsze
-     za prawą krawędzią. Szerokość kolumny = najdłuższa nazwa (--tab, mierzy renderHome), więc ostatni rząd się nie rozciąga. */
-  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tab, 96px), 1fr)); gap: 6px; margin: 8px 0 2px; padding: 2px 0 4px; flex: none }
-  .tabs button { min-height: 46px; padding: 0 8px; font-size: .95rem; color: var(--stone); border-color: var(--line-strong); white-space: nowrap }
-  .tabs button[aria-selected=true] { background: var(--cream); color: var(--ink); border-color: var(--cream) }
-  /* Treningi dla chętnych (od 2026-10-28): osobny wiersz pod treningami z podpisem, zawsze widoczny (w przewijanym rzędzie dodatek
-     chował się za prawą krawędzią, zgłoszenie właściciela); przerywana ramka = dodatek, nie liczy się do dni treningów. */
-  .tabs-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 6px }
+  /* Zakładki treningów: przełącznik segmentowy (wzór A6). Przy 5+ treningach zawija się do drugiego rzędu. */
+  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tab, 72px), 1fr)); gap: 2px; padding: 4px; border-radius: var(--r); background: var(--track); margin: 10px 0 0; flex: none }
+  .tabs button { min-height: 38px; padding: 0 8px; border-radius: 5px; font-size: 13px; color: var(--ink-mid); background: none; box-shadow: none; white-space: nowrap }
+  .tabs button[aria-selected=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
+  /* Treningi dla chętnych: osobny wiersz z podpisem; przerywana ramka = dodatek, nie liczy się do dni treningów. */
+  .tabs-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0 }
   .tabs-extra[hidden] { display: none }
-  .tabs-extra button { min-height: 40px; padding: 0 14px; font-size: .9rem; color: var(--stone); border-style: dashed; border-color: var(--line-strong) }
-  .tabs-extra button[aria-selected=true] { background: var(--cream); color: var(--ink); border-color: var(--cream); border-style: solid }
+  .tabs-extra button { min-height: 36px; padding: 0 12px; font-size: 13px; background: none; box-shadow: inset 0 0 0 1.5px var(--track); border: 1.5px dashed var(--bar-last) }
+  .tabs-extra button[aria-selected=true] { background: var(--ink); color: #fff; border-style: solid; border-color: var(--ink) }
 
-  /* Pasek statusu */
-  .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 20px; margin: 10px 0; overflow: hidden }
-  .stats > div { padding: 8px 12px 9px; box-shadow: -1px 0 0 var(--line); min-width: 0 }
-  .stats small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--stone) }
-  .stats b { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .stats i { display: block; font-style: normal; font-size: .8rem; line-height: 1.25; color: var(--stone) }
-  /* Wyniki: duże wiersze (etykieta, liczba, zmiana) na całą pierwszą stronę zamiast siatki kafelków. */
-  .stats.lines { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; border-radius: 26px; margin-bottom: 0 }
-  .stats.lines > div { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; column-gap: 12px; padding: 0 20px; box-shadow: 0 -1px 0 var(--line) }
-  .stats.lines small { grid-row: 1 / 3; align-self: center; font-size: .72rem }
-  .stats.lines b { font-size: clamp(2rem, 7dvh, 3.4rem); font-weight: 500; text-align: right; overflow: visible }
-  .stats.lines i { text-align: right; grid-column: 2; font-size: .9rem }
+  /* Kafelki liczb */
+  .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--card); box-shadow: var(--sh); border-radius: var(--r); margin: 10px 0; overflow: hidden }
+  .stats > div { padding: 9px 12px; box-shadow: inset 1px 0 0 var(--line); min-width: 0 } .stats > div:first-child { box-shadow: none }
+  .stats small { display: block; font-size: 12px; font-weight: 600; color: var(--ink2) }
+  .stats b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .stats i { display: block; font-style: normal; font-size: 12px; line-height: 1.25; color: var(--ink2) }
+  /* Wyniki: duże wiersze (etykieta, liczba, zmiana) na całą pierwszą stronę. */
+  .stats.lines { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0 }
+  .stats.lines > div { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; column-gap: 12px; padding: 0 18px; box-shadow: inset 0 1px 0 var(--line) }
+  .stats.lines > div:first-child { box-shadow: none }
+  .stats.lines small { grid-row: 1 / 3; align-self: center; font-size: 13px }
+  .stats.lines b { font-size: clamp(30px, 7dvh, 52px); font-weight: 300; letter-spacing: -.03em; text-align: right; overflow: visible }
+  .stats.lines i { text-align: right; grid-column: 2; font-size: 13px }
 
-  /* Pierwsza strona startu kończy się równo z ekranem: po przewinięciu zaczyna się nowa treść, nic nie jest ucięte. */
-  .page1 { min-height: calc(100dvh - 18px - 90px - env(safe-area-inset-bottom)); display: flex; flex-direction: column }
+  /* Pierwsza strona startu kończy się równo z ekranem: po przewinięciu zaczyna się spis ćwiczeń. */
+  .page1 { min-height: calc(100dvh - 14px - 150px - env(safe-area-inset-bottom)); display: flex; flex-direction: column }
   #planHead { flex: 1; min-height: 0; display: flex; flex-direction: column }
-  .page1 .garden, .figpage .garden { flex: 1 1 0; min-height: 244px; display: flex; flex-direction: column }
-  .page1.resuming .garden { min-height: 190px }
-  .page1 .views, .figpage .views { flex: 1 1 0; min-height: 0 }
-  .page1 .views figure, .figpage .views figure { display: flex; flex-direction: column; min-height: 0 }
-  .page1 .body, .figpage .body { flex: 1 1 0; height: 0; min-height: 0; max-height: none }
-  /* Bez rozpiski pierwsza strona nie rezerwuje wysokości, a zachęta do importu stoi na środku. */
   .noplan .page1 { min-height: 0 }
-  /* Od 2026-10-22: ramka ma wielkość postaci (na wysokim telefonie postać nie pływa w pustej ramce), a pod nią wystaje uwaga trenera
-     i spis ćwiczeń, więc widać, że niżej jest coś jeszcze. Wysokość postaci ograniczona do tego, co mieści się nad „zacznij”. */
-  .page1 { min-height: 0 } .page1 .garden, .page1 .views { flex: 0 1 auto }
-  .page1 .body { flex: 0 1 auto; height: auto; width: 100%; aspect-ratio: 222 / 360; max-height: max(180px, calc(100dvh - 440px - env(safe-area-inset-bottom))) }
-  .page1.resuming .body { max-height: max(150px, calc(100dvh - 540px - env(safe-area-inset-bottom))) }
-  /* Druga strona startu i pierwsza strona wyników też mieszczą się na ekranie. Lista przewija się w środku pełnymi wierszami. */
+  /* Postać na starcie (A6): film trenera albo trenerki (przód i tył) wprost na tle, bez ramki; wypełnia wolne miejsce. */
+  #hFig { flex: 1 1 0; min-height: 200px; position: relative; margin: 4px -16px 0 }
+  .hero-fig { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+  .page1.resuming #hFig { min-height: 160px }
   #plan, .dpage { display: flex; flex-direction: column }
-  #plan { height: calc(100dvh - 84px - env(safe-area-inset-bottom)); padding-top: 24px }
-  /* Wyniki to cztery strony: liczby, mięśnie, porównanie, uwagi. Każda kończy się równo z ekranem. Na bardzo niskim ekranie
-     (iPhone SE w Safari) pierwsza strona rośnie i się przewija, zamiast ściskać liczby (patrz #dBlock). */
-  #donePage1 { min-height: calc(100dvh - 18px - 132px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; padding-bottom: 12px }
+  #plan { height: calc(100dvh - 92px - env(safe-area-inset-bottom)); padding-top: 18px }
+  #donePage1 { min-height: calc(100dvh - 14px - 132px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; padding-bottom: 12px }
   .dpage { height: calc(100dvh - 132px - env(safe-area-inset-bottom)) }
-  #donePage3 { height: auto } /* od 2026-10-22 bez pełnej wysokości: pole uwag nie rozciąga się na pół ekranu */
-  /* Strona „Pracowały dziś”: ramka też ma wielkość postaci, bez pustego pola pod nią (od 2026-10-22). */
+  #donePage3 { height: auto }
   .figpage { height: auto } .figpage .garden, .figpage .views { flex: 0 1 auto }
+  .figpage .views figure { display: flex; flex-direction: column; min-height: 0 }
   .figpage .body { flex: 0 1 auto; height: auto; width: 100%; aspect-ratio: 222 / 360; max-height: max(200px, calc(100dvh - 300px - env(safe-area-inset-bottom))) }
   #donePage2 { height: auto; max-height: calc(100dvh - 132px - env(safe-area-inset-bottom)) } #donePage2 .fit { flex: 0 1 auto; overflow-y: auto }
   .dpage > h2:first-child { margin-top: 16px }
   #donePage3 textarea { flex: none; min-height: 140px }
   .figpage { padding-bottom: 12px }
-  #plan > .note { margin: 0 0 4px; flex: none }
+  #plan > .note { margin: 0 0 6px; flex: none }
   .fit { flex: 1 1 0; min-height: 0 }
   .rows { display: grid; grid-auto-rows: var(--row); max-height: 100%; max-height: round(down, 100%, var(--row)); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none }
   .rows > * { scroll-snap-align: start; min-height: 0 }
-  /* Znak, że lista ma dalszy ciąg: które wiersze widać i ile jest wszystkich. Dotknięcie przewija o stronę. */
-  .pos { flex: none; align-self: center; border: 0; min-height: 44px; padding: 0 10px; gap: 6px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--stone) }
+  .pos { flex: none; align-self: center; background: none; box-shadow: none; min-height: 44px; padding: 0 10px; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink2) }
   #done h2 { flex: none }
 
-  /* Postać w ogrodzie */
-  .garden { border: 1px solid var(--line); border-radius: 26px; padding: 8px 6px 10px; margin-top: 12px; background: radial-gradient(60% 55% at 50% 42%, rgba(141,163,141,.13), transparent 70%) }
-  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 2px }
-  /* Żywa postać (od 2026-11-12): render na płótnie nad obrysem; obrys przygasa, podpisy i kreski do mięśni zostają. */
-  .views { position: relative } .views canvas.live { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0 } .views svg.body { position: relative; z-index: 1 } /* kreski i podpisy nad renderem */
-  .views .body path:not(.ld) { transition: opacity 1.2s ease } .views.alive .body path:not(.ld) { opacity: 0 }
+  /* Postać z mięśniami (SVG, strona „pracowały dziś” w wynikach): ciemna kreska na jasnym tle, czerwień = główna praca. */
+  .garden { padding: 6px 0 8px; margin-top: 8px }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; position: relative }
   .views figure { margin: 0; text-align: center }
-  .views figcaption { font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--stone) }
+  .views figcaption { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2) }
   .body { width: 100%; height: auto; max-height: 208px; display: block; margin: 0 auto; overflow: visible }
-  .body path { fill: none; stroke: var(--cream); stroke-opacity: .85; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round }
-  .body .dt { stroke-opacity: .45 }
-  .body .mu.p { fill: var(--red); fill-opacity: .9 }
+  .body path { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round }
+  .body .dt { stroke-opacity: .3 }
+  .body .mu.p { fill: var(--muscle); fill-opacity: .85 }
   .body .mu.s { fill: url(#rain) }
-  .body .ld { stroke: var(--red); stroke-opacity: .9; stroke-width: 1.3; stroke-dasharray: 2 4 }
-  .body .hit { fill: var(--cream); stroke: var(--ink); stroke-width: 1.2 }
-  .body .lt { fill: var(--cream); font: 500 var(--lt, 11px) var(--font) }
-  .body .ld { animation: flow 1.2s linear infinite } /* deszcz płynie od podpisu do mięśnia */
+  .body .ld { stroke: var(--red); stroke-opacity: .9; stroke-width: 1.2; stroke-dasharray: 2 4 }
+  .body .hit { fill: #fff; stroke: var(--ink); stroke-width: 1.2 }
+  .body .lt { fill: var(--ink); font: 500 var(--lt, 11px) var(--font) }
+  .body .ld { animation: flow 1.2s linear infinite }
   .plot path:not(.ld):not(.mu) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: plot 1.7s cubic-bezier(.45,0,.2,1) calc(var(--i) * 32ms) both }
   .plot .mu { stroke-dasharray: 1; stroke-dashoffset: 1; animation: plot 1.7s cubic-bezier(.45,0,.2,1) calc(var(--i) * 32ms) both, fillin .9s ease-out 1.9s both }
   .plot .ld { animation: appear .4s ease-out 2.2s both, flow 1.2s linear 2.2s infinite }
@@ -197,191 +191,202 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   @keyframes fillin { from { fill-opacity: 0 } }
   @keyframes appear { from { opacity: 0 } }
   @keyframes flow { to { stroke-dashoffset: -12 } }
-  .key { display: flex; justify-content: center; gap: 18px; margin: 8px 0 0; font-size: .78rem; color: var(--stone); flex: none }
+  .key { display: flex; justify-content: center; gap: 18px; margin: 8px 0 0; font-size: 12px; color: var(--ink2); flex: none }
   .key span { display: inline-flex; align-items: center; gap: 7px }
-  .page1.resuming .key { display: none }
-  .sw { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--red) }
-  .sw.s { background: radial-gradient(circle, var(--red) 1.1px, transparent 1.5px) 0 0 / 3.6px 3.6px; box-shadow: 0 0 0 1px var(--red) }
+  .sw { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--muscle) }
+  .sw.s { background: radial-gradient(circle, var(--muscle) 1.1px, transparent 1.5px) 0 0 / 3.6px 3.6px; box-shadow: 0 0 0 1px var(--muscle) }
 
-  /* Lista ćwiczeń */
-  .parts { --row: 72px; list-style: none; margin: 0; padding: 0; outline: 1px solid var(--line); outline-offset: -1px; border-radius: 22px; counter-reset: poz }
+  /* Spis ćwiczeń (A6 przewinięty): lista wprost na tle, miniatury bez ramek, cienkie linie podziału. */
+  .parts { --row: 76px; list-style: none; margin: 0; padding: 0; counter-reset: poz }
   .parts li { counter-increment: poz }
-  .parts li + li { border-top: 1px solid var(--line) }
-  .parts button { width: 100%; border: 0; border-radius: 0; justify-content: flex-start; text-align: left; text-transform: none; padding: 0 14px; gap: 12px; min-height: 0; height: 100%; font-weight: 600 }
-  .parts button::before { content: counter(poz); width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: .75rem; color: var(--stone) }
-  .parts span { flex: 1 } .parts small { display: block; font-weight: 500; color: var(--stone); font-size: .84rem; line-height: 1.3; margin-top: 2px }
-  .parts .ico { color: var(--stone) }
+  .parts li + li { box-shadow: inset 0 1px 0 var(--line) }
+  .parts button { width: 100%; background: none; box-shadow: none; border-radius: 0; justify-content: flex-start; text-align: left; text-transform: none; padding: 0 2px; gap: 12px; min-height: 0; height: 100%; font-weight: 600; font-size: 15px }
+  .parts span { flex: 1 } .parts small { display: block; font-weight: 400; color: var(--ink2); font-size: 13px; line-height: 1.3; margin-top: 2px }
+  .parts .ico { color: var(--ink3); width: 18px; height: 18px }
+  .thumb, .parts span.thumb { width: 60px; height: 60px; flex: none; position: relative; border-radius: 0; background: var(--bg) }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+  .parts .move { width: 60px; height: 60px; flex: none; margin: 0; border-radius: 6px; aspect-ratio: auto !important }
 
-  /* Menu: arkusze z importem, biblioteką i historią */
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px }
-  .sheet-head h2 { margin: 0; flex: 1 }
-  /* Długi arkusz (np. dieta): nagłówek z zamknięciem zostaje na górze podczas przewijania. */
-  #sheet .sheet-head { position: sticky; top: -16px; z-index: 1; margin: -16px 0 2px; padding: 16px 0 6px; background: #38423E }
+  /* Arkusze (import, biblioteka, historia, dieta, ustawienia, raport) */
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px }
+  .sheet-head h2 { margin: 0; flex: 1; font-size: 26px; font-weight: 300; letter-spacing: -.03em; color: var(--ink) }
+  .sheet-head h2::after { display: none }
+  #sheet .sheet-head { position: sticky; top: -18px; z-index: 1; margin: -18px -16px 4px; padding: 18px 16px 8px; background: var(--bg) }
   .pane > * + * { margin-top: 10px }
-  #p-act button, #p-set button { width: 100% }
+  #p-act button, #p-set > button { width: 100% }
+  #p-act button { justify-content: space-between }
   details summary { list-style: none; cursor: pointer }
   details summary::-webkit-details-marker { display: none }
-  details.how > summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .78rem }
+  details.how > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 600; font-size: 14px }
   details[open] > summary .ico { transform: rotate(180deg) }
-  details.how { border-top: 1px solid var(--line); margin-top: 6px }
+  details.how { box-shadow: inset 0 1px 0 var(--line); margin-top: 6px }
+  /* Kroki „jak wykonać” (A8): numery w białych kółkach, wskazówki z czerwoną kreską. */
   .steps { list-style: none; padding: 0; margin: 2px 0 10px; counter-reset: k }
-  .steps li { counter-increment: k; display: flex; gap: 12px; margin: 10px 0 }
-  .steps li::before { content: counter(k); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: .78rem }
-  .tips { padding-left: 18px; color: var(--stone); margin: 6px 0 }
-  textarea { width: 100%; min-height: 120px; background: rgba(15,17,19,.18); color: var(--cream); border: 1px solid var(--line-strong); border-radius: 18px; padding: 12px 14px; font: 500 .92rem/1.45 var(--font) }
-  textarea:focus { border-color: var(--blue) }
-  /* Ekran kodu dostępu */
-  .gate { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-bottom: 8dvh }
-  .gate label { margin-top: 6px }
-  .gate input { width: 100%; min-height: 60px; text-align: center; text-transform: uppercase; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 600 1.35rem var(--font); letter-spacing: .12em }
-  .gate input:focus { outline: none; border-color: var(--blue) }
-  .gate input::placeholder { color: var(--stone); opacity: .5 }
-  .gate .err { min-height: 1.5em; margin: 0; text-align: center }
-  textarea::placeholder { color: var(--stone) }
-  pre { white-space: pre-wrap; font: 500 .85rem/1.5 var(--font); margin: 6px 0 14px; color: var(--stone) }
-  .err { color: var(--red-txt) }
-  /* Ankieta po wejściu kodem: jedna strona, odpowiedzi to pastylki (wybrana jest kremowa) i trzy pola na liczby obok siebie. */
-  .ask { margin: 24px 0 0; padding: 0; border: 0; min-width: 0 }
-  .ask legend { padding: 0; margin-bottom: 10px; font-weight: 600; line-height: 1.3 }
+  .steps li { counter-increment: k; display: flex; gap: 12px; padding: 7px 0; font-size: 15px; line-height: 1.45 }
+  .steps li::before { content: counter(k); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--card); box-shadow: var(--sh); color: var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 13px }
+  .tips { list-style: none; padding: 0; margin: 6px 0; color: var(--ink) }
+  .tips li { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; font-size: 15px }
+  .tips li::before { content: ''; width: 14px; height: 2px; background: var(--red); flex: none; border-radius: 1px; translate: 0 -4px }
+  textarea { width: 100%; min-height: 110px; background: var(--card); color: var(--ink); border: 0; box-shadow: var(--sh), inset 0 0 0 1.5px transparent; border-radius: var(--r); padding: 12px 14px; font: 400 15px/1.45 var(--font); resize: vertical }
+  textarea:focus { outline: 0; box-shadow: var(--sh), inset 0 0 0 2px var(--blue-rest) }
+  textarea::placeholder, input::placeholder { color: var(--ph); opacity: 1 }
+  /* Ekran kodu dostępu (A1) */
+  .gate { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding-bottom: 4dvh }
+  .gate label { margin-top: 8px }
+  .gate input { width: 100%; height: 52px; text-transform: uppercase; background: var(--card); color: var(--ink); border: 0; box-shadow: var(--sh), inset 0 0 0 1.5px transparent; border-radius: var(--r); padding: 0 14px; font: 500 17px var(--font); letter-spacing: .1em }
+  .gate input:focus { outline: none; box-shadow: var(--sh), inset 0 0 0 2px var(--blue-rest) }
+  .gate .err { min-height: 1.4em; margin: 4px 0 0; font-size: 13px; font-weight: 600 }
+  .gate .fig { height: 230px; margin: 0 -16px 4px; position: relative; flex: none }
+  .gate h1 { font-size: 30px }
+  pre { white-space: pre-wrap; font: 400 13px/1.5 var(--font); margin: 6px 0 14px; color: var(--ink2) }
+  .err { color: var(--red-ink) }
+  /* Ankieta: pytania jedno pod drugim, odpowiedzi jako pastylki (wybrana czarna), liczby w trzech polach. */
+  .ask { margin: 22px 0 0; padding: 0; border: 0; min-width: 0 }
+  .ask legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 15px; line-height: 1.3 }
   .opts { display: flex; flex-wrap: wrap; gap: 8px }
-  .opts button { min-height: 44px; padding: 0 16px; font-size: .95rem; color: var(--stone); border-color: var(--line-strong) }
-  .opts button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream) }
-  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px }
-  .num { display: flex; flex-direction: column; gap: 8px; min-width: 0 }
-  .num > span:last-child { display: flex; align-items: center; gap: 6px; color: var(--stone) }
-  .num input { width: 100%; min-width: 0; min-height: 48px; text-align: center; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 600 1.2rem var(--font) }
-  .num input:focus { outline: none; border-color: var(--blue) }
-  .ask.bad legend, .num.bad .lbl { color: var(--red-txt) }
+  .opts button { min-height: 44px; padding: 0 14px; font-size: 14px; text-transform: none; color: var(--ink) }
+  .opts button[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: none }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px }
+  .num { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+  .num > span:last-child { display: flex; align-items: center; gap: 6px; color: var(--ink2) }
+  .num input, .txt input, .rep input, .meal li.own input, .ask-name input { width: 100%; min-width: 0; height: 50px; background: var(--card); color: var(--ink); border: 0; border-radius: var(--r);
+    box-shadow: var(--sh), inset 0 0 0 1.5px transparent; font: 500 17px var(--font); padding: 0 14px }
+  .num input { text-align: left }
+  :is(.num, .txt, .rep, .meal li.own, .ask-name) input:focus { outline: none; box-shadow: var(--sh), inset 0 0 0 2px var(--blue-rest) }
+  .ask.bad legend, .num.bad .lbl { color: var(--red-ink) }
   .ask.bad legend::after { content: ' (uzupełnij)'; font-weight: 500 }
   html[lang=en] .ask.bad legend::after { content: ' (required)' }
-  .num.bad input { border-color: var(--red) }
-  /* Pole tekstowe w ankiecie (inne uczulenie): pokazuje się dopiero po zaznaczeniu „coś innego”. */
-  .txt { display: flex; flex-direction: column; gap: 8px; margin-top: 18px }
-  .txt input { width: 100%; min-height: 48px; padding: 0 18px; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 500 1rem var(--font) }
-  .txt input:focus { outline: none; border-color: var(--blue) }
-  .txt.long .fine { margin: -2px 0 0 } .txt.long textarea { min-height: 120px; font-size: 1rem }
-  .lbl.bad, .lbl.bad .hint { color: var(--red-txt) } .txt.bad .lbl { color: var(--red-txt) } .txt.bad input { border-color: var(--red) }
-  .note.gap { border-color: var(--red); color: var(--cream); margin: 18px 0 0 }
-  /* Czerwony przycisk (kolor z logo): sprawa, której nie da się pominąć, np. braki w ankiecie. */
-  /* Zieleń z aplikacji (od 2026-10-19, decyzja właściciela): kontakt z trenerem w dolnym pasku i „zaktualizuj ankietę”. Braki w ankiecie (.alarm) zostają czerwone. */
-  #surveyBtn { background: var(--gear); border-color: var(--gear); color: var(--ink); font-weight: 700 } #surveyBtn:active { background: #b3c9b0 } #surveyBtn.alarm { background: var(--red); border-color: var(--red) }
-  .wyloguj { margin-top: 36px; border-color: var(--red); color: var(--red-txt) }
-  .alarm { background: var(--red); border-color: var(--red); color: var(--ink); font-weight: 700 }
-  .alarm:active { background: #ff8a8a }
-  .fine { margin: 22px 0 8px; font-size: .84rem; line-height: 1.4 }
+  .num.bad input, .txt.bad input { box-shadow: var(--sh), inset 0 0 0 2px var(--red) }
+  .txt { display: flex; flex-direction: column; gap: 6px; margin-top: 18px }
+  .txt.long .fine { margin: -2px 0 0 } .txt.long textarea { min-height: 110px }
+  .lbl.bad, .lbl.bad .hint { color: var(--red-ink) } .txt.bad .lbl { color: var(--red-ink) }
+  .note.gap { box-shadow: var(--sh), inset 3px 0 0 var(--red); margin: 14px 0 0 }
+  /* „zaktualizuj ankietę” zwykłym przyciskiem; braki w ankiecie (.alarm) czerwone. */
+  #surveyBtn { justify-content: space-between } #surveyBtn.alarm { background: var(--red); color: #fff; box-shadow: none }
+  .wyloguj { margin-top: 30px; background: var(--card); color: var(--red-ink); box-shadow: inset 0 0 0 1.5px #F1C9C1 }
+  .alarm { background: var(--red); color: #fff; box-shadow: none }
+  .alarm:active { background: var(--red-ink) }
+  .fine { margin: 18px 0 8px; font-size: 12px; line-height: 1.45; color: var(--ink2) }
   #fMsg { margin: 0 0 8px; text-align: center }
   #fMsg:empty { display: none }
-  /* Biblioteka: lista przewija się pełnymi wierszami (żaden nie jest ucięty), a nagłówek z zamknięciem zostaje na miejscu. */
+  /* Biblioteka (A7): lista na tle z cienkimi liniami, miniatury bez ramek; przewija się pełnymi wierszami. */
   #p-lib { display: flex; flex-direction: column }
-  .lib { --row: 76px; max-height: calc(88dvh - 136px); max-height: round(down, 88dvh - 136px, 76px) }
-  .lib button { width: 100%; border: 0; border-radius: 14px; justify-content: flex-start; text-align: left; text-transform: none; padding: 0 4px; gap: 12px; min-height: 0 }
-  .lib .move { width: 84px; height: 60px; flex: none; margin: 0; border-radius: 12px; aspect-ratio: auto !important }
-  .lib small { display: block; color: var(--stone); font-size: .8rem; font-weight: 500 }
-  .hist summary { min-height: 52px; display: flex; align-items: center; border-bottom: 1px solid var(--line) }
-  /* Dieta: dni tygodnia w jednym rzędzie (domyślnie dziś), posiłki jako karty z przykładami do wyboru. */
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0 0 }
-  .days button { min-height: 44px; padding: 0; font-size: .92rem; color: var(--stone) }
-  .days button[aria-selected=true] { background: var(--cream); color: var(--ink); border-color: var(--cream) }
-  .days + h2 { margin-top: 18px }
-  .meal { border: 1px solid var(--line); border-radius: 22px; padding: 12px 16px 4px; margin: 10px 0 }
-  .meal h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: 1.15rem; font-weight: 600; text-transform: lowercase }
-  .meal h3 small { flex: none; font-size: .8rem; font-weight: 600; color: var(--stone); text-transform: none }
+  .lib { --row: 74px; max-height: calc(88dvh - 136px); max-height: round(down, 88dvh - 136px, 74px) }
+  .lib button { width: 100%; background: none; box-shadow: none; border-radius: 0; justify-content: flex-start; text-align: left; text-transform: none; padding: 0 2px; gap: 12px; min-height: 0; font-weight: 600 }
+  .lib button + button { box-shadow: inset 0 1px 0 var(--line) }
+  .lib .move { width: 60px; height: 60px; flex: none; margin: 0; border-radius: 6px; aspect-ratio: auto !important }
+  .lib small { display: block; color: var(--ink2); font-size: 12px; font-weight: 400 }
+  .hist summary { min-height: 52px; display: flex; align-items: center; box-shadow: inset 0 -1px 0 var(--line); font-size: 14px; font-weight: 500 }
+  /* Dieta (A9): dni w jednym rzędzie, posiłki jako białe karty. */
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; padding: 4px; border-radius: var(--r); background: var(--track); margin: 10px 0 0 }
+  .days button { min-height: 36px; padding: 0; font-size: 13px; color: var(--ink-mid); background: none; box-shadow: none; border-radius: 5px }
+  .days button[aria-selected=true], .days button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
+  .days + h2 { margin-top: 16px }
+  .meal { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px 4px; margin: 10px 0 }
+  .meal h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: 16px; font-weight: 600; text-transform: lowercase }
+  .meal h3 small { flex: none; font-size: 12px; font-weight: 500; color: var(--ink2); text-transform: none }
   .meal .lbl { margin: 8px 0 2px }
   .meal ul { list-style: none; margin: 0; padding: 0 }
-  .meal li { padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.3 }
+  .meal li { padding: 9px 0; box-shadow: inset 0 1px 0 var(--bg); line-height: 1.3 }
   .meal li b { font-weight: 600 }
-  .meal li small { display: block; margin-top: 2px; color: var(--stone); font-size: .84rem }
-  /* Makro posiłku pod nazwą; „zjedzone” to okrągły znacznik przy posiłku (tylko dziś), pasek postępu dnia nad posiłkami. */
+  .meal li small { display: block; margin-top: 2px; color: var(--ink2); font-size: 13px }
   .meal .mh { display: flex; align-items: center; gap: 12px } .meal .mh h3 { flex: 1 }
-  .meal .macro { margin: 2px 0 0; font-size: .84rem; color: var(--stone) }
-  .eat { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50% }
-  .eat[aria-pressed=true] { background: #9DB89A; border-color: #9DB89A; color: var(--ink) }
+  .meal .macro { margin: 2px 0 0; font-size: 12px; color: var(--ink2) }
+  .eat { flex: none; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--track); color: var(--ink3) }
+  .eat[aria-pressed=true] { background: var(--red); color: #fff; box-shadow: none }
   .meal.ate .mh, .meal.ate .macro { opacity: .6 }
   .meal li.opt { display: flex; align-items: center; gap: 12px } .meal li.opt > div { flex: 1; min-width: 0 }
-  /* Postęp ćwiczenia w historii: lista wyboru jak pola, linia w kolorze „zrobione”. */
-  .prog { margin: 18px 0 6px } .prog select { width: 100%; min-height: 48px; padding: 0 16px; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 500 1rem var(--font) }
-  .prog select option { color: #1d2124 }
-  .progsvg { display: block; width: 100%; height: auto; margin: 10px 0 2px } .progsvg polyline { fill: none; stroke: #9DB89A; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round } .progsvg circle { fill: #9DB89A }
-  .shopbtn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 4px 0 12px } .shopbtn .ico { flex: none }
-  .shop { list-style: none; padding: 0; margin: 10px 0 16px } .shop li { display: flex; align-items: center; gap: 12px; padding: 4px 0 }
-  .shop li button { flex: none; width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50% } .shop li button[aria-pressed=true] { background: #9DB89A; border-color: #9DB89A; color: var(--ink) }
-  .shop li button[aria-pressed=true] + span { text-decoration: line-through; color: var(--stone) }
-  .przyp { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 4px; color: var(--stone) }
-  .przyp select { min-height: 44px; padding: 0 14px; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 500 1rem var(--font) }
-  .przyp select option { color: #1d2124 }
-  /* Dni treningów (od 2026-10-22): tyle dni, ile treningów w planie; w te dni przypomnienie z dobrym słowem. */
-  .dni-przyp .lbl { margin: 14px 0 0 } .dni-przyp .days { margin-top: 8px } .dni-przyp .days button[aria-pressed=true] { background: var(--cream); color: var(--ink); border-color: var(--cream) }
-  .dni-przyp .fine { margin-top: 8px } #dniHint.bad { color: var(--red-txt) }
-  .meal li.own input { flex: 1; min-width: 0; min-height: 44px; padding: 0 16px; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 500 1rem var(--font) }
-  .eaten { margin: 12px 0 0 } .eaten p { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: .9rem; color: var(--stone) }
-  .eaten .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden } .eaten .bar i { display: block; height: 100%; width: var(--p); background: #9DB89A }
-  .resume { border: 1px solid var(--blue); border-radius: 22px; padding: 14px 16px; margin: 12px 0 0 }
-  /* Raport dnia: karta na starcie (tylko gdy dziś go nie ma) i na stronie uwag po treningu; zieleń jak „zrobione”. */
-  .repcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin: 12px 0 0; padding: 8px 14px 8px 18px;
-    border: 1.5px solid #9DB89A; border-radius: 22px; text-align: left; text-transform: none }
-  /* WhatsApp do trenera: zwykły link w ramce (nie główny przycisk), żeby nie zachęcał do pisania po każdym treningu. */
-  .walink { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 10px 0 0; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px;
-    color: var(--cream); text-decoration: none; text-align: center }
-  /* Wersja aplikacji i prawa autorskie: drobny druk na końcu ustawień. */
-  .ver { margin: 22px 0 0; text-align: center; font-size: .75rem; color: var(--stone); opacity: .7 }
-  .walink.small { min-height: 40px; margin: 0 0 12px; border: 0; color: var(--stone); text-decoration: underline; text-underline-offset: 4px }
-  .repcard b { display: block; font-size: 1.05rem; font-weight: 600 } .repcard small { display: block; color: var(--stone); font-size: .84rem }
-  .rep .lbl { margin: 16px 0 6px } .rep .opts { flex-wrap: nowrap; gap: 6px } .rep .opts button { flex: 1; padding: 0; min-width: 0 }
-  .rep .lbl .hint { margin-left: 6px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--stone) }
+  /* Postęp ćwiczenia w historii (A11) */
+  .prog { margin: 16px 0 6px } .prog select, .przyp select { width: 100%; height: 48px; padding: 0 14px; background: var(--card); color: var(--ink); border: 0; border-radius: var(--r); box-shadow: var(--sh); font: 500 15px var(--font) }
+  .progsvg { display: block; width: 100%; height: auto; margin: 10px 0 2px } .progsvg polyline { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round } .progsvg circle { fill: var(--red) }
+  .progsvg text { fill: var(--ink2) } .progsvg line { stroke: var(--track) }
+  .shopbtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 4px 0 12px } .shopbtn .ico { flex: none }
+  .shop { list-style: none; padding: 0; margin: 10px 0 16px; background: var(--card); box-shadow: var(--sh); border-radius: var(--r) }
+  .shop li { display: flex; align-items: center; gap: 12px; padding: 6px 12px } .shop li + li { box-shadow: inset 0 1px 0 var(--bg) }
+  .shop li button { flex: none; width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--track); color: var(--ink3) } .shop li button[aria-pressed=true] { background: var(--red); color: #fff; box-shadow: none }
+  .shop li button[aria-pressed=true] + span { text-decoration: line-through; color: var(--ink2) }
+  .przyp { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 4px; color: var(--ink) }
+  .przyp select { width: auto; min-width: 110px }
+  .dni-przyp .lbl { margin: 14px 0 0 } .dni-przyp .days { margin-top: 8px }
+  .dni-przyp .fine { margin-top: 8px } #dniHint.bad { color: var(--red-ink) }
+  .eaten { margin: 12px 0 0 } .eaten p { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 13px; color: var(--ink2) }
+  .eaten .bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin: 0; width: auto } .eaten .bar i { display: block; height: 100%; width: var(--p); background: var(--red); border-radius: 3px }
+  /* Trening w toku (A6): karta z postępem zamiast przełącznika. */
+  .resume { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px; margin: 10px 0 0 }
+  .resume p { margin: 0 0 10px; font-weight: 600; font-size: 15px }
+  /* Raport dnia: pigułka przy powitaniu na starcie i karta po treningu. */
+  .repcard { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; margin: 0; font-size: 12px; font-weight: 600; text-transform: none; flex: none }
+  .repcard::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red) }
+  .repcard small, .repcard .ico { display: none } .repcard span, .repcard b { display: inline; font-weight: 600 }
+  #doneRep { display: flex; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 14px; margin-top: 12px }
+  #doneRep small { display: inline; color: var(--ink2); font-weight: 500; margin-left: 6px }
+  /* WhatsApp do trenera: zwykły link w ramce, nie główny przycisk. */
+  .walink { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 10px 0 0; padding: 0 16px; background: var(--card); box-shadow: var(--sh); border-radius: var(--r);
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px }
+  .ver { margin: 22px 0 0; text-align: center; font-size: 12px; color: var(--ink2) }
+  .walink.small { min-height: 40px; margin: 0 0 12px; background: none; box-shadow: none; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; font-size: 14px; justify-content: flex-start }
+  .rep .lbl { margin: 16px 0 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink) }
+  .rep .opts { flex-wrap: nowrap; gap: 6px } .rep .opts button { flex: 1; padding: 0; min-width: 0 }
+  .rep .lbl .hint { font-weight: 500; font-size: 12px; color: var(--ink2) }
   .rep .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
-  .rep input { width: 100%; min-height: 50px; text-align: center; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 600 1.15rem var(--font) }
+  .rep input { text-align: center }
   .rep .primary { width: 100%; margin-top: 18px }
-  /* Kalendarz w historii: zielone dni z treningiem, kropka przy raporcie, dziś pogrubione (wybór dni treningowych usunięty 2026-10-14). */
+  /* Kalendarz w historii (A11): kropka czerwona = trening, niebieska = raport, dziś czarne. */
+  .cal { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 8px 10px 10px }
   .cal .calh { display: flex; align-items: center; justify-content: space-between } .cal .calh b { font-weight: 600; text-transform: lowercase }
-  .cal .calh button { width: 44px; padding: 0 }
-  .cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; text-align: center }
-  .cal .grid span { font-size: .75rem; color: var(--stone); padding: 2px 0 }
-  .cal .grid button { position: relative; min-height: 40px; height: 40px; padding: 0; border-color: transparent; font-size: .95rem; color: var(--stone) }
-  .cal .grid button.done { background: #9DB89A; border-color: #9DB89A; color: var(--ink); font-weight: 700 }
-  .cal .grid button.today { color: var(--cream); font-weight: 700; text-decoration: underline; text-underline-offset: 4px }
-  .cal .grid button.rep::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--blue) }
-  .cal .leg { display: flex; gap: 14px; margin: 8px 0 0; font-size: .8rem; color: var(--stone) } .cal .leg i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50% }
-  .resume p { margin: 0 0 12px }
+  .cal .calh button { width: 44px; padding: 0; background: none; box-shadow: none }
+  .cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 4px; text-align: center }
+  .cal .grid span { font-size: 12px; font-weight: 600; color: var(--ink2); padding: 2px 0 }
+  .cal .grid button { position: relative; min-height: 40px; height: 40px; padding: 0; background: none; box-shadow: none; font-size: 14px; font-weight: 500; color: var(--ink) }
+  .cal .grid button.done::before { content: ''; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--red) }
+  .cal .grid button.today { background: var(--ink); color: #fff; font-weight: 700 }
+  .cal .grid button.rep::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: 2px; border-radius: 50%; background: var(--blue-rest) }
+  .cal .grid button.done.rep::before { margin-left: -6px }
+  .cal .leg { display: flex; gap: 14px; margin: 8px 0 0; font-size: 12px; color: var(--ink2) } .cal .leg i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50% }
 
-  .mus { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0; font-size: .92rem }
-  .mus span { display: inline-flex; align-items: center; gap: 7px }
+  .mus { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0; font-size: 13px; font-weight: 500 }
+  .mus span { display: inline-flex; align-items: center; gap: 6px }
+  .mus b { font-weight: 700 }
 
-  /* Serie jako kropki: pełna zrobiona, połówka niepełna, przerywana pominięta */
-  .strip { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 }
-  .strip span { display: inline-flex; align-items: center; gap: 6px }
-  .strip i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(205,209,206,.6) }
+  /* Pasek serii (A14): kwadraciki; czerwony = zrobiona, niebieski = teraz. */
+  .strip { display: flex; flex-wrap: wrap; gap: 5px 4px; align-items: center; margin: 6px 0 }
+  .strip span { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px }
+  .strip i { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px #8E9AA0 }
   .strip i.done { background: var(--red); box-shadow: none }
   .strip i.part { background: linear-gradient(90deg, var(--red) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--red) }
-  .strip i.fresh { animation: dotdrop .6s cubic-bezier(.22,.8,.2,1) } /* nowa zrobiona seria wpada jak kropla */
-  @keyframes dotdrop { from { translate: 0 -12px; opacity: 0; filter: blur(2px) } }
-  .strip i.skip { box-shadow: none; border: 1.5px dashed var(--stone); background: linear-gradient(135deg, transparent 43%, var(--stone) 43% 57%, transparent 57%) }
-  .strip i.now { width: 16px; height: 16px; background: var(--blue); box-shadow: 0 0 0 3px rgba(106,167,255,.28) }
+  .strip i.fresh { animation: dotdrop .5s var(--ease) }
+  @keyframes dotdrop { from { translate: 0 -10px; opacity: 0 } }
+  .strip i.skip { box-shadow: inset 0 0 0 1.5px #B7C3C9; background: linear-gradient(135deg, transparent 43%, #B7C3C9 43% 57%, transparent 57%) }
+  .strip i.now { background: var(--blue-rest); box-shadow: none }
 
-  /* Trening */
+  /* Trening: seria (A14) */
   .wbar { display: flex; justify-content: space-between; align-items: center; gap: 12px }
   #wStrip { flex: 1 }
-  #work h1 { font-size: 1.6rem }
+  #work h1 { font-size: 30px }
   #work .mus, #work .note { margin: 6px 0 }
-  /* Animacja zajmuje całe wolne miejsce i zawsze mieści się w całości (nic nie jest ucięte przez przyciski). */
   .grow { flex: 1 1 0; min-height: 150px; display: flex; flex-direction: column; position: relative }
-  /* Przycisk instrukcji stoi obok licznika ćwiczeń, żeby nie zasłaniał animacji (np. taśmy TRX). */
   .wsub { display: flex; align-items: center; justify-content: space-between; gap: 12px }
-  /* Pastylka pomocnicza mniejsza na oko (36 px, prośba właściciela z 2026-10-14), a cel dotyku dalej 44 px dzięki niewidocznemu marginesowi. */
-  .chip { flex: none; position: relative; min-height: 36px; padding: 0 12px; font-size: .78rem } .chip::after { content: ''; position: absolute; inset: -4px 0 }
-  .grow .mv { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 8px 0 4px }
-  .grow .mv .move { flex: 1 1 0; height: 0; min-height: 0; max-height: none; width: 100%; aspect-ratio: auto !important }
+  #wProg { font-size: 13px; font-weight: 500 }
+  .chip { flex: none; position: relative; min-height: 36px; padding: 0 12px; font-size: 13px; text-transform: none } .chip::after { content: ''; position: absolute; inset: -4px 0 }
+  .grow .mv { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 6px 0 4px }
+  .grow .mv .move, .grow .mv .anim { flex: 1 1 0; height: 0; min-height: 0; max-height: none; width: 100%; aspect-ratio: auto !important }
 
-  /* Animacja ćwiczenia: kremowa postać, czerwień = spięty mięsień, zieleń = sprzęt, niebieski = guma */
-  .mv { margin: 14px 0 6px }
-  .move { display: block; width: 100%; max-height: 40vh; aspect-ratio: 3/2; margin: 0 auto; border-radius: 22px; border: 1px solid var(--line); background: var(--panel) }
+  /* Animacja ćwiczenia. Klip z trenerem/trenerką wprost na tle ekranu (zasada 2), z miękką maską krawędzi.
+     Ćwiczenia bez klipu: stara animacja na ciemnym polu (kremowa postać, czerwień = spięty mięsień, zieleń = sprzęt, niebieski = guma). */
+  .anim { position: relative; display: block; width: 100%; aspect-ratio: 1; margin: 0 auto; background: var(--bg) }
+  .anim video, .anim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); mask-image: radial-gradient(closest-side, #000 82%, transparent 100%) }
+  .mv { margin: 12px 0 6px }
+  .move { display: block; width: 100%; max-height: 40vh; aspect-ratio: 3/2; margin: 0 auto; border-radius: var(--r-lg); background: var(--panel) }
   .mv .move { width: auto; max-width: 100% }
-  .mv figcaption { display: flex; gap: 16px; justify-content: center; margin-top: 6px; font-size: .78rem; color: var(--stone) }
-  .mv figcaption span { display: inline-flex; align-items: center; gap: 7px }
+  .mv figcaption { display: flex; gap: 16px; justify-content: center; margin-top: 6px; font-size: 12px; color: var(--ink2) }
+  .mv figcaption span { display: inline-flex; align-items: center; gap: 6px }
+  .mv:has(.anim) figcaption { display: none } /* klip pokazuje mięśnie sam; legenda dotyczy tylko starej animacji */
   .eq { width: 16px; height: 4px; border-radius: 2px; background: var(--gear) }
   .eq.band { background: var(--blue) }
-  :is(.move, .breath) .ao { fill: var(--cream); stroke: var(--cream); stroke-width: 3; stroke-linejoin: round } :is(.move, .breath) .af { fill: var(--panel) }
-  :is(.move, .breath) .aho { fill: var(--cream) } :is(.move, .breath) .ahf { fill: var(--panel) } .move .an-far .ao, .move .an-far .aho { fill: #8E9892; stroke: #8E9892 }
-  .move .am { fill: var(--red) } :is(.move, .breath) .ad { fill: none; stroke: rgba(231,232,226,.32); stroke-width: 1; stroke-linecap: round }
+  .move .ao { fill: var(--cream); stroke: var(--cream); stroke-width: 3; stroke-linejoin: round } .move .af { fill: var(--panel) }
+  .move .aho { fill: var(--cream) } .move .ahf { fill: var(--panel) } .move .an-far .ao, .move .an-far .aho { fill: #8E9892; stroke: #8E9892 }
+  .move .am { fill: var(--muscle) } .move .ad { fill: none; stroke: rgba(231,232,226,.32); stroke-width: 1; stroke-linecap: round }
   .move .ae { fill: none; stroke: var(--cream); stroke-width: 1.5; stroke-linecap: round }
   .move .gr { stroke: rgba(231,232,226,.3); stroke-width: 1.5 }
   .move .pb { fill: var(--gear) } .move .pbl { stroke: var(--gear); stroke-width: 4; stroke-linecap: round }
@@ -391,150 +396,144 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .move .pg { stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round }
   .move .pq { stroke: var(--gear); stroke-width: 2.6; stroke-linecap: round; fill: none } .move .pw { fill: rgba(157,184,154,.14); stroke: var(--gear); stroke-width: 1.4 }
   .move .pt { fill: rgba(157,184,154,.22); stroke: var(--gear); stroke-width: 1 } .move .pc { stroke: var(--gear); stroke-width: 1.2; fill: none }
-  .stepper { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center }
-  .stepper button { width: 50px; height: 50px; min-height: 50px; padding: 0 }
-  .stepper output { text-align: center; font-size: 2.1rem; font-weight: 500; line-height: 1 }
+  /* Licznik powtórzeń i ciężar (A14): białe karty, duże lekkie liczby. */
+  .stepper { display: grid; grid-template-columns: 50px 1fr 50px; align-items: center; background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 6px }
+  .stepper button { width: 50px; height: 50px; min-height: 50px; padding: 0; box-shadow: inset 0 0 0 1.5px var(--track) }
+  .stepper output { text-align: center; font-size: 40px; font-weight: 300; letter-spacing: -.03em; line-height: 1 }
   .stepper.kg { grid-template-columns: 44px 1fr 44px }
   .stepper.kg button { width: 44px; height: 44px; min-height: 44px }
-  /* Ciężar wygląda jak przycisk (ramka i ołówek): dotknięcie otwiera suwak i pole do wpisania. */
-  .stepper.kg output { font-size: 1.35rem; cursor: pointer; border: 1.5px solid var(--line-strong); border-radius: 18px; padding: 4px 10px; margin: 0 6px; background: rgba(15,17,19,.18) }
-  .stepper.kg output .pen { width: .8em; height: .8em; margin-left: 6px; vertical-align: .05em; opacity: .75 } .stepper.kg small { display: block; font-size: .72rem; color: var(--stone); margin-top: 2px }
-  .rate { flex: none; margin: 0 0 6px } .rate .lbl { margin: 6px 0 4px } .rate .opts { gap: 6px; align-items: center; flex-wrap: nowrap } .rate .opts button { min-height: 44px; padding: 0 11px; font-size: .9rem; white-space: nowrap }
-  /* Liczby na pierwszej stronie wyników rosną z wysokością wiersza (--rows ustawia finish()), żeby nie nachodziły na podpisy na niskich ekranach. */
+  .stepper.kg output { font-size: 26px; font-weight: 400; cursor: pointer; padding: 4px 10px; margin: 0 6px; border-radius: var(--r) }
+  .stepper.kg output .pen { width: .7em; height: .7em; margin-left: 6px; vertical-align: .05em; opacity: .6 } .stepper.kg small { display: block; font-size: 12px; color: var(--ink2); margin-top: 2px }
+  .rate { flex: none; margin: 0 0 6px } .rate .lbl { margin: 8px 0 6px; font-size: 14px; color: var(--ink) }
+  /* „jak było?” i „coś bolało?” (A18): przełącznik segmentowy. */
+  .rate .opts { gap: 2px; align-items: center; flex-wrap: nowrap; padding: 4px; border-radius: var(--r); background: var(--track) }
+  .rate .opts button { flex: 1; min-height: 38px; padding: 0 8px; font-size: 13px; white-space: nowrap; background: none; box-shadow: none; border-radius: 5px; color: var(--ink-mid) }
+  .rate .opts button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
+  .rate .opts #rWhere { flex: none; padding: 0 6px }
   #dBlock { container-type: size; min-height: calc(var(--rows, 3) * 52px) }
-  #dBlock b { font-size: clamp(1.3rem, calc(100cqh / var(--rows, 3) * .48), 3.4rem) }
-  #rWhere { color: var(--red-txt); font-size: .9rem }
+  #dBlock b { font-size: clamp(26px, calc(100cqh / var(--rows, 3) * .48), 52px) }
+  #rWhere { color: var(--red-ink); font-size: 13px; font-weight: 600 }
+  .cheer { margin: 4px 0 12px; color: var(--ink2); font-size: 14px; line-height: 1.45; text-wrap: pretty }
 
-  /* Przerwa: tors z płucami (płeć z ankiety). Płuca oddychają: jaśnieją i ciemnieją w rytmie 3 s wdech, 3 s wydech.
-     Niebieskie w przerwie, czerwone w ostatnich sekundach odliczania (.hot) i w serii na czas (.work). */
-  #timer { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: inherit }
+  /* Przerwa (A17): odliczanie dużą lekką liczbą, płuca oddychają (niebieskie; czerwone w ostatnich sekundach i w serii na czas). */
+  #timer { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: var(--bg) }
   #timer .sheet { justify-content: center; text-align: center; padding-bottom: 22px }
   .breath { display: block; height: 104px; width: auto; aspect-ratio: 1; margin: 0 auto; flex: none;
     -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent) }
-  .breath .lung { fill: var(--blue); fill-opacity: .25; stroke: var(--blue); stroke-width: 1.2; stroke-linejoin: round; animation: breathe 6s ease-in-out infinite; transition: fill .4s, stroke .4s }
-  .breath .tr { fill: none; stroke: var(--cream); stroke-opacity: .5; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
-  #timer.work .lung, #timer.hot .lung { fill: var(--red); stroke: var(--red) }
-  @keyframes breathe { 0%, 100% { fill-opacity: .25 } 45%, 55% { fill-opacity: .95 } }
-  #tLabel { margin: 2px auto 0; font-size: .9rem }
-  /* Zdanie motywacji na przerwie; na bardzo niskich ekranach znika, żeby zostało miejsce na zegar i następne ćwiczenie. */
-  .mot { margin: 4px auto 0; max-width: 32ch; font-size: .95rem; line-height: 1.35; color: var(--stone); text-wrap: balance }
-  #tNum { font-size: min(22vw, 140px); font-weight: 500; line-height: 1; margin: 0 auto 6px; letter-spacing: -.01em }
-  #timer:not(:has(.mv)) #tNum { font-size: min(31vw, 200px) }
+  .breath .lung { fill: var(--blue-rest); fill-opacity: .2; stroke: var(--blue-rest); stroke-width: 1.2; stroke-linejoin: round; animation: breathe 10s ease-in-out infinite; transition: fill .4s, stroke .4s }
+  .breath .tr { fill: none; stroke: var(--ink); stroke-opacity: .45; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round }
+  .breath .ao { fill: var(--ink); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round } .breath .af { fill: var(--bg) } .breath .aho { fill: var(--ink) } .breath .ahf { fill: var(--bg) }
+  .breath .ad { fill: none; stroke: rgba(18,23,24,.25); stroke-width: 1; stroke-linecap: round }
+  #timer.work .lung, #timer.hot .lung { fill: var(--muscle); stroke: var(--red) }
+  @keyframes breathe { 0%, 100% { fill-opacity: .2 } 45%, 55% { fill-opacity: .9 } } /* 6 oddechów na minutę: 5 s wdech, 5 s wydech */
+  #tLabel { margin: 2px auto 0; font-size: 13px; font-weight: 600 }
+  .mot { margin: 4px auto 0; max-width: 32ch; font-size: 14px; line-height: 1.4; color: var(--ink2); text-wrap: balance }
+  #tNum { font-size: min(22vw, 120px); font-weight: 300; line-height: 1; margin: 0 auto 6px; letter-spacing: -.03em }
+  #timer:not(:has(.mv)) #tNum { font-size: min(28vw, 170px) }
   #timer:not(:has(.mv)) .breath { height: 150px }
-  #tNum .d { display: inline-block; width: .6em; text-align: center } #tNum .c { display: inline-block; width: .28em; text-align: center; transform: translateY(-.06em) }
+  #tNum .d { display: inline-block; width: .58em; text-align: center } #tNum .c { display: inline-block; width: .28em; text-align: center; transform: translateY(-.06em) }
   #timer.hot #tNum { color: var(--red) }
-  .track { height: 4px; border-radius: 4px; background: rgba(231,232,226,.16); margin: 4px 0 14px; overflow: hidden; flex: none }
-  .track span { display: block; height: 100%; border-radius: 4px; background: var(--blue); width: var(--p, 0%); transition: width .25s linear }
-  #timer.work .track span { background: var(--red) } #timer.prep .track span { background: var(--cream) }
-  #tNext { text-align: left; margin-top: 14px; border: 1px solid var(--line); border-radius: 22px; padding: 12px 14px }
+  .track { height: 4px; border-radius: 4px; background: var(--track); margin: 4px 0 14px; overflow: hidden; flex: none }
+  .track span { display: block; height: 100%; border-radius: 4px; background: var(--blue-rest); width: var(--p, 0%); transition: width .25s linear }
+  #timer.work .track span { background: var(--red) } #timer.prep .track span { background: var(--ink) }
+  #timer .row button { min-height: 48px } #tSkip { background: var(--red); color: #fff; box-shadow: none }
+  #tNext { text-align: left; margin-top: 14px; background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px }
   #tNext:has(.mv) { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column }
   #tNext .mv { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 8px 0 0 }
   #tNext:empty { display: none }
-  #tNext b { display: block; font-size: 1.25rem; font-weight: 500; text-transform: lowercase; line-height: 1.15 }
-  #tNext .mv .move { flex: 1 1 0; height: 0; min-height: 110px; max-height: none; width: 100%; aspect-ratio: auto !important; border: 0; background: none }
+  #tNext .lbl { margin: 0 } #tNext b { display: block; font-size: 17px; font-weight: 600; text-transform: lowercase; line-height: 1.2 }
+  #tNext .mv .move, #tNext .mv .anim { flex: 1 1 0; height: 0; min-height: 110px; max-height: none; width: 100%; aspect-ratio: auto !important }
+  #tNext .anim { background: var(--card) } #tNext .anim video { -webkit-mask-image: none; mask-image: none; mix-blend-mode: multiply }
 
-  /* Wyniki: dziś linią ciągłą, poprzednio przerywaną, w tej samej skali */
-  .cmp { --row: 76px; list-style: none; padding: 0; margin: 0 }
-  .cmp li { display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line) }
+  /* Wyniki (A18): dziś czerwona belka, poprzednio szara, w tej samej skali. */
+  .cmp { --row: 64px; list-style: none; padding: 0; margin: 0 }
+  .cmp li { display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 -1px 0 var(--line) }
   .cmp .t span { line-height: 1.15 }
-  .cmp .t { display: flex; justify-content: space-between; gap: 10px; font-weight: 600 }
-  .cmp .t b { white-space: nowrap; font-weight: 600 }
-  .bar { height: 6px; border-radius: 6px; margin-top: 8px; background: var(--cream); width: var(--w) }
-  .bar.was { height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--stone); margin-top: 7px }
+  .cmp .t { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 14px }
+  .cmp .t b { white-space: nowrap; font-weight: 700 }
+  .bar { height: 7px; border-radius: 2px; margin-top: 6px; background: var(--red); width: var(--w) }
+  .bar.was { height: 7px; border-radius: 2px; background: var(--bar-last); border: 0; margin-top: 3px }
 
   dialog:focus { outline: none }
-  #sheet { background: #38423E; color: var(--cream); border: 1px solid var(--line); border-radius: 28px; padding: 16px 18px 20px; width: min(560px, 94vw); max-height: 88dvh; overflow-y: auto }
-  #sheet::backdrop { background: rgba(15,17,19,.62) }
-  dialog { background: #38423E; color: var(--cream); border: 1px solid var(--line); border-radius: 28px; padding: 18px; width: min(560px, 94vw); max-height: 90dvh; overflow-y: auto }
-  dialog::backdrop { background: rgba(15,17,19,.62) }
-  /* Otwarte okno przewija tylko siebie: koniec listy nie przesuwa ekranu pod spodem, ten stoi, dopóki okno jest otwarte. */
+  /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
+  #sheet { background: var(--bg); color: var(--ink); border: 0; border-radius: 16px 16px 0 0; padding: 18px 16px 22px; width: min(560px, 100vw); max-width: 100vw; max-height: 92dvh; overflow-y: auto;
+    margin: auto auto 0; box-shadow: 0 -10px 30px -10px rgba(15,30,40,.3) }
+  #sheet::backdrop, dialog::backdrop { background: rgba(18,23,24,.38) }
+  dialog { background: var(--bg); color: var(--ink); border: 0; border-radius: var(--r-lg); padding: 18px 16px; width: min(560px, 94vw); max-height: 90dvh; overflow-y: auto; box-shadow: 0 20px 50px -20px rgba(15,30,40,.5) }
   dialog, #dlgBody { overscroll-behavior: contain } html:has(dialog[open]), html:has(dialog[open]) body { overflow: hidden }
-  dialog h1 { font-size: 1.5rem; margin: 0; flex: 1 }
+  dialog h1 { font-size: 30px; margin: 0; flex: 1 }
   dialog h2 { margin: 6px 0 8px }
-  /* Karta ćwiczenia: dwie pełne strony z przyciąganiem przewijania (animacja, potem instrukcja), żeby nic nie było ucięte w połowie. */
-  #dlg[open] { display: flex; flex-direction: column; height: 90dvh; overflow: hidden }
-  #dlg.small[open] { height: fit-content }
-  /* Małe okienka (imię, ból): treść ma wysokość swojej zawartości. Z flex: 1 (podstawa 0) Safari na iPhonie liczyło
-     wysokość okienka „pod treść” z zera i zostawał sam nagłówek, bez pola i przycisków; Chrome liczył z zawartości.
-     Na bardzo niskim ekranie treść może się skurczyć i przewija się w środku, zamiast uciekać pod krawędź. */
+  /* Karta ćwiczenia „jak wykonać” (A8): animacja na całą szerokość wprost na tle, potem mięśnie, wskazówka trenera, kroki. */
+  #dlg[open] { display: flex; flex-direction: column; height: 92dvh; overflow: hidden; width: min(560px, 100vw); max-width: 100vw; margin: auto auto 0; border-radius: 16px 16px 0 0 }
+  #dlg.small[open] { height: fit-content; margin: auto; border-radius: var(--r-lg); width: min(420px, 92vw) }
   #dlg.small #dlgBody { flex: 0 1 auto }
-  /* Samouczek (od 2026-10-19): zaznaczone miejsce w kółku/ramce, reszta przyciemniona, dymek z jednym zdaniem i dużymi przyciskami. */
   #tour { position: fixed; inset: 0; z-index: 20 }
-  #tourHole { position: fixed; border-radius: 22px; box-shadow: 0 0 0 9999px rgba(15,17,19,.78); outline: 2.5px solid var(--cream); outline-offset: 4px; transition: all .3s var(--ease); pointer-events: none }
+  #tourHole { position: fixed; border-radius: var(--r-lg); box-shadow: 0 0 0 9999px rgba(18,23,24,.62); outline: 2px solid #fff; outline-offset: 4px; transition: all .3s var(--ease); pointer-events: none }
   #tourHole.none { width: 0 !important; height: 0 !important; outline: 0; left: 50% !important; top: 50% !important }
-  #tourBox { position: fixed; left: 18px; right: 18px; max-width: 524px; margin: 0 auto; padding: 18px 18px 12px; border: 1px solid var(--line-strong); border-radius: 24px; background: #38423E }
-  #tourBox p { margin: 0 0 14px } #tourText { font-size: 1.15rem; line-height: 1.4 } #tourStep { margin-bottom: 6px !important }
-  #tourBox .row { display: flex; flex-direction: column; gap: 6px } #tourBox .row button { width: 100% }
+  #tourBox { position: fixed; left: 16px; right: 16px; max-width: 528px; margin: 0 auto; padding: 16px 16px 12px; border-radius: var(--r-lg); background: var(--card); color: var(--ink); box-shadow: 0 20px 50px -20px rgba(15,30,40,.5) }
+  #tourBox p { margin: 0 0 14px } #tourText { font-size: 15px; line-height: 1.45 } #tourStep { margin-bottom: 6px !important }
+  #tourBox .row { display: flex; flex-direction: column; gap: 4px } #tourBox .row button { width: 100% }
   @media (prefers-reduced-motion: reduce) { #tourHole { transition: none } }
-  #ask { width: min(420px, 88vw); padding: 22px 20px 16px }
-  #ask p { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.45; white-space: pre-line } #ask p:empty { display: none }
-  /* Wiadomość od trenera: osobna ramka na górze okienka, żeby nie ginęła wśród komunikatów o planie i diecie. */
-  #ask .tmsg { margin: 0 0 18px; padding: 12px 16px 14px; border: 1.5px solid var(--cream); border-radius: 18px; background: rgba(231,232,226,.06) }
-  #ask .tmsg .lbl { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--cream) } #ask .tmsg .ico { width: 18px; height: 18px }
-  #ask .tmsg #askMsgText { margin: 0; font-size: 1.15rem; font-weight: 600 }
-  #ask .row { display: flex; flex-direction: column; gap: 8px }
-  #ask .row button { width: 100% }
-  .hello { display: block; margin: 0; padding: 0; min-height: 44px; border: 0; border-radius: 0; text-align: left; text-transform: none; font-size: 1.25rem; font-weight: 600; color: var(--cream); background: none }
-  .cheer { margin: 2px 0 12px; color: var(--cream); line-height: 1.4; text-wrap: pretty }
+  #ask { width: min(420px, 90vw); padding: 18px 16px 16px }
+  #ask p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; white-space: pre-line } #ask p:empty { display: none }
+  /* Wiadomość od trenera: biała karta z niebieską ikoną na górze okienka. */
+  #ask .tmsg { margin: 0 0 16px; padding: 12px 14px; background: var(--card); box-shadow: var(--sh); border-radius: var(--r) }
+  #ask .tmsg .lbl { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--blue-ink) } #ask .tmsg .ico { width: 18px; height: 18px }
+  #ask .tmsg #askMsgText { margin: 0; font-size: 16px; font-weight: 500 }
+  #ask .row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px } #ask .row #askYes { order: 2 } #ask .row #askNo { order: 1; background: none; box-shadow: inset 0 0 0 1.5px var(--track) }
+  #ask .row button { width: 100% } #ask .row:has(#askNo[hidden]) { grid-template-columns: 1fr }
+  .hello { display: block; margin: 0; padding: 0; min-height: 36px; border: 0; border-radius: 0; text-align: left; text-transform: none; font-size: 13px; font-weight: 500; color: var(--ink2); background: none; box-shadow: none }
   .ask-name { display: flex; flex-direction: column; gap: 12px; padding-top: 4px }
-  .ask-name p { margin: 0 }
-  .ask-name input { width: 100%; min-height: 56px; text-align: center; background: rgba(15,17,19,.18); color: var(--cream); border: 1.5px solid var(--line-strong); border-radius: 999px; font: 600 1.25rem var(--font) }
-  .ask-name input:focus { outline: none; border-color: var(--blue) }
-  .ask-name input::placeholder { color: var(--stone); opacity: .5 }
-  /* Ciężar do wpisania: duża liczba, suwak co 0,25 kg, pole do wpisania. */
-  .ask-kg output { text-align: center; font-size: 2.4rem; font-weight: 500; line-height: 1 }
-  .ask-kg input[type=range] { min-height: 44px; padding: 0; border: 0; background: none; accent-color: var(--cream) }
+  .ask-name p { margin: 0; color: var(--ink2); font-size: 14px }
+  .ask-kg output { text-align: center; font-size: 44px; font-weight: 300; letter-spacing: -.03em; line-height: 1 }
+  .ask-kg input[type=range] { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--ink) }
   #dlgBody { flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none }
   .pg { min-height: 100%; scroll-snap-align: start; display: flex; flex-direction: column }
   .pg .mv { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 4px 0 }
-  .pg .mv .move { flex: 1 1 0; height: 0; min-height: 0; max-height: none; width: 100%; aspect-ratio: auto !important; border: 0; background: none }
-  .pg .note { margin: 0 0 4px; flex: none; border: 0; padding: 0 }
-  .mus b { font-weight: 600 }
-  .more { align-self: center; border: 0; min-height: 44px; color: var(--stone); font-size: .88rem; gap: 6px }
+  .pg .mv .move, .pg .mv .anim { flex: 1 1 0; height: 0; min-height: 0; max-height: none; width: 100%; aspect-ratio: auto !important }
+  .pg .note { margin: 0 0 4px; flex: none }
+  .more { align-self: center; background: none; box-shadow: none; min-height: 44px; color: var(--ink2); font-size: 13px; gap: 6px }
 
-  /* Niskie ekrany: ciaśniejsza legenda, żeby pierwsza strona nadal mieściła się w całości. */
   @media (max-height: 780px) {
     .stats > div { padding: 6px 12px 7px }
-    #work .note { padding: 8px 14px }
-    /* Na niskim ekranie trening pokazuje tylko mięśnie główne (pomocnicze zostają w karcie ćwiczenia), żeby animacja była większa. */
+    #work .note { padding: 8px 12px }
     #work .mus span:has(.sw.s) { display: none }
+    #hName { font-size: 34px }
   }
-  /* Bardzo niskie ekrany (iPhone SE, Safari z paskami na górze i na dole): ciaśniejszy ekran serii, żeby przyciski na dole
-     nie zasłaniały animacji i notatki trenera. Poniżej 600 px znika jeszcze linia mięśni (jest w karcie ćwiczenia). */
   @media (max-height: 700px) {
-    .page1 .garden, .figpage .garden { min-height: 236px }
-    #work h1 { font-size: 1.35rem }
+    #work h1 { font-size: 26px }
     .grow { min-height: 110px }
     #work .dock { padding-top: 10px }
-    .stepper { grid-template-columns: 44px 1fr 44px }
+    .stepper { grid-template-columns: 44px 1fr 44px; padding: 4px }
     .stepper button { width: 44px; height: 44px; min-height: 44px }
-    .stepper output { font-size: 1.8rem }
+    .stepper output { font-size: 34px }
     .stepper.kg { grid-template-columns: 44px 1fr 44px }
     #work .dock > * + * { margin-top: 8px }
-    /* Pasek celu w jednej linii (liczba i jednostka obok siebie): miejsce idzie do animacji. */
-    /* Gdy jednostka się nie mieści (większa czcionka systemowa), schodzi do drugiej linii zamiast wchodzić na sąsiednią kolumnę. */
     #work .stats > div { padding: 5px 12px 6px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px }
-    #work .stats small { flex-basis: 100% } #work .stats b { display: inline; font-size: 1.15rem } #work .stats i { display: inline }
-    #work .wsub .chip { min-height: 36px }
+    #work .stats small { flex-basis: 100% } #work .stats b { display: inline; font-size: 20px } #work .stats i { display: inline }
     #work .primary { min-height: 48px }
+    #hFig { min-height: 150px }
+    #dolMenu { margin-top: 6px }
   }
-  @media (max-height: 600px) { #work .mus, .mot, #work .mv figcaption, .page1 .key { display: none } } /* legenda animacji jest w karcie ćwiczenia; na starcie zasłaniałby ją „zacznij” */
+  @media (max-height: 600px) { #work .mus, .mot, #work .mv figcaption, .page1 .key { display: none } #hName { font-size: 30px } }
   @media (prefers-reduced-motion: reduce) {
     .plot *, .float span, .strip i, .bump, .body .ld, .wiecej { animation: none !important }
     .primary .ico { transition: none; translate: none !important }
     .breath .lung { animation: none; fill-opacity: .6 }
+    button { transition: none }
   }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><pattern id="rain" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" fill="#3F4A46"/><circle cx="2.25" cy="2.25" r="1.1" fill="#FF6B6B"/></pattern></defs>
+  <defs><pattern id="rain" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" fill="#E3E9EC"/><circle cx="2.25" cy="2.25" r="1.1" fill="#FF6B6B"/></pattern></defs>
 </svg>
 
 <section id="gate" class="sheet" hidden>
   <header class="head"><span class="brand"><span data-t="brand">trening</span><i class="dot b"></i><i class="dot r"></i></span>
     <div class="langs"><button data-lang="pl" aria-label="polski">PL</button><button data-lang="en" aria-label="English">EN</button></div></header>
   <div class="gate">
+    <div class="fig"><video class="hero-fig" src="render/start/start-K.mp4" autoplay muted loop playsinline aria-hidden="true"></video></div>
     <h1 class="float" id="gTitle"></h1>
     <p class="stone" data-t="gateIntro">Wpisz swoje inicjały i kod od trenera. Wystarczy raz, potem aplikacja działa też bez zasięgu.</p>
     <label class="lbl" for="gIni" data-t="initials">Inicjały</label>
@@ -570,22 +569,21 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   <div id="page1" class="page1">
   <!-- Od 2026-10-22: powitanie i ustawienia w prawym górnym rogu, nawigacja w dolnym pasku (kontakt z trenerem na środku). -->
   <header class="head">
-    <div><span class="brand"><span data-t="brand">trening</span><i class="dot b"></i><i class="dot r"></i></span><span id="today" class="lbl"></span></div>
-    <div class="hright"><button id="hello" class="hello" hidden aria-label="Zmień imię" data-ta="changeName"></button><button id="setBtn" class="gear" hidden aria-label="ustawienia" data-ta="menuSet"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><path d="M10.3 3.6h3.4l.5 2.3 1.6.9 2.2-.8 1.7 2.9-1.7 1.6v1.9l1.7 1.6-1.7 2.9-2.2-.8-1.6.9-.5 2.3h-3.4l-.5-2.3-1.6-.9-2.2.8-1.7-2.9 1.7-1.6v-1.9L4.3 8.9 6 6l2.2.8 1.6-.9Z"/></svg></button></div>
+    <span class="brand"><span data-t="brand">trening</span><i class="dot b"></i><i class="dot r"></i></span>
+    <div class="hright"><button id="setBtn" class="gear" hidden aria-label="ustawienia" data-ta="menuSet"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8"/><path d="M10.3 3.6h3.4l.5 2.3 1.6.9 2.2-.8 1.7 2.9-1.7 1.6v1.9l1.7 1.6-1.7 2.9-2.2-.8-1.6.9-.5 2.3h-3.4l-.5-2.3-1.6-.9-2.2.8-1.7-2.9 1.7-1.6v-1.9L4.3 8.9 6 6l2.2.8 1.6-.9Z"/></svg></button></div>
   </header>
+  <div class="hgreet"><span><button id="hello" class="hello" hidden aria-label="Zmień imię" data-ta="changeName"></button><span id="today" class="hello"></span></span><button id="repCard" class="repcard" hidden><span><b data-t="repTitle">raport dnia</b><small data-t="repCardSub">sen, woda, energia · 30 s</small></span></button></div>
   <div id="resume" class="resume" hidden>
     <p id="resumeName"></p>
     <div class="row"><button id="resumeBtn" class="primary" data-t="resume">wznów</button><button id="dropBtn" data-t="discard">porzuć</button></div>
   </div>
   <p id="hNet" class="note gap" role="status" hidden></p>
-  <button id="repCard" class="repcard" hidden><span><b data-t="repTitle">raport dnia</b><small data-t="repCardSub">sen, woda, energia · 30 s</small></span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 12h5m-2-2.5 2.5 2.5-2.5 2.5"/></svg></button>
-  <div id="tabs" class="tabs" role="tablist" aria-label="Treningi tygodnia" data-ta="weekTabs"></div>
-  <div id="tabsExtra" class="tabs-extra" role="group" hidden></div>
   <div id="planHead">
-    <h1 id="hName" class="float"></h1>
-    <p id="hSub" class="stone"></p>
+    <div class="hhero"><h1 id="hName" class="float"></h1><p id="hSub"></p></div>
     <div id="hBlock" class="stats"></div>
-    <div id="hFig" class="garden"></div>
+    <div id="hFig"></div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Treningi tygodnia" data-ta="weekTabs"></div>
+    <div id="tabsExtra" class="tabs-extra" role="group" hidden></div>
   </div>
   </div>
   <div id="plan">
@@ -597,12 +595,12 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   <div id="empty" class="gate" hidden><h1 class="float" id="eTitle"></h1><p class="stone" id="eText"></p></div>
   <div class="dock"><button id="wiecej" class="wiecej" hidden aria-label="pokaż spis ćwiczeń" data-ta="moreList"><svg class="ico" viewBox="0 0 24 24"><path d="m7 6 5 5 5-5M7 12l5 5 5-5"/></svg></button><button id="startBtn" class="primary"></button>
     <nav id="dolMenu" aria-label="Menu" data-ta="menu">
-      <button id="navStart" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4Z"/></svg><span data-t="menuStart">start</span></button>
+      <button id="navStart" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg><span data-t="menuStart">start</span></button>
       <button data-sheet="imp"><svg class="ico" viewBox="0 0 24 24"><path d="M7.5 15.5h9a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.6-1.3A4.2 4.2 0 0 0 7.5 15.5Z"/><path d="M12 11.5v8m-2.8-2.8 2.8 2.8 2.8-2.8"/></svg><span data-t="menuImport">import</span></button>
-      <button data-sheet="lib"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="2.6"/><circle cx="15.6" cy="10.2" r="2.6"/><circle cx="8.4" cy="10.2" r="2.6"/><circle cx="12" cy="13.8" r="2.6"/><path d="M12 16.4V21"/></svg><span data-t="menuLib">ćwiczenia</span></button>
-      <a id="waFab" class="mid" hidden target="_blank" rel="noopener" aria-label="napisz do trenera (WhatsApp)" data-ta="waBtn"><span class="krag"><svg class="ico" viewBox="0 0 24 24"><path d="M4.5 18.5 5.6 15A7.5 7.5 0 1 1 9 18.4Z"/><path d="M9 10.5h6M9 13.5h4"/></svg></span><span data-t="menuTrainer">trener</span></a>
-      <button data-sheet="diet" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M8 3v18M5.5 3v4.5a2.5 2.5 0 0 0 5 0V3M16.5 21V3c-1.9 1.3-3 4.2-3 7.6 0 1.6 1 2.9 3 2.9"/></svg><span data-t="menuDiet">dieta</span><i class="kropka" hidden></i></button>
-      <button data-sheet="hist"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-t="menuHist">historia</span></button>
+      <button data-sheet="lib"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12h1M6 8H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1ZM9 12h6M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1a1 1 0 0 0-1 1ZM18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M22 12h-1"/></svg><span data-t="menuLib">ćwiczenia</span></button>
+      <a id="waFab" class="mid" hidden target="_blank" rel="noopener" aria-label="napisz do trenera (WhatsApp)" data-ta="waBtn"><span class="krag"><svg class="ico" viewBox="0 0 24 24"><path d="m3 20 1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48 3.255 2.777 3.695 7.266 1.029 10.501-2.666 3.235-7.615 4.215-11.574 2.293L3 20"/></svg></span><span data-t="menuTrainer">trener</span></a>
+      <button data-sheet="diet" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16a1 1 0 0 1 1 1v.5c0 1.5-2.517 5.573-4 6.5v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-1c-1.687-1.054-4-5-4-6.5V12a1 1 0 0 1 1-1ZM18.5 11c.351-1.017.426-2.236.5-3.714V6h-2.256c-2.83 0-4.616.804-5.64 2.076M5.255 11.008A12.204 12.204 0 0 1 5 9V8h1.755c.98 0 1.801.124 2.479.35M8 8l1-4 4 2.5M13 11v-.5a2.5 2.5 0 1 0-5 0v.5"/></svg><span data-t="menuDiet">dieta</span><i class="kropka" hidden></i></button>
+      <button data-sheet="hist"><svg class="ico" viewBox="0 0 24 24"><path d="M12 8v4l2 2M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg><span data-t="menuHist">historia</span></button>
     </nav>
   </div>
 </main>
@@ -915,6 +913,13 @@ const LIVE = { M: ['ruch1', 'ruch2'], K: ['ruch1', 'ruch2'] }; // 13.11: krąże
 const LIVE_IDS = ['chest', 'shoulders', 'biceps', 'forearms', 'abs', 'obliques', 'quads', 'adductors', 'traps', 'triceps', 'lats', 'midback', 'lowerback', 'glutes', 'hamstrings', 'calves'];
 const LIVE_IDLE = [7000, 12000]; // ruch po tylu ms bez dotykania (losowo z przedziału)
 let live = null;
+// Postać na starcie (od 2.12.2026): film trenera albo trenerki z przodu i z tyłu, wprost na tle (render/start). Mięśnie w filmie są stałe
+// (decyzja właściciela: na razie jedna animacja); mięśnie dnia widać w spisie ćwiczeń i w karcie ćwiczenia.
+function heroFig(box) {
+  const src = `render/start/start-przod-tyl-${SEX === 'K' ? 'K' : 'M'}.mp4`;
+  if (box.querySelector('video')?.getAttribute('src') === src) return;
+  box.innerHTML = `<video class="hero-fig" src="${src}" autoplay muted loop playsinline aria-label="${t('heroAria')}"></video>`;
+}
 const liveSrc = clip => `render/glowna/${SEX === 'K' ? 'K' : 'M'}-${clip}.mp4`;
 function liveGL(cv) {
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
@@ -1008,11 +1013,18 @@ function liveStop() {
 }
 
 // --- ćwiczenie
+// Klipy z trenerem i trenerką (od 2.12.2026): render/cw/{ćwiczenie}-{K|M}.mp4, 720×720, tło jak tło aplikacji, pętla; obok miniatura .jpg.
+// Klip płci z ankiety, a gdy go nie ma, klip drugiej płci (decyzja właściciela: klip lepszy niż brak). Bez klipu zostaje stara animacja
+// na ciemnym polu; nowe klipy dopisuje się do CLIPS.
+const CLIPS = new Set('brzuszki-K dipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
+const clipFor = id => { const s = SEX === 'K' ? 'K' : 'M'; return [`${id}-${s}`, `${id}-${s === 'K' ? 'M' : 'K'}`].find(c => CLIPS.has(c)) || null; };
+const clipFig = id => { const c = clipFor(id); return c ? `<div class="anim"><video src="render/cw/${c}.mp4" poster="render/cw/${c}.jpg" autoplay muted loop playsinline preload="auto" aria-label="${t('moveAria')}"></video></div>` : moveFig(id); };
+const thumbFig = id => { const c = clipFor(id); return c ? `<span class="thumb"><img src="render/cw/${c}.jpg" alt="" loading="lazy"></span>` : moveFig(id); };
 // Animacja ruchu z legendą (ćwiczenie spoza biblioteki nie ma animacji, zostaje opis i wideo).
 const moveBlock = id => {
-  if (!EX_MOVE[id]) return '';
+  if (!EX_MOVE[id] && !clipFor(id)) return '';
   const g = moveGear(id);
-  return `<figure class="mv">${moveFig(id)}<figcaption><span><i class="sw"></i>${t(EXERCISES[id]?.rozc ? 'legStretch' : 'legWork')}</span>${g.tool ? `<span><i class="eq"></i>${t('legGear')}</span>` : ''}${g.band ? `<span><i class="eq band"></i>${t('legBand')}</span>` : ''}</figcaption></figure>`;
+  return `<figure class="mv">${clipFig(id)}<figcaption><span><i class="sw"></i>${t(EXERCISES[id]?.rozc ? 'legStretch' : 'legWork')}</span>${g.tool ? `<span><i class="eq"></i>${t('legGear')}</span>` : ''}${g.band ? `<span><i class="eq band"></i>${t('legBand')}</span>` : ''}</figcaption></figure>`;
 };
 // pct = dopisz udział mięśnia w ćwiczeniu (główny liczy się podwójnie względem pomocniczego).
 const musLine = (e, pct) => {
@@ -1081,7 +1093,7 @@ const ileTren = () => allPlans().filter(p => !p.extra).length;
 function renderHome() {
   const plans = allPlans();
   $('repCard').hidden = !repDue(); netNote();
-  $('today').textContent = new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
+  $('today').textContent = (myName() ? ' · ' : '') + new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
   hello(); kropkaDiety();
   $('resume').hidden = !cur;
   netNote(); // z banerem „w toku” albo informacją o serwisie legenda się chowa, żeby pierwsza strona się mieściła
@@ -1107,17 +1119,18 @@ function renderHome() {
   if (tabW) $('tabs').style.setProperty('--tab', Math.min(tabW, $('tabs').clientWidth) + 'px');
   $('tabsExtra').innerHTML = `<span class="lbl">${t('extra')}</span>` + plans.map((p, k) => p.extra ? tab(p, k) : '').join('');
   const p = plans[sel], prev = prevOf(p.name), week = p.name.match(/^T(\d+)/)?.[1];
-  floatText($('hName'), short(p.name).toLowerCase(), !plotted && !$('home').hidden);
-  $('hSub').textContent = [p.extra && t('extra'), t('nExercises', p.items.length), p.name.match(/\((.*)\)\s*$/)?.[1], week && t('week', week)].filter(Boolean).join(' · '); // bez dnia tygodnia: data jest u góry (2026-10-22)
+  floatText($('hName'), short(p.name), !plotted && !$('home').hidden);
+  $('hSub').textContent = [p.extra && t('extra'), t('nExercises', p.items.length), p.name.match(/\((.*)\)\s*$/)?.[1], `~${estimate(p)} min`, week && t('week', week)].filter(Boolean).join('\n'); // w kolumnie po prawej od nazwy (wzór A6); bez dnia tygodnia: data jest u góry
   // Postać rysuje się tylko, gdy coś się zmieniło (trening, płeć, język, ekran): drugie odświeżenie po pobraniu rozpiski nie przerywa
   // animacji rysowania przy starcie (poprawka z 2026-10-22). Animacja zużywa się dopiero na widocznym ekranie.
   const widac = !$('home').hidden, figKey = [sel, p.name, p.items.map(i => i.ex + ':' + i.sets).join(), SEX, LANG, innerWidth, innerHeight, widac].join('|');
-  if (figKey !== lastFig || !plotted && widac) { const plot = !plotted && widac, load = muscleLoad(p.items); drawFigure($('hFig'), load, { plot }); liveFigure($('hFig'), load, plot); lastFig = figKey; if (widac) plotted = true; }
+  if (figKey !== lastFig || !plotted && widac) { const plot = !plotted && widac, load = muscleLoad(p.items); heroFig($('hFig')); lastFig = figKey; if (widac) plotted = true; }
   wiecej();
   $('hBlock').innerHTML = cells([[t('sets'), steps(p).length], [t('time'), `~${estimate(p)}`, t('minutes', estimate(p))], [t('lastTime'), prev ? prev.reps : '—', prev ? t('repsOn', day(prev.t0)) : t('none')]]);
   $('hNote').hidden = !p.note; $('hNote').textContent = p.note;
-  $('hParts').innerHTML = p.items.map((it, j) => `<li><button data-j="${j}"><span>${esc(exName(it))}<small>${t('partLine', it.sets, esc(goal(it)), fmt(it.rest))}</small></span>${ico('next')}</button></li>`).join('')
+  $('hParts').innerHTML = p.items.map((it, j) => `<li><button data-j="${j}">${thumbFig(it.ex)}<span>${esc(exName(it))}<small>${t('partLine', it.sets, esc(goal(it)), fmt(it.rest))}</small></span>${ico('next')}</button></li>`).join('')
     + (sel < imported.length ? `<li><button data-del="${sel}" class="ghost">${t('delWorkout')}</button></li>` : '');
+  stillMoves($('hParts'));
   $('startBtn').innerHTML = `${t('startN', esc(short(p.name).toLowerCase()))}${ico('go')}`;
 }
 // Inny trening: postać rysuje się od nowa, jak po włączeniu aplikacji (prośba właściciela z 2026-10-22); ten sam trening bez animacji.
@@ -1135,7 +1148,7 @@ $('hist').onclick = e => {
 };
 function renderLib() {
   $('lib').innerHTML = Object.entries(EXERCISES).map(([id, e]) => [id, exLoc(e)]).sort((a, b) => a[1].name.localeCompare(b[1].name, LANG))
-    .map(([id, e]) => `<button data-ex="${id}">${moveFig(id)}<span>${esc(e.name)}<small>${e.p.map(m => muscleName(m)).join(', ')}</small></span></button>`).join('');
+    .map(([id, e]) => `<button data-ex="${id}">${thumbFig(id)}<span>${esc(e.name)}<small>${e.p.map(m => muscleName(m)).join(', ')}</small></span></button>`).join('');
   stillMoves($('lib'));
 }
 renderLib();
@@ -1358,6 +1371,7 @@ function show(id) {
   if (id === 'home' && auth && load('ankietaBraki', 0)) return showGap();
   const back = training();
   for (const s of ['gate', 'gap', 'form', 'home', 'work', 'timer', 'done']) $(s).hidden = s !== id;
+  for (const v of document.querySelectorAll('#home video, #gate video')) v.closest('[hidden]') ? v.pause() : v.play().catch(() => {});
   scrollTo(0, 0);
   if (id === 'home' && back) notices(); // rozpiska albo dieta, która przyszła w trakcie treningu
 }
@@ -1922,7 +1936,7 @@ function notices() {
 }
 // Samouczek: przejście po ekranie startowym, jedno miejsce i jedno zdanie na krok. Sam pokazuje się raz (po ankiecie, imieniu
 // i komunikatach), „pomiń” na każdym kroku, a w ustawieniach „pokaż samouczek” powtarza go w każdej chwili (prośba właściciela z 2026-10-15).
-const TOUR = [[null, 'tour1'], ['#tabs', 'tour2'], ['#hFig .views', 'tour3'], ['#startBtn', 'tour4'], ['#dolMenu', 'tour5'], ['#repCard', 'tour6'], ['#waFab', 'tour7'], ['#setBtn', 'tour8'], [null, 'tour9']];
+const TOUR = [[null, 'tour1'], ['#tabs', 'tour2'], ['#hFig', 'tour3'], ['#startBtn', 'tour4'], ['#dolMenu', 'tour5'], ['#repCard', 'tour6'], ['#waFab', 'tour7'], ['#setBtn', 'tour8'], [null, 'tour9']];
 // Po zmianie wyglądu (2026-10-22) osoba, która zna już aplikację, dostaje raz krótką wiadomość z ramką na ustawieniach (tam jest samouczek).
 const NEWLOOK = [['#setBtn', 'newLook']];
 let tourAt = -1, tourList = [];
