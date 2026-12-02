@@ -242,6 +242,15 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .err { color: var(--red-ink) }
   /* Ankieta: pytania jedno pod drugim, odpowiedzi jako pastylki (wybrana czarna), liczby w trzech polach. */
   .ask { margin: 22px 0 0; padding: 0; border: 0; min-width: 0 }
+  .fhead .fsp { width: 44px } .fhead #fPrev.hide { visibility: hidden }
+  .fbar { height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; margin: 2px 0 14px; flex: none } .fbar b { display: block; height: 100%; width: var(--p, 20%); background: var(--red); border-radius: 2px; transition: width .3s var(--ease) }
+  #fQs .off { display: none !important }
+  /* Jedna odpowiedź z kilku (do 4): pełne wiersze z kółkiem (wzór A3); wiele odpowiedzi: pastylki z ptaszkiem. */
+  .opts.full { flex-direction: column; flex-wrap: nowrap; gap: 8px }
+  .opts.full button { width: 100%; justify-content: space-between; min-height: 52px; font-size: 15px; padding: 0 14px }
+  .opts.full button::after { content: ''; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--track); flex: none }
+  .opts.full button[aria-pressed=true]::after { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121718' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 15px no-repeat; box-shadow: none }
+  .opts.many button[aria-pressed=true]::before { content: ''; width: 14px; height: 14px; margin-right: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat }
   .ask legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 15px; line-height: 1.3 }
   .opts { display: flex; flex-wrap: wrap; gap: 8px }
   .opts button { min-height: 44px; padding: 0 14px; font-size: 14px; text-transform: none; color: var(--ink) }
@@ -557,11 +566,13 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
 </section>
 
 <section id="form" class="sheet" hidden>
-  <header class="head"><span class="brand"><span data-t="brand">trening</span><i class="dot b"></i><i class="dot r"></i></span></header>
+  <!-- Ankieta w krokach (wzór A3, od 2.12.2026): o Tobie, trening, możliwości, zdrowie, odżywianie i zgoda; pasek postępu i „wstecz”. -->
+  <header class="head fhead"><button id="fPrev" class="gear" aria-label="wstecz" data-ta="back"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M5 12l6 6M5 12l6-6"/></svg></button><span id="fStep" class="lbl"></span><span class="fsp"></span></header>
+  <div class="fbar"><b id="fBar"></b></div>
   <h1 class="float" id="fTitle"></h1>
-  <p class="stone" data-t="surveyIntro">Z tych odpowiedzi trener ułoży Twój plan. Zaznacz to, co do Ciebie pasuje.</p>
+  <p id="fIntro" class="stone" data-t="surveyIntro">Z tych odpowiedzi trener ułoży Twój plan. Zaznacz to, co do Ciebie pasuje.</p>
   <div id="fQs"></div>
-  <p class="stone fine" data-t="surveyFine">Odpowiedzi służą tylko do układania Twojego planu. Jeśli zechcesz je usunąć, napisz do trenera: z bazy znikną od razu, a z kopii zapasowych najpóźniej po 5 tygodniach.</p>
+  <p id="fFine" class="stone fine" data-t="surveyFine">Odpowiedzi służą tylko do układania Twojego planu. Jeśli zechcesz je usunąć, napisz do trenera: z bazy znikną od razu, a z kopii zapasowych najpóźniej po 5 tygodniach.</p>
   <div class="dock"><p id="fMsg" class="err" role="alert"></p><button id="fBtn" class="primary" data-t="surveySave">zapisz i przejdź dalej</button><button id="fCancel" class="ghost" hidden data-t="surveyBack">wróć bez zmian</button></div>
 </section>
 
@@ -2106,7 +2117,8 @@ function renderSurvey() {
     }
     if (qs[i].typ !== 'liczba') {
       const p = qs[i];
-      html.push(`<fieldset class="ask" data-q="${p.id}"><legend>${esc(qText(p))}</legend><div class="opts">${p.opcje.map((o, k) =>
+      const kind = p.typ === 'wiele' ? ' many' : p.opcje.length <= 4 && !['plec', 'zgoda'].includes(p.id) ? ' full' : '';
+      html.push(`<fieldset class="ask" data-q="${p.id}"><legend>${esc(qText(p))}</legend><div class="opts${kind}">${p.opcje.map((o, k) =>
         `<button type="button" data-k="${k}" aria-pressed="${[].concat(survey.odp[p.id] ?? []).includes(o[0])}">${esc(oText(p, o))}</button>`).join('')}</div>${p.id === 'zgoda' ? `<a class="stone fine" href="https://treningapp.com/prywatnosc${LANG === 'en' ? '?en' : ''}" target="_blank" rel="noopener">${esc(t('privacy'))}</a>` : ''}</fieldset>`);
       continue;
     }
@@ -2118,7 +2130,33 @@ function renderSurvey() {
   $('fQs').innerHTML = html.join(''); $('fMsg').textContent = '';
   for (const id of survey.braki || []) $('fQs').querySelector(`[data-q="${id}"]`)?.classList.add('bad');
   $('fCancel').hidden = !survey.edit;
+  // Krok każdego pytania; pytanie spoza listy (nowe w serwisie) trafia do kroku pytania przed nim. Start: pierwszy krok z brakiem.
+  let k = 0;
+  for (const p of qs) { k = SURVEY_STEP[p.id] ?? k; p.step = k; }
+  const firstBad = qs.find(p => survey.braki?.includes(p.id));
+  surveyStep(firstBad ? firstBad.step : 0);
 }
+// Kroki ankiety (wzór A3): numer kroku dla pytań z serwisu (serwis.js, ANKIETA). Ostatni krok to uwagi i zgoda.
+const SURVEY_STEP = { plec: 0, wiek: 0, wzrost: 0, waga: 0, staz: 0, cel: 1, partie: 1, rodzaj: 1, sprzet: 1, dni: 1, czas: 1, pora: 1, podciagniecia: 2, pompki: 2, dipy: 2,
+  bol: 3, bol_inne: 3, choroby: 3, ruch: 3, odzywianie: 4, alergie: 4, alergie_inne: 4, gotowanie: 4, posilki: 4, nie_lubi: 4, nie_lubi_co: 4, uwagi: 5, zgoda: 5 };
+const SURVEY_LAST = 5;
+function surveyStep(n) {
+  survey.step = n;
+  for (const box of $('fQs').querySelectorAll('[data-q]')) {
+    const p = survey.pytania.find(q => q.id === box.dataset.q);
+    (box.closest('.nums') || box).classList.toggle('off', p.step !== n);
+  }
+  const last = n === SURVEY_LAST;
+  $('fStep').textContent = last ? t('surveyLastStep') : t('surveyStepN', n + 1, SURVEY_LAST, t('surveyStepName')[n]);
+  $('fBar').style.setProperty('--p', `${((n + 1) / (SURVEY_LAST + 1)) * 100}%`);
+  $('fPrev').classList.toggle('hide', n === 0);
+  floatText($('fTitle'), t(last ? 'surveyAlmost' : 'surveyTitle'));
+  $('fTitle').hidden = n > 0 && !last; $('fIntro').hidden = n > 0; $('fFine').hidden = !last;
+  $('fBtn').innerHTML = `${t(last ? 'surveySend' : 'surveyNext')}${ico('next')}`;
+  $('fMsg').textContent = '';
+  scrollTo(0, 0);
+}
+$('fPrev').onclick = () => survey.step > 0 && surveyStep(survey.step - 1);
 // Pytania z warunkiem pokazują się i chowają razem z odpowiedzią, od której zależą.
 const showConditional = () => { for (const p of survey.pytania) if (p.gdy) $('fQs').querySelector(`[data-q="${p.id}"]`).hidden = !warunek(p, survey.odp); };
 // Wybór odpowiedzi: „jeden” zastępuje poprzednią, „wiele” przełącza, a odpowiedź „sam” (np. „nic z tego”) wyklucza pozostałe.
@@ -2151,7 +2189,10 @@ $('fQs').oninput = e => {
   box.classList.remove('bad'); $('fMsg').textContent = '';
 };
 $('fBtn').onclick = async () => {
-  const bad = survey.pytania.filter(p => !answered(p));
+  // „dalej”: sprawdza tylko pytania z tego kroku; ostatni krok wysyła całą ankietę (jak dawniej).
+  const bad = survey.pytania.filter(p => !answered(p) && (survey.step === SURVEY_LAST || p.step === survey.step));
+  if (!bad.length && survey.step < SURVEY_LAST) return surveyStep(survey.step + 1);
+  if (bad.length && bad[0].step !== survey.step) surveyStep(bad[0].step);
   for (const box of $('fQs').querySelectorAll('[data-q]')) box.classList.toggle('bad', bad.some(p => p.id === box.dataset.q));
   if (bad.length) {
     const n = bad.find(p => p.typ === 'liczba' && survey.odp[p.id] !== undefined);
