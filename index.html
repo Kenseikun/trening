@@ -50,6 +50,12 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   p { margin: 6px 0; text-wrap: pretty }
   .stone { color: var(--ink2) }
   .lbl { font-size: 12px; font-weight: 600; color: var(--ink2) }
+  /* Uwaga i wskazówka trenera: niebieska ikonka dymku (wzór A6, A14). */
+  .tip, #wNote { display: flex; align-items: center; gap: 10px; text-align: left; text-transform: none; font-weight: 500; font-size: 13px }
+  .tip { width: 100%; min-height: 46px; padding: 0 12px; margin-top: 8px; justify-content: flex-start; overflow: hidden }
+  .tip::before, #wNote::before { content: ''; flex: none; width: 19px; height: 19px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233C7BE0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 20 1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48 3.255 2.777 3.695 7.266 1.029 10.501-2.666 3.235-7.615 4.215-11.574 2.293L3 20'/%3E%3C/svg%3E") center / contain no-repeat }
+  .tip { white-space: nowrap; text-overflow: ellipsis; display: block; padding-left: 41px; position: relative; line-height: 46px } .tip::before { position: absolute; left: 12px; top: 13px }
+  #wNote { padding: 8px 12px }
   .note { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px; margin: 12px 0; color: var(--ink); font-size: 14px }
   a { color: var(--ink); text-underline-offset: 3px }
   /* Logo „trening” z niebieską i czerwoną kropką. */
@@ -88,7 +94,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   #hBlock { display: none } /* liczby serii, czasu i „ostatnio” są w spisie ćwiczeń i w opisie nad postacią */
   /* Wybór języka: na ekranie kodu (PL / EN) i w ustawieniach. */
   .langs { display: flex; padding: 4px; gap: 2px; border-radius: var(--r); background: var(--track) }
-  .langs button { flex: 1; min-height: 36px; min-width: 48px; padding: 0 12px; border: 0; border-radius: 5px; font-size: 13px; background: none; color: var(--ink-mid); box-shadow: none }
+  .langs button { flex: 1; text-transform: none; min-height: 36px; min-width: 48px; padding: 0 12px; border: 0; border-radius: 5px; font-size: 13px; background: none; color: var(--ink-mid); box-shadow: none }
   .langs button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
   .head .langs { width: 116px }
 
@@ -132,6 +138,8 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--card); box-shadow: var(--sh); border-radius: var(--r); margin: 10px 0; overflow: hidden }
   .stats > div { padding: 9px 12px; box-shadow: inset 1px 0 0 var(--line); min-width: 0 } .stats > div:first-child { box-shadow: none }
   .stats small { display: block; font-size: 12px; font-weight: 600; color: var(--ink2) }
+  /* Tytuły ekranów i arkuszy, nagłówki sekcji i etykiety małymi literami (wzór „jasna 2”); nazwy ćwiczeń i treningów bez zmian. */
+  .stats small, .sheet-head h2, h2, .rep .lbl, #timer.rest #tLabel, #timer.prep #tLabel, .lbl { text-transform: lowercase }
   .stats b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
   .stats i { display: block; font-style: normal; font-size: 12px; line-height: 1.25; color: var(--ink2) }
   /* Wyniki: duże wiersze (etykieta, liczba, zmiana) na całą pierwszą stronę. */
@@ -271,6 +279,10 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .lbl.bad, .lbl.bad .hint { color: var(--red-ink) } .txt.bad .lbl { color: var(--red-ink) }
   .note.gap { box-shadow: var(--sh), inset 3px 0 0 var(--red); margin: 14px 0 0 }
   /* „zaktualizuj ankietę” zwykłym przyciskiem; braki w ankiecie (.alarm) czerwone. */
+  /* Przełączniki w ustawieniach (wzór A13): wiersz z nazwą i przełącznikiem zamiast przycisku z tekstem stanu. */
+  #pushBtn, #soundBtn { justify-content: space-between; text-transform: none; font-weight: 500 }
+  #pushBtn::after, #soundBtn::after { content: ''; width: 48px; height: 28px; border-radius: 14px; flex: none; background: var(--track) radial-gradient(circle at 14px 14px, #fff 10.5px, transparent 11.5px); transition: background .2s }
+  #pushBtn[aria-checked=true]::after, #soundBtn[aria-checked=true]::after { background: var(--ink) radial-gradient(circle at 34px 14px, #fff 10.5px, transparent 11.5px) }
   #surveyBtn { justify-content: space-between } #surveyBtn.alarm { background: var(--red); color: #fff; box-shadow: none }
   .wyloguj { margin-top: 30px; background: var(--card); color: var(--red-ink); box-shadow: inset 0 0 0 1.5px #F1C9C1 }
   .alarm { background: var(--red); color: #fff; box-shadow: none }
@@ -325,6 +337,11 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .dni-przyp .fine { margin-top: 8px } #dniHint.bad { color: var(--red-ink) }
   .eaten { margin: 12px 0 0 } .eaten p { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 13px; color: var(--ink2) }
   .eaten .bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin: 0; width: auto } .eaten .bar i { display: block; height: 100%; width: var(--p); background: var(--red); border-radius: 3px }
+  /* Bilans dnia (wzór A9): zjedzone / cel kcal, pasek i makro (zjedzone / cel). */
+  .bal { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px; margin: 8px 0 }
+  .bal .lbl { margin: 0 } .balk { display: block; font-size: 30px; font-weight: 300; letter-spacing: -.02em; margin: 2px 0 6px } .balk small { font-size: 14px; font-weight: 500; color: var(--ink2); letter-spacing: 0 }
+  .bal .bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin: 0 0 10px; width: auto } .bal .bar i { display: block; height: 100%; width: var(--p); background: var(--red); border-radius: 3px }
+  .balm { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px } .balm small { display: block; font-size: 12px; color: var(--ink2) } .balm b { font-size: 16px; font-weight: 600 } .balm i { font-style: normal; font-weight: 400; font-size: 12px; color: var(--ink2) }
   /* Trening w toku (A6): karta z postępem zamiast przełącznika. */
   .resume { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px; margin: 10px 0 0 }
   .resume p { margin: 0 0 10px; font-weight: 600; font-size: 15px }
@@ -342,7 +359,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .rep .lbl { margin: 16px 0 6px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink) }
   .rep .opts { flex-wrap: nowrap; gap: 6px } .rep .opts button { flex: 1; padding: 0; min-width: 0 }
   .rep .lbl .hint { font-weight: 500; font-size: 12px; color: var(--ink2) }
-  .rep .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+  .rep .scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px } .rep .scale button { padding: 0; min-width: 0; font-size: 14px }
   .rep input { text-align: center }
   .rep .primary { width: 100%; margin-top: 18px }
   /* Kalendarz w historii (A11): kropka czerwona = trening, niebieska = raport, dziś czarne. */
@@ -418,33 +435,45 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .stepper.kg button { width: 44px; height: 44px; min-height: 44px }
   .stepper.kg output { font-size: 26px; font-weight: 400; cursor: pointer; padding: 4px 10px; margin: 0 6px; border-radius: var(--r) }
   .stepper.kg output .pen { width: .7em; height: .7em; margin-left: 6px; vertical-align: .05em; opacity: .6 } .stepper.kg small { display: block; font-size: 12px; color: var(--ink2); margin-top: 2px }
+  /* Jedna karta na pół: lewa połowa powtórzenia (−, liczba, +), prawa ciężar (dotknięcie otwiera okno ciężaru). Bez ciężaru: sama lewa na całą szerokość. */
+  .sk { display: grid; grid-template-columns: 1fr; background: var(--card); box-shadow: var(--sh); border-radius: var(--r) }
+  .sk:has(#kgBox:not([hidden])) { grid-template-columns: 1fr 1fr }
+  .sk .stepper { background: none; box-shadow: none }
+  .sk #kgBox { box-shadow: inset 1px 0 0 var(--line); grid-template-columns: 1fr } .sk #kgBox button { display: none }
+  .sk:has(#kgBox:not([hidden])) #stepper { grid-template-columns: 40px 1fr 40px } .sk:has(#kgBox:not([hidden])) #stepper button { width: 40px; height: 40px; min-height: 40px }
+  .sk:has(#kgBox:not([hidden])) #stepper output { font-size: 34px }
   .rate { flex: none; margin: 0 0 6px } .rate .lbl { margin: 8px 0 6px; font-size: 14px; color: var(--ink) }
   /* „jak było?” i „coś bolało?” (A18): przełącznik segmentowy. */
   .rate .opts { gap: 2px; align-items: center; flex-wrap: nowrap; padding: 4px; border-radius: var(--r); background: var(--track) }
   .rate .opts button { flex: 1; min-height: 38px; padding: 0 8px; font-size: 13px; white-space: nowrap; background: none; box-shadow: none; border-radius: 5px; color: var(--ink-mid) }
   .rate .opts button[aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
   .rate .opts #rWhere { flex: none; padding: 0 6px }
-  #dBlock { container-type: size; min-height: calc(var(--rows, 3) * 52px) }
-  #dBlock b { font-size: clamp(26px, calc(100cqh / var(--rows, 3) * .48), 52px) }
+  #dBlock { min-height: 0 }
+
   #rWhere { color: var(--red-ink); font-size: 13px; font-weight: 600 }
   .cheer { margin: 4px 0 12px; color: var(--ink2); font-size: 14px; line-height: 1.45; text-wrap: pretty }
 
-  /* Przerwa (A17): odliczanie dużą lekką liczbą, płuca oddychają (niebieskie; czerwone w ostatnich sekundach i w serii na czas). */
-  #timer { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: var(--bg) }
+  /* Przerwa (A17): koło oddechu (biały krąg z niebieskim środkiem, 5 s wdech i 5 s wydech) w niebieskim łuku odliczania,
+     pod nim czas i „wdech/wydech”. W serii na czas łuk czerwony; w ostatnich sekundach czerwona liczba. */
+  #timer { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: var(--bg); container-type: size }
   #timer .sheet { justify-content: center; text-align: center; padding-bottom: 22px }
-  .breath { display: block; height: 104px; width: auto; aspect-ratio: 1; margin: 0 auto; flex: none;
-    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent) }
-  .breath .lung { fill: var(--blue-rest); fill-opacity: .2; stroke: var(--blue-rest); stroke-width: 1.2; stroke-linejoin: round; animation: breathe 10s ease-in-out infinite; transition: fill .4s, stroke .4s }
-  .breath .tr { fill: none; stroke: var(--ink); stroke-opacity: .45; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round }
-  .breath .ao { fill: var(--ink); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round } .breath .af { fill: var(--bg) } .breath .aho { fill: var(--ink) } .breath .ahf { fill: var(--bg) }
-  .breath .ad { fill: none; stroke: rgba(18,23,24,.25); stroke-width: 1; stroke-linecap: round }
-  #timer.work .lung, #timer.hot .lung { fill: var(--muscle); stroke: var(--red) }
-  @keyframes breathe { 0%, 100% { fill-opacity: .2 } 45%, 55% { fill-opacity: .9 } } /* 6 oddechów na minutę: 5 s wdech, 5 s wydech */
+  .ttop { min-height: 28px } .tsaved { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; text-align: left } .tsaved .ico { width: 18px; height: 18px; color: var(--red) }
+  .tsaved:empty { display: none } #timer.rest #tStrip { display: none }
+  .krag { position: relative; width: min(220px, 34cqh); height: min(220px, 34cqh); margin: 8px auto 6px; flex: none }
+  .luk { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg) }
+  .luk circle { fill: none; stroke-width: 2.2 } .luk .tor { stroke: var(--track) } .luk .arc { stroke: var(--blue-rest); stroke-dasharray: 100; stroke-dashoffset: 0; stroke-linecap: round; transition: stroke-dashoffset .25s linear }
+  #timer.work .luk .arc { stroke: var(--red) } #timer.prep .luk .arc { stroke: var(--ink) }
+  .oddech { position: absolute; inset: 14%; border-radius: 50%; background: #fff; box-shadow: var(--sh); animation: oddech 10s ease-in-out infinite }
+  .oddech::after { content: ''; position: absolute; inset: 28%; border-radius: 50%; background: var(--blue-soft) }
+  #timer:not(.rest) .oddech { animation: none; transform: scale(.9) } #timer.work .oddech::after { background: var(--red-soft) }
+  @keyframes oddech { 0%, 100% { transform: scale(.78) } 50% { transform: scale(1) } } /* 6 oddechów na minutę */
+  .tbreath { margin: 0 auto; font-size: 13px; color: var(--ink2) } .tbreath b { color: var(--ink) } .tbreath:empty { display: none }
   #tLabel { margin: 2px auto 0; font-size: 13px; font-weight: 600 }
   .mot { margin: 4px auto 0; max-width: 32ch; font-size: 14px; line-height: 1.4; color: var(--ink2); text-wrap: balance }
-  #tNum { font-size: min(22vw, 120px); font-weight: 300; line-height: 1; margin: 0 auto 6px; letter-spacing: -.03em }
-  #timer:not(:has(.mv)) #tNum { font-size: min(28vw, 170px) }
-  #timer:not(:has(.mv)) .breath { height: 150px }
+  #tNum { font-size: 60px; font-weight: 300; line-height: 1; margin: 2px auto 4px; letter-spacing: -.03em }
+  #timer:not(:has(.mv)) #tNum { font-size: 64px }
+  @container (max-height: 620px) { #tNum, #timer:not(:has(.mv)) #tNum { font-size: 44px } .mot { display: none } }
+  @media (prefers-reduced-motion: reduce) { .oddech { animation: none; transform: scale(.9) } }
   #tNum .d { display: inline-block; width: .58em; text-align: center } #tNum .c { display: inline-block; width: .28em; text-align: center; transform: translateY(-.06em) }
   #timer.hot #tNum { color: var(--red) }
   .track { height: 4px; border-radius: 4px; background: var(--track); margin: 4px 0 14px; overflow: hidden; flex: none }
@@ -460,13 +489,22 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   #tNext .anim { background: var(--card) } #tNext .anim video { -webkit-mask-image: none; mask-image: none; mix-blend-mode: multiply }
 
   /* Wyniki (A18): dziś czerwona belka, poprzednio szara, w tej samej skali. */
-  .cmp { --row: 64px; list-style: none; padding: 0; margin: 0 }
-  .cmp li { display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 -1px 0 var(--line) }
-  .cmp .t span { line-height: 1.15 }
-  .cmp .t { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 14px }
-  .cmp .t b { white-space: nowrap; font-weight: 700 }
-  .bar { height: 7px; border-radius: 2px; margin-top: 6px; background: var(--red); width: var(--w) }
-  .bar.was { height: 7px; border-radius: 2px; background: var(--bar-last); border: 0; margin-top: 3px }
+  #done .head { min-height: 36px } .dsub { margin: 6px 0 0; font-size: 14px; color: var(--ink2) } #done .cheer { margin: 6px 0 0 }
+  #done #dBlock { margin-top: 14px } #done #dBlock b { font-size: 26px }
+  #donePage1, .dpage, #donePage2 { min-height: 0; height: auto; max-height: none }
+  .cmpkey { display: flex; gap: 14px; margin: 18px 0 10px; font-size: 12px; font-weight: 600 } .cmpkey > span { display: inline-flex; align-items: center; gap: 6px }
+  .cmpkey i { width: 16px; height: 7px; border-radius: 2px; background: var(--red) } .cmpkey i.was { background: var(--bar-last) }
+  .cmp { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px }
+  .cmp .r { display: grid; grid-template-columns: minmax(0, 7.5em) 1fr auto; gap: 8px; align-items: center; font-size: 13px; font-weight: 500 }
+  .cmp .r > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .cmp .bars { display: flex; flex-direction: column; gap: 3px }
+  .cmp .bars b, .cmp .bars s { display: block; height: 7px; border-radius: 2px; width: var(--w); background: var(--red); animation: rosnij .9s var(--ease) both } .cmp .bars s { background: var(--bar-last); animation: none }
+  @keyframes rosnij { from { width: 0 } }
+  .cmp .d { text-align: right; font-weight: 700; white-space: nowrap; min-width: 3.5em } .cmp .d.same { font-weight: 500 }
+  .best { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--card); box-shadow: var(--sh); border-radius: var(--r) }
+  .best b { display: block; font-size: 14px } .best small { display: block; font-size: 12px; color: var(--ink2) }
+  #done .rate { margin-top: 22px }
+  @media (prefers-reduced-motion: reduce) { .cmp .bars b { animation: none } }
 
   dialog:focus { outline: none }
   /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
@@ -598,6 +636,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     <div class="hhero"><h1 id="hName" class="float"></h1><p id="hSub"></p></div>
     <div id="hBlock" class="stats"></div>
     <div id="hFig"></div>
+    <button id="hTip" class="tip" hidden></button>
     <div id="tabs" class="tabs" role="tablist" aria-label="Treningi tygodnia" data-ta="weekTabs"></div>
     <div id="tabsExtra" class="tabs-extra" role="group" hidden></div>
   </div>
@@ -630,6 +669,8 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   <div id="wMus" class="mus"></div>
   <p id="wNote" class="note"></p>
   <div class="dock">
+    <!-- Powtórzenia i ciężar w jednej karcie podzielonej na pół (wzór A14); ciężar zmienia się w oknie po dotknięciu liczby. -->
+    <div class="sk">
     <div id="stepper" class="stepper">
       <button id="minus" aria-label="Mniej" data-ta="less"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
       <output id="val" aria-live="polite">0</output>
@@ -640,45 +681,49 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
       <output id="kgVal" aria-live="polite" role="button" tabindex="0"></output>
       <button id="kgPlus" aria-label="Większy ciężar" data-ta="moreKg"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
     </div>
+    </div>
     <button id="doneBtn" class="primary"></button>
   </div>
 </section>
 
 <section id="timer" hidden role="timer">
   <div class="sheet">
-    <div id="tStrip"></div>
-    <svg id="tFig" class="breath" aria-hidden="true"></svg>
+    <!-- Przerwa (wzór A17, od 2.12.2026; tors z płucami właściciel odrzucił 25.11): koło oddechu 6/min w niebieskim łuku odliczania. -->
+    <div class="ttop"><p id="tSaved" class="tsaved"></p><div id="tStrip"></div></div>
     <p id="tLabel" class="lbl"></p>
-    <p id="tMot" class="mot" hidden></p>
+    <div class="krag" aria-hidden="true"><svg class="luk" viewBox="0 0 100 100"><circle class="tor" cx="50" cy="50" r="47"/><circle id="tDim" class="arc" cx="50" cy="50" r="47" pathLength="100"/></svg><div id="tOdd" class="oddech"></div></div>
     <div id="tNum"></div>
-    <div class="track"><span id="tDim"></span></div>
+    <p id="tBreath" class="tbreath"></p>
+    <p id="tMot" class="mot" hidden></p>
     <div class="row"><button id="tMinus"><span>−15&nbsp;s</span></button><button id="tSkip"></button><button id="tPlus"><span>+15&nbsp;s</span></button></div>
     <div id="tNext"></div>
   </div>
 </section>
 
 <section id="done" class="sheet" hidden>
+  <!-- Wyniki (wzór A18, od 2.12.2026): jeden przewijany ekran — podsumowanie i porównanie z ostatnim razem, niżej ocena dla trenera. -->
   <div id="donePage1">
-  <header class="head"><span class="brand"><span data-t="brandResults">wyniki</span><i class="dot c"></i></span><span id="dDate" class="lbl"></span></header>
+  <header class="head"><span id="dDate" class="lbl"></span></header>
   <h1 id="dName" class="float"></h1>
+  <p id="dSub" class="dsub"></p>
   <p id="dCheer" class="cheer"></p>
+  <div id="dBlock" class="stats"></div>
+  </div>
+  <div class="dpage figpage" hidden>
+  <h2 data-t="worked">Pracowały dziś</h2>
+  <div id="dFig" class="garden"></div>
+  </div>
+  <div id="donePage2" class="dpage">
+  <p class="cmpkey"><span><i></i><span data-t="legToday">dziś</span></span><span><i class="was"></i><span data-t="legLast">ostatnio</span></span></p>
+  <ul id="dCmp" class="cmp"></ul>
+  <p id="dFirst" class="stone" hidden data-t="firstCmp">To pierwszy zapisany trening tego typu. Porównanie pojawi się następnym razem.</p>
+  <div id="dBest" class="best" hidden></div>
+  </div>
   <div id="dRate" class="rate">
     <p class="lbl" data-t="howWas">jak było?</p>
     <div class="opts" id="rEase"><button data-v="LEKKO" data-t="rate_LEKKO">za lekko</button><button data-v="OK" data-t="rate_OK">w sam raz</button><button data-v="CIEZKO" data-t="rate_CIEZKO">za ciężko</button></div>
     <p class="lbl" data-t="anyPain">coś bolało?</p>
     <div class="opts" id="rPain"><button data-v="NIE" data-t="no">nie</button><button data-v="TAK" data-t="yes">tak</button><span id="rWhere"></span></div>
-  </div>
-  <div id="dBlock" class="stats lines"></div>
-  </div>
-  <div class="dpage figpage">
-  <h2 data-t="worked">Pracowały dziś</h2>
-  <div id="dFig" class="garden"></div>
-  </div>
-  <div id="donePage2" class="dpage">
-  <h2 data-t="cmp">Porównanie z poprzednim</h2>
-  <div class="fit"><ul id="dCmp" class="cmp rows"></ul></div>
-  <button class="pos" data-for="dCmp" hidden></button>
-  <p id="dFirst" class="stone" hidden data-t="firstCmp">To pierwszy zapisany trening tego typu. Porównanie pojawi się następnym razem.</p>
   </div>
   <div id="donePage3" class="dpage">
 <button id="doneRep" class="repcard" hidden><span><b data-t="repTitle">raport dnia</b><small data-t="repCardSub">sen, woda, energia · 30 s</small></span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 12h5m-2-2.5 2.5 2.5-2.5 2.5"/></svg></button>
@@ -790,7 +835,7 @@ function setLang(l) {
 }
 setLang(load('jezyk', 'pl'));
 const cells = list => list.filter(Boolean).map(([k, v, d]) => `<div><small>${k}</small><b>${esc(v)}</b>${d ? `<i>${esc(d)}</i>` : ''}</div>`).join('');
-const ICO = { go: '<circle cx="9" cy="15" r="5"/><circle cx="16.5" cy="7.5" r="3.5"/>', done: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', next: '<circle cx="12" cy="12" r="9"/><path d="M9.5 12h5m-2-2.5 2.5 2.5-2.5 2.5"/>', chev: '<path d="m6 9 6 6 6-6"/>' };
+const ICO = { up: '<path d="m3 17 6-6 4 4 8-8M14 7h7v7"/>', go: '<circle cx="9" cy="15" r="5"/><circle cx="16.5" cy="7.5" r="3.5"/>', done: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', next: '<circle cx="12" cy="12" r="9"/><path d="M9.5 12h5m-2-2.5 2.5 2.5-2.5 2.5"/>', chev: '<path d="m6 9 6 6 6-6"/>' };
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
 // Tytuł na falującej linii bazowej; czytniki dostają zwykły tekst.
 function floatText(el, text, enter) {
@@ -1032,7 +1077,7 @@ function liveStop() {
 // Klipy z trenerem i trenerką (od 2.12.2026): render/cw/{ćwiczenie}-{K|M}.mp4, 720×720, tło jak tło aplikacji, pętla; obok miniatura .jpg.
 // Klip płci z ankiety, a gdy go nie ma, klip drugiej płci (decyzja właściciela: klip lepszy niż brak). Bez klipu zostaje stara animacja
 // na ciemnym polu; nowe klipy dopisuje się do CLIPS.
-const CLIPS = new Set('brzuszki-M gleboki-przysiad-M pajacyki-M plank-M pompki-waskie-M zwis-M brzuszki-Kdipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
+const CLIPS = new Set('dipy-K krazenia-ramion-M podciaganie-podchwyt-M swing-kettlebell-K wykrok-boczny-K wyciskanie-maszyna-M brzuszki-M gleboki-przysiad-M pajacyki-M plank-M pompki-waskie-M zwis-M brzuszki-K dipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
 const clipFor = id => { const s = SEX === 'K' ? 'K' : 'M'; return [`${id}-${s}`, `${id}-${s === 'K' ? 'M' : 'K'}`].find(c => CLIPS.has(c)) || null; };
 const clipFig = id => { const c = clipFor(id); return c ? `<div class="anim"><video src="render/cw/${c}.mp4" poster="render/cw/${c}.jpg" autoplay muted loop playsinline preload="auto" aria-label="${t('moveAria')}"></video></div>` : moveFig(id); };
 const thumbFig = id => { const c = clipFor(id); return c ? `<span class="thumb"><img src="render/cw/${c}.jpg" alt="" loading="lazy"></span>` : moveFig(id); };
@@ -1144,6 +1189,8 @@ function renderHome() {
   wiecej();
   $('hBlock').innerHTML = cells([[t('sets'), steps(p).length], [t('time'), `~${estimate(p)}`, t('minutes', estimate(p))], [t('lastTime'), prev ? prev.reps : '—', prev ? t('repsOn', day(prev.t0)) : t('none')]]);
   $('hNote').hidden = !p.note; $('hNote').textContent = p.note;
+  // Uwaga trenera nad przełącznikiem (wzór A6): jedna linia z wielokropkiem; dotknięcie pokazuje całą przy spisie ćwiczeń.
+  $('hTip').hidden = !p.note; $('hTip').textContent = p.note || '';
   $('hParts').innerHTML = p.items.map((it, j) => `<li><button data-j="${j}">${thumbFig(it.ex)}<span>${esc(exName(it))}<small>${t('partLine', it.sets, esc(goal(it)), fmt(it.rest))}</small></span>${ico('next')}</button></li>`).join('')
     + (sel < imported.length ? `<li><button data-del="${sel}" class="ghost">${t('delWorkout')}</button></li>` : '');
   stillMoves($('hParts'));
@@ -1227,7 +1274,7 @@ function openSheet(k) {
 // Strzałki nad „zacznij”: widać je na górze ekranu startowego, gdy jest rozpiska; po przewinięciu znikają.
 const wiecej = () => { $('wiecej').hidden = $('home').hidden || !allPlans().length || scrollY > 40; };
 addEventListener('scroll', wiecej, { passive: true });
-$('wiecej').onclick = () => $('plan').scrollIntoView({ behavior: 'smooth' });
+$('wiecej').onclick = $('hTip').onclick = () => $('plan').scrollIntoView({ behavior: 'smooth' });
 $('dolMenu').onclick = e => { const k = e.target.closest('[data-sheet]')?.dataset.sheet; if (k) openSheet(k); else if (e.target.closest('#navStart')) scrollTo({ top: 0, behavior: 'smooth' }); };
 $('setBtn').onclick = () => openSheet('set');
 $('sheetClose').onclick = () => $('sheet').close();
@@ -1280,10 +1327,12 @@ function renderDiet() {
     <button id="shopBtn" class="shopbtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>${t('shopBtn')}</button>
     <div class="days" role="tablist">${t('dietDays').split(' ').map((n, k) => `<button role="tab" data-day="${k}" aria-selected="${k === i}" aria-label="${esc(dayName(k))}">${n}</button>`).join('')}</div>
     <h2>${esc(dayName(i))}${i === today ? ' · ' + t('dietToday') : dk ? ' · ' + t('dietYesterday') : ''}</h2>
-    ${kcal || protein ? `<div class="stats">${cells([kcal && [t('dietKcal'), kcal, 'kcal'], protein && [t('dietProtein'), protein, 'g']])}</div>` : ''}
-    ${fat || carbs ? `<p class="macro stone">${esc(macroLine({ fat, carbs }))}</p>` : ''}
-    ${can ? `<div class="eaten"><p><span>${t('dietEaten', ate.length, d.meals.length)}</span>${kcal ? `<span>${ateKcal} / ${kcal} kcal</span>` : ''}</p>
-      <div class="bar"><i style="--p:${Math.round(ate.length / d.meals.length * 100)}%"></i></div></div>` : ''}
+    ${kcal || protein ? `<div class="bal">${can ? `<p class="lbl">${t('dietEaten', ate.length, d.meals.length)}</p>` : ''}
+      <b class="balk">${can ? `${ateKcal}<small> / ${kcal || '—'} kcal</small>` : `${kcal}<small> kcal</small>`}</b>
+      ${can ? `<div class="bar"><i style="--p:${kcal ? Math.min(100, Math.round(ateKcal / kcal * 100)) : Math.round(ate.length / d.meals.length * 100)}%"></i></div>` : ''}
+      <div class="balm">${[['dietProtein', protein, 'protein'], ['dietFat', fat, 'fat'], ['dietCarbs', carbs, 'carbs']].filter(x => x[1]).map(([k, goal, f]) => {
+        const got = d.meals.reduce((a, m, j) => a + (ate.includes(j) ? m[f] || 0 : 0), 0);
+        return `<span><small>${t(k)}</small><b>${can ? `${got}<i> / ${goal} g</i>` : `${goal}<i> g</i>`}</b></span>`; }).join('')}</div></div>` : ''}
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}
     ${d.meals.map((m, j) => `<section class="meal${ate.includes(j) ? ' ate' : ''}"><div class="mh"><h3>${esc(m.name)}<small>${[m.time, m.kcal && m.kcal + ' kcal'].filter(Boolean).map(esc).join(' · ')}</small></h3>
       </div>
@@ -1515,7 +1564,10 @@ function timer(phase, sec, onEnd, end = Date.now() + sec * 1000) {
   tDone = onEnd; lastBeep = null; tLen = Math.max(1, (end - Date.now()) / 1000);
   const st = S()[cur.i], it = curItem();
   $('timer').className = phase;
-  if ($('tFig').dataset.sex !== SEX) mountBreath($('tFig')); // tors według płci z ankiety
+  // Koło oddechu: 10 s (5 s wdech, 5 s wydech) liczone od zegara, żeby napis „wdech/wydech” zgadzał się z ruchem koła.
+  $('tOdd').style.animationDelay = `-${Date.now() % 10000}ms`;
+  const prev = S()[cur.i - 1];
+  $('tSaved').innerHTML = phase === 'rest' && prev ? `${ico('done')}${t('setSaved', prev.set)}` : '';
   $('tStrip').innerHTML = strip();
   $('tLabel').textContent = { prep: t('getReady'), work: exName(it), rest: t('rest') }[phase];
   $('tMot').hidden = phase !== 'rest'; $('tMot').textContent = pick(t('motRest'), cur.i + Math.floor(cur.t0 / 1000));
@@ -1535,7 +1587,8 @@ function tick() {
     return tDone();
   }
   $('tNum').innerHTML = digits(fmt(left));
-  $('tDim').style.setProperty('--p', `${Math.min(100, (1 - ms / 1000 / tLen) * 100)}%`);
+  $('tDim').style.strokeDashoffset = Math.min(100, (1 - ms / 1000 / tLen) * 100);
+  $('tBreath').innerHTML = cur.phase === 'rest' ? t(Date.now() % 10000 < 5000 ? 'breathIn' : 'breathOut') : '';
   $('timer').classList.toggle('hot', left <= 3);
   if (left <= 3 && left !== lastBeep) { lastBeep = left; beep(660, .12); }
 }
@@ -1555,7 +1608,8 @@ function finish() {
   const s = stats(cur.plan, cur.log, cur.kg), prev = prevOf(cur.plan.name), mins = Math.round((cur.t1 - cur.t0) / 60000);
   cur.rate ??= {}; showRate();
   $('dDate').textContent = new Date(cur.t0).toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
-  floatText($('dName'), short(cur.plan.name).toLowerCase(), true);
+  floatText($('dName'), t('doneTitle'), true);
+  $('dSub').textContent = [short(cur.plan.name).toLowerCase(), `${mins} min`, prev && s.reps && prev.reps ? t('repsVsLast', signed(delta(s.reps, prev.reps))) : null].filter(Boolean).join(' · ');
   // Słowo po treningu: liczby z cheer(), a do tego zdanie na doping; przy 1., 10., 25., 50. i 100. treningu gratulacje za wytrwałość.
   const nr = past.length + 1;
   // Rekordy względem całej historii i seria tygodni z kompletem treningów (przy wybranych dniach treningowych).
@@ -1572,15 +1626,17 @@ function finish() {
     // Łącznie podniesione kg (powtórzenia × ciężar): ciekawostka, która rośnie z tygodnia na tydzień.
     s.kgTotal ? [t('kgTotalT'), kgTxt(s.kgTotal), volume(prev?.per) ? `kg · ${signed(delta(s.kgTotal, volume(prev.per)))} vs ${kgTxt(volume(prev.per))}` : 'kg'] : null,
   ]);
-  $('dBlock').style.setProperty('--rows', $('dBlock').children.length);
-  // Dziś i poprzednio w tej samej skali, na wspólnej linii bazowej.
+  // Dziś i ostatnio jako para pasków w tej samej skali, różnica po prawej (wzór A18); paski rosną przy wejściu.
   $('dCmp').innerHTML = s.per.filter(p => p.vals.length).map(p => {
     const now = p.vals.reduce((a, b) => a + b, 0), was = prev?.per.find(q => q.ex === p.ex)?.vals.reduce((a, b) => a + b, 0), top = Math.max(now, was || 0) || 1;
-    const u = p.time ? ' s' : '';
-    return `<li><div class="t"><span>${esc(p.name)}${topKg(p) ? ` · ${kgTxt(topKg(p))} kg` : ''}</span><b>${now}${u}${was ? ` · ${signed(delta(now, was))}` : ''}</b></div>
-      <div class="bar" style="--w:${now / top * 100}%"></div>${was ? `<div class="bar was" style="--w:${was / top * 100}%" title="${t('prevVal', was + u)}"></div>` : ''}</li>`;
+    const u = p.time ? ' s' : '', d = was ? (now === was ? t('noChange') : signed(delta(now, was))) : `${now}${u}`;
+    return `<li class="r"><span>${esc(lcFirst(p.name))}${topKg(p) ? ` · ${kgTxt(topKg(p))} kg` : ''}</span><div class="bars"><b style="--w:${now / top * 100}%"></b>${was ? `<s style="--w:${was / top * 100}%" title="${t('prevVal', was + u)}"></s>` : ''}</div><span class="d${was && now === was ? ' same' : ''}">${d}</span></li>`;
   }).join('');
   $('dFirst').hidden = !!prev;
+  document.querySelector('.cmpkey').hidden = !prev;
+  // Karta „najlepiej”: pierwszy rekord z tego treningu.
+  $('dBest').hidden = !recs.length;
+  if (recs.length) { const r = recs[0]; $('dBest').innerHTML = `${ico('up')}<span><b>${t('bestT', lcFirst(r.name))}</b><small>${t('rec_' + r.kind, lcFirst(r.name), r.kind === 'kg' ? kgTxt(r.val) : r.val)}</small></span>`; }
   show('done');
   drawFigure($('dFig'), muscleLoad(cur.plan.items, (it, k) => s.per[k].vals.length), { plot: true });
   $('sum').textContent = finalText();
@@ -1721,7 +1777,7 @@ function pushBtn(msg) {
   $('przyp').innerHTML = [`<option value="">${t('przypOff')}</option>`, ...Array.from({ length: 18 }, (_, k) => `<option value="${k + 5}">${k + 5}:00</option>`)].join('');
   $('przyp').value = h == null ? '' : String(h);
   dniRysuj();
-  $('pushBtn').hidden = !ok; $('pushBtn').textContent = t(on ? 'pushOn' : 'pushOff');
+  $('pushBtn').hidden = !ok; $('pushBtn').textContent = t('pushLbl'); $('pushBtn').setAttribute('role', 'switch'); $('pushBtn').setAttribute('aria-checked', !!on);
   const blok = ok && !on && Notification.permission === 'denied';
   $('pushHint').hidden = !(ok || iosBrowser()); $('pushHint').textContent = msg || (blok ? t('pushDenied') : ok ? t('pushHint') : t('pushIos'));
   $('apkLink').hidden = msg !== t('pushApk');
@@ -1889,7 +1945,7 @@ function beep(freq, sec, at = 0, vol = .4) {
 const SOUNDS = { go: [[660, .12], [990, .35, .14]], last: [[880, .1], [880, .1, .14], [1320, .4, .28]],
   done: [[523, .18], [659, .18, .18], [784, .55, .36]], record: [[523, .9], [659, .9, .05], [784, .9, .1], [1047, .9, .15, .3]], tick: [[1200, .05, 0, .15]] };
 const sound = k => SOUNDS[k].forEach(([f, d, a, v]) => beep(f, d, a, v));
-const soundBtn = () => $('soundBtn').textContent = t(load('dzwieki', true) ? 'soundsOn' : 'soundsOff');
+const soundBtn = () => { $('soundBtn').textContent = t('soundsLbl'); $('soundBtn').setAttribute('role', 'switch'); $('soundBtn').setAttribute('aria-checked', !!load('dzwieki', true)); };
 $('soundBtn').onclick = () => { store('dzwieki', !load('dzwieki', true)); soundBtn(); wake(); sound('tick'); };
 async function wake() {
   try { ac ??= new AudioContext(); ac.resume(); } catch {}
