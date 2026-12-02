@@ -125,8 +125,8 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .dock > * + * { margin-top: 10px }
 
   /* Zakładki treningów: przełącznik segmentowy (wzór A6). Przy 5+ treningach zawija się do drugiego rzędu. */
-  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--tab, 72px), 1fr)); gap: 2px; padding: 4px; border-radius: var(--r); background: var(--track); margin: 10px 0 0; flex: none }
-  .tabs button { min-height: 38px; padding: 0 8px; border-radius: 5px; font-size: 13px; color: var(--ink-mid); background: none; box-shadow: none; white-space: nowrap }
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 4px; border-radius: var(--r); background: var(--track); margin: 10px 0 0; flex: none }
+  .tabs button { flex: 1 0 auto; min-height: 38px; padding: 0 12px; border-radius: 5px; font-size: 13px; color: var(--ink-mid); background: none; box-shadow: none; white-space: nowrap }
   .tabs button[aria-selected=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(15,30,40,.14) }
   /* Treningi dla chętnych: osobny wiersz z podpisem; przerywana ramka = dodatek, nie liczy się do dni treningów. */
   .tabs-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0 }
