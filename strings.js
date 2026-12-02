@@ -5,7 +5,7 @@ globalThis.LANG = 'pl';
 const plN = (n, one, few, many) => n === 1 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? few : many;
 globalThis.STR = {
   pl: {
-    brand: 'trening', brandResults: 'wyniki', yes: 'tak', cancel: 'anuluj', ok: 'ok', close: 'Zamknij', langTitle: 'język',
+    brand: 'trening', brandResults: 'wyniki', yes: 'tak', cancel: 'anuluj', ok: 'ok', close: 'Zamknij', langTitle: 'język', setGrpAcc: 'konto', setGrpTrainer: 'trener', setGrpRem: 'przypomnienia', setGrpApp: 'aplikacja', figTitle: 'kto ćwiczy z Tobą', figK: 'trenerka', figM: 'trener', figHint: 'Na początku według płci z ankiety. Możesz to zmienić w każdej chwili: zmieni się postać na starcie i w ćwiczeniach.',
     gateTitle: 'kod dostępu', gateIntro: 'Wpisz swoje inicjały i kod od trenera. Wystarczy raz, potem aplikacja działa też bez zasięgu.',
     initials: 'Inicjały', initialsPh: 'np. JK', code: 'Kod', enter: 'wejdź',
     errEmpty: 'Wpisz inicjały i kod.', errTooMany: 'Za dużo prób. Spróbuj za kilka minut.',
@@ -61,7 +61,7 @@ globalThis.STR = {
     tour5: "Na dole ekranu jest menu: opisy wszystkich ćwiczeń, dieta i historia Twoich treningów. Czerwona kropka przy diecie oznacza, że trener przygotował nową.",
     tour6: "Raz dziennie zajrzyj tu na krótki raport: sen, woda, samopoczucie. Dzięki niemu trener jeszcze lepiej dopasuje plan do Ciebie.",
     tour7: "Masz pytanie albo coś Cię boli? Śmiało, napisz do trenera. Zielony przycisk na środku menu od razu otwiera rozmowę.",
-    tour8: "Kółko zębate w prawym górnym rogu to ustawienia. Zmienisz tam ankietę, powiadomienia, dni treningów i język, a w każdej chwili wrócisz też do tego samouczka.",
+    tour8: "Kółko zębate w prawym górnym rogu to ustawienia. Zmienisz tam ankietę, powiadomienia, dni treningów, język i to, czy ćwiczy z Tobą trenerka, czy trener. W każdej chwili wrócisz też do tego samouczka.",
     newLookLbl: 'nowy wygląd', gotIt: 'rozumiem', menuStart: 'start', menuTrainer: 'trener', moreList: 'pokaż spis ćwiczeń',
     newLook: "Zmieniamy się dla Ciebie! Odświeżyliśmy wygląd aplikacji, żeby była czytelniejsza i wygodniejsza. Chcesz wiedzieć więcej? Samouczek uruchomisz w ustawieniach, pod tym przyciskiem.",
     tour9: "Wszystko gotowe! Trzymamy kciuki za Twój trening. Każdy krok się liczy.", dietNone: 'Trener jeszcze nie przygotował dla Ciebie diety. Gdy to zrobi, pojawi się tutaj sama.', dietDays: 'pn wt śr cz pt sb nd', dietToday: 'dziś', dietPick: 'do wyboru', dietKcal: 'kalorie', dietProtein: 'białko', dietFat: 'tłuszcz', dietCarbs: 'węglowodany', dietEaten: (n, m) => `zjedzone ${n} z ${m}`, dietAte: 'zjedzone', dietEatHint: 'Zaznacz propozycję, którą zjesz, albo wpisz własny posiłek, a potem wyślij to trenerowi. Wczorajsze posiłki uzupełnisz w zakładce wczorajszego dnia.', dietSend: 'wyślij trenerowi', shopBtn: 'lista zakupów na tydzień', shopTitle: 'lista zakupów', shopHint: 'Składniki pierwszej propozycji każdego posiłku na cały tydzień. Odhacz to, co już masz.', shopCopy: 'kopiuj listę', progTitle: 'Postęp ćwiczenia', progKg: 'największy ciężar', progBest: 'najlepsza seria', progOne: 'Wykres pojawi się po drugim treningu z tym ćwiczeniem.', msgFrom: 'wiadomość od trenera', dietUpdate: 'zaktualizuj u trenera', dietSentOk: 'wysłano do trenera', dietYesterday: 'wczoraj', dietSendFail: 'Nie udało się wysłać: chwilowy problem z dostępem do serwera. Spróbuj za kilka minut.', dietOwn: 'własny posiłek', dietOwnEmpty: 'Najpierw wpisz, co jesz.',
@@ -122,7 +122,7 @@ globalThis.STR = {
     milestone: n => n === 1 ? 'Świetny start!' : `To Twój ${n}. trening w aplikacji, wielkie brawa! Regularność to Twoja supermoc.`,
   },
   en: {
-    brand: 'training', brandResults: 'results', yes: 'yes', cancel: 'cancel', ok: 'OK', close: 'Close', langTitle: 'language',
+    brand: 'training', brandResults: 'results', yes: 'yes', cancel: 'cancel', ok: 'OK', close: 'Close', langTitle: 'language', setGrpAcc: 'account', setGrpTrainer: 'trainer', setGrpRem: 'reminders', setGrpApp: 'app', figTitle: 'who trains with you', figK: 'female trainer', figM: 'male trainer', figHint: 'At first this follows the gender in your survey. You can change it at any time: the figure on the home screen and in the exercises will change.',
     gateTitle: 'access code', gateIntro: 'Enter your initials and the code from your trainer. You only need to do it once; after that the app also works offline.',
     initials: 'Initials', initialsPh: 'e.g. JK', code: 'Code', enter: 'sign in',
     errEmpty: 'Enter your initials and code.', errTooMany: 'Too many attempts. Try again in a few minutes.',
@@ -178,7 +178,7 @@ globalThis.STR = {
     tour5: "The menu at the bottom of the screen has descriptions of all exercises, your diet and your workout history. A red dot on the diet means your trainer has prepared a new one.",
     tour6: "Once a day, stop by for a short report: sleep, water, how you feel. It helps your trainer tailor the plan even better to you.",
     tour7: "Got a question or does something hurt? Feel free to message your trainer. The green button in the middle of the menu opens the chat right away.",
-    tour8: "The gear in the top right corner opens settings. There you can update your questionnaire, notifications, workout days and language, and come back to this tutorial any time.",
+    tour8: "The gear in the top right corner opens settings. There you can update your questionnaire, notifications, workout days, language and whether a female or male trainer works out with you, and come back to this tutorial any time.",
     newLookLbl: 'new look', gotIt: 'got it', menuStart: 'home', menuTrainer: 'trainer', moreList: 'show the exercise list',
     newLook: "We're changing for you! We've refreshed the app's look to make it clearer and easier to use. Want to know more? You'll find the tutorial in settings, behind this button.",
     tour9: "You're all set! We're keeping our fingers crossed for your workout. Every step counts.", dietNone: 'Your trainer has not prepared a diet for you yet. When they do, it will appear here on its own.', dietDays: 'mo tu we th fr sa su', dietToday: 'today', dietPick: 'pick one', dietKcal: 'calories', dietProtein: 'protein', dietFat: 'fat', dietCarbs: 'carbs', dietEaten: (n, m) => `eaten ${n} of ${m}`, dietAte: 'eaten', dietEatHint: "Tick the option you eat or type in your own meal, then send it to your trainer. You can fill in yesterday's meals on yesterday's tab.", dietSend: 'send to trainer', shopBtn: 'shopping list for the week', shopTitle: 'shopping list', shopHint: 'Ingredients of the first option of every meal for the whole week. Tick off what you already have.', shopCopy: 'copy list', progTitle: 'Exercise progress', progKg: 'heaviest weight', progBest: 'best set', progOne: 'The chart will appear after your second workout with this exercise.', msgFrom: 'message from your trainer', dietUpdate: 'update for trainer', dietSentOk: 'sent to your trainer', dietYesterday: 'yesterday', dietSendFail: "Couldn't send: there's a temporary problem reaching the server. Try again in a few minutes.", dietOwn: 'your own meal', dietOwnEmpty: 'Type what you eat first.',

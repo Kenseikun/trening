@@ -69,16 +69,16 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .gear { position: relative; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; box-shadow: none; flex: none; color: var(--ink) }
   .gear .ico { width: 22px; height: 22px }
   /* Menu dolne (wzór A6): pływa nad treścią jak szkło, „trener” wystaje na środku na niebiesko. */
-  #dolMenu { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 10px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
+  :is(#dolMenu, .sheetnav) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 26px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
     border-radius: var(--r-nav); background: rgba(255,255,255,.86); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--sh-up) }
-  #dolMenu > * { all: unset; position: relative; display: grid; justify-items: center; gap: 3px; min-height: 44px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
-  #dolMenu > [hidden] { display: none } #dolMenu > :focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px; border-radius: var(--r) }
-  #dolMenu .ico { width: 22px; height: 22px; stroke-width: 1.5 }
-  #dolMenu [aria-current] { color: var(--red-ink); font-weight: 600 } #dolMenu [aria-current] .ico { background: var(--red-soft); border-radius: 8px; padding: 2px 12px; width: 46px; box-sizing: content-box; margin: -2px 0 }
-  #dolMenu .mid { color: var(--blue-ink); font-weight: 600 }
-  #dolMenu .kropka { position: absolute; top: 0; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff }
-  #dolMenu .krag { display: grid; place-items: center; width: 50px; height: 50px; margin-top: -26px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--bg), 0 8px 18px -10px rgba(15,30,40,.45) }
-  #dolMenu .krag .ico { width: 24px; height: 24px; stroke-width: 1.6 }
+  :is(#dolMenu, .sheetnav) > * { all: unset; position: relative; display: grid; justify-items: center; gap: 3px; min-height: 44px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
+  :is(#dolMenu, .sheetnav) > [hidden] { display: none } :is(#dolMenu, .sheetnav) > :focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px; border-radius: var(--r) }
+  :is(#dolMenu, .sheetnav) .ico { width: 22px; height: 22px; stroke-width: 1.5 }
+  :is(#dolMenu, .sheetnav) [aria-current] { color: var(--red-ink); font-weight: 600 } :is(#dolMenu, .sheetnav) [aria-current] .ico { background: var(--red-soft); border-radius: 8px; padding: 2px 12px; width: 46px; box-sizing: content-box; margin: -2px 0 }
+  :is(#dolMenu, .sheetnav) .mid { color: var(--blue-ink); font-weight: 600 }
+  :is(#dolMenu, .sheetnav) .kropka { position: absolute; top: 0; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff }
+  :is(#dolMenu, .sheetnav) .krag { display: grid; place-items: center; width: 50px; height: 50px; margin-top: -22px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--bg), 0 8px 18px -10px rgba(15,30,40,.45) }
+  :is(#dolMenu, .sheetnav) .krag .ico { width: 24px; height: 24px; stroke-width: 1.6 }
   #home > .dock { padding-top: 6px; background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
   /* Strzałki nad „zacznij”: niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
   .wiecej { display: none !important; position: absolute; left: 50%; top: -30px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink2); animation: wiecej 1.4s ease-in-out .8s 3 }
@@ -151,7 +151,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .stats.lines i { text-align: right; grid-column: 2; font-size: 13px }
 
   /* Pierwsza strona startu kończy się równo z ekranem: po przewinięciu zaczyna się spis ćwiczeń. */
-  .page1 { min-height: calc(100dvh - 14px - 150px - env(safe-area-inset-bottom)); display: flex; flex-direction: column }
+  .page1 { min-height: calc(100dvh - 14px - 166px - env(safe-area-inset-bottom)); display: flex; flex-direction: column }
   #planHead { flex: 1; min-height: 0; display: flex; flex-direction: column }
   .noplan .page1 { min-height: 0 }
   /* Postać na starcie (A6): film trenera albo trenerki (przód i tył) wprost na tle, bez ramki; wypełnia wolne miejsce. */
@@ -279,6 +279,16 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .lbl.bad, .lbl.bad .hint { color: var(--red-ink) } .txt.bad .lbl { color: var(--red-ink) }
   .note.gap { box-shadow: var(--sh), inset 3px 0 0 var(--red); margin: 14px 0 0 }
   /* „zaktualizuj ankietę” zwykłym przyciskiem; braki w ankiecie (.alarm) czerwone. */
+  /* Ustawienia (A13): grupy z podpisem, w każdej biała karta z wierszami; strzałka przy przejściach, przełączniki przy włącz/wyłącz. */
+  .grp { margin: 18px 2px 6px !important; font-size: 12px; font-weight: 600; color: var(--ink2) } #p-set > .grp:first-child { margin-top: 4px !important }
+  .setlist { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); margin-top: 0 !important }
+  .setlist > * { margin: 0 } .setlist > * + * { box-shadow: inset 0 1px 0 var(--bg) }
+  .setlist #setWho { padding: 12px 14px; color: var(--ink); font-weight: 600 } .setlist #setWho:empty { display: none }
+  .setlist .li { padding: 4px 14px } .setlist .li:not(:has(> :not([hidden]))), .setlist .li:has(> label[hidden]:only-child), .setlist .li:has(> .dni-przyp[hidden]:only-child) { display: none }
+  .setlist .li > button, .setlist .li > .walink { width: 100%; min-height: 48px; padding: 0; margin: 0; background: none; box-shadow: none; border-radius: 0; justify-content: space-between; text-align: left; text-transform: none; font-weight: 500; font-size: 15px; color: var(--ink) }
+  .setlist .go::after { content: ''; width: 18px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C888E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat }
+  .setlist .fine { margin: 0 0 10px } .setlist .row2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px } .setlist .row2 .lbl { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); text-transform: none } .setlist .row2 .langs { width: 190px; flex: none }
+  .setlist .przyp { min-height: 56px; margin: 0 } .setlist .dni-przyp .lbl { margin: 12px 0 0; font-size: 15px; font-weight: 500; color: var(--ink); text-transform: none }
   /* Przełączniki w ustawieniach (wzór A13): wiersz z nazwą i przełącznikiem zamiast przycisku z tekstem stanu. */
   #pushBtn, #soundBtn { justify-content: space-between; text-transform: none; font-weight: 500 }
   #pushBtn::after, #soundBtn::after { content: ''; width: 48px; height: 28px; border-radius: 14px; flex: none; background: var(--track) radial-gradient(circle at 14px 14px, #fff 10.5px, transparent 11.5px); transition: background .2s }
@@ -508,6 +518,11 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
 
   dialog:focus { outline: none }
   /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
+  /* Pełny ekran (biblioteka, dieta, historia): okno na całą wysokość, bez zaokrągleń, menu przyklejone na dole. */
+  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: 0 }
+  #sheet.full .sheet-head { top: -18px }
+  .sheetnav { position: sticky; bottom: 0; z-index: 2; margin-top: 18px !important } .sheetnav[hidden] { display: none !important }
+  #sheet.full .lib { max-height: calc(100dvh - 330px); max-height: round(down, 100dvh - 330px, 74px) }
   #sheet { background: var(--bg); color: var(--ink); border: 0; border-radius: 16px 16px 0 0; padding: 18px 16px 22px; width: min(560px, 100vw); max-width: 100vw; max-height: 92dvh; overflow-y: auto;
     margin: auto auto 0; box-shadow: 0 -10px 30px -10px rgba(15,30,40,.3) }
   #sheet::backdrop, dialog::backdrop { background: rgba(18,23,24,.38) }
@@ -565,7 +580,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     #work .stats small { flex-basis: 100% } #work .stats b { display: inline; font-size: 20px } #work .stats i { display: inline }
     #work .primary { min-height: 48px }
     #hFig { min-height: 150px }
-    #dolMenu { margin-top: 6px }
+    #dolMenu { margin-top: 22px }
   }
   @media (max-height: 600px) { #work .mus, .mot, #work .mv figcaption, .page1 .key { display: none } #hName { font-size: 30px } }
   @media (prefers-reduced-motion: reduce) {
@@ -760,27 +775,39 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   <div id="p-hist" class="pane"><div id="cal" class="cal"></div><div id="prog" class="prog"></div><div id="hist" class="hist"></div></div>
   <div id="p-rep" class="pane"><div id="rep" class="rep"></div></div>
   <div id="p-set" class="pane">
-    <p id="setWho" class="stone"></p>
-    <button id="surveyBtn" data-t="surveyUpdate">zaktualizuj ankietę</button>
-    <p class="stone fine" data-t="surveyUpdateHint">Zmieniła się waga, cel albo coś boli? Popraw odpowiedzi, trener zobaczy nową ankietę.</p>
-    <p class="lbl" data-t="langTitle">język</p>
-    <div class="langs"><button data-lang="pl">polski</button><button data-lang="en">english</button></div>
-    <a id="waSet" class="walink" target="_blank" rel="noopener" hidden data-t="waBtn">napisz do trenera (WhatsApp)</a>
-    <p id="waSetHint" class="stone fine" hidden data-t="waHint">Skurcz, ból, pytanie albo zmiana planów? Napisz od razu.</p>
-    <button id="pushBtn" hidden></button>
-    <p id="pushHint" class="stone fine" hidden></p>
-    <label id="przypBox" class="przyp" hidden><span data-t="przypLbl">przypomnienie o treningu</span><select id="przyp"></select></label>
-    <div id="dniBox" class="dni-przyp" hidden><p class="lbl" data-t="dniLbl">dni treningów</p><div id="dniPrzyp" class="days" role="group" aria-label="dni treningów" data-ta="dniLbl"></div><p id="dniHint" class="stone fine" aria-live="polite"></p></div>
-    <a id="apkLink" class="walink" href="https://github.com/Kenseikun/trening/releases/latest/download/Trening.apk" target="_blank" rel="noopener" hidden data-t="pushApkLink">pobierz nową wersję aplikacji</a>
-    <button id="soundBtn"></button>
-    <p class="stone fine" data-t="soundsHint">Sygnał startu serii, ostatniej serii i końca treningu. iPhone z wyciszeniem może ich nie zagrać.</p>
-    <button id="tourBtn" data-t="tourAgain">pokaż samouczek</button>
+    <!-- Ustawienia jako lista w grupach (wzór A13, od 2.12.2026): konto, trener, przypomnienia, aplikacja. -->
+    <p class="grp" data-t="setGrpAcc">konto</p>
+    <div class="setlist">
+      <p id="setWho" class="stone"></p>
+      <div class="li"><button id="surveyBtn" class="go" data-t="surveyUpdate">zaktualizuj ankietę</button><p class="stone fine" data-t="surveyUpdateHint">Zmieniła się waga, cel albo coś boli? Popraw odpowiedzi, trener zobaczy nową ankietę.</p></div>
+      <div class="li row2"><p class="lbl" data-t="langTitle">język</p><div class="langs"><button data-lang="pl">polski</button><button data-lang="en">english</button></div></div>
+      <div class="li"><div class="row2"><p class="lbl" data-t="figTitle">kto ćwiczy z Tobą</p><div id="figPick" class="langs" role="group" aria-label="kto ćwiczy z Tobą" data-ta="figTitle"><button data-fig="K" data-t="figK">trenerka</button><button data-fig="M" data-t="figM">trener</button></div></div>
+        <p class="stone fine" data-t="figHint">Na początku według płci z ankiety. Możesz to zmienić w każdej chwili: zmieni się postać na starcie i w ćwiczeniach.</p></div>
+    </div>
+    <p class="grp" data-t="setGrpTrainer">trener</p>
+    <div class="setlist">
+      <div class="li"><a id="waSet" class="walink go" target="_blank" rel="noopener" hidden data-t="waBtn">napisz do trenera (WhatsApp)</a><p id="waSetHint" class="stone fine" hidden data-t="waHint">Skurcz, ból, pytanie albo zmiana planów? Napisz od razu.</p></div>
+    </div>
+    <p class="grp" data-t="setGrpRem">przypomnienia</p>
+    <div class="setlist">
+      <div class="li"><button id="pushBtn" hidden></button><p id="pushHint" class="stone fine" hidden></p></div>
+      <div class="li"><label id="przypBox" class="przyp" hidden><span data-t="przypLbl">przypomnienie o treningu</span><select id="przyp"></select></label></div>
+      <div class="li"><div id="dniBox" class="dni-przyp" hidden><p class="lbl" data-t="dniLbl">dni treningów</p><div id="dniPrzyp" class="days" role="group" aria-label="dni treningów" data-ta="dniLbl"></div><p id="dniHint" class="stone fine" aria-live="polite"></p></div></div>
+    </div>
+    <p class="grp" data-t="setGrpApp">aplikacja</p>
+    <div class="setlist">
+      <div class="li"><a id="apkLink" class="walink go" href="https://github.com/Kenseikun/trening/releases/latest/download/Trening.apk" target="_blank" rel="noopener" hidden data-t="pushApkLink">pobierz nową wersję aplikacji</a></div>
+      <div class="li"><button id="soundBtn"></button><p class="stone fine" data-t="soundsHint">Sygnał startu serii, ostatniej serii i końca treningu. iPhone z wyciszeniem może ich nie zagrać.</p></div>
+      <div class="li"><button id="tourBtn" class="go" data-t="tourAgain">pokaż samouczek</button></div>
+    </div>
     <!-- Wylogowanie na końcu, z odstępem i na czerwono, żeby nie kliknąć go przez przypadek (prośba właściciela z 2026-10-22). -->
     <button id="logoutBtn" class="wyloguj" data-t="logout">wyloguj się</button>
     <p class="stone fine" data-t="logoutHint">Żeby wrócić, wpiszesz inicjały i kod od trenera. Rozpiska treningu i wyniki zostają u trenera.</p>
     <p id="appVer" class="ver"></p>
   </div>
   <div id="p-diet" class="pane"><div id="diet"></div></div>
+  <!-- Biblioteka, dieta i historia jako pełne ekrany z menu na dole (wzór A7, A9, A11); menu to kopia menu startu. -->
+  <nav id="sheetNav" class="sheetnav" aria-label="Menu" data-ta="menu"></nav>
 </dialog>
 
 <div id="tour" hidden><div id="tourHole"></div><div id="tourBox" role="dialog" aria-modal="true" aria-labelledby="tourText"><p id="tourStep" class="lbl"></p><p id="tourText"></p><div class="row"><button id="tourNext" class="primary"></button><button id="tourSkip" class="ghost" data-t="tourSkip">pomiń</button></div></div></div>
@@ -977,7 +1004,7 @@ let live = null;
 // Postać na starcie (od 2.12.2026): film trenera albo trenerki z przodu i z tyłu, wprost na tle (render/start). Mięśnie w filmie są stałe
 // (decyzja właściciela: na razie jedna animacja); mięśnie dnia widać w spisie ćwiczeń i w karcie ćwiczenia.
 function heroFig(box) {
-  const src = `render/start/start-przod-tyl-${SEX === 'K' ? 'K' : 'M'}.mp4`;
+  const src = `render/start/start-przod-tyl-${FIG()}.mp4`;
   if (box.querySelector('video')?.getAttribute('src') === src) return;
   box.innerHTML = `<video class="hero-fig" src="${src}" autoplay muted loop playsinline aria-label="${t('heroAria')}"></video>`;
 }
@@ -1078,7 +1105,9 @@ function liveStop() {
 // Klip płci z ankiety, a gdy go nie ma, klip drugiej płci (decyzja właściciela: klip lepszy niż brak). Bez klipu zostaje stara animacja
 // na ciemnym polu; nowe klipy dopisuje się do CLIPS.
 const CLIPS = new Set('dipy-K krazenia-ramion-M podciaganie-podchwyt-M swing-kettlebell-K wykrok-boczny-K wyciskanie-maszyna-M brzuszki-M gleboki-przysiad-M pajacyki-M plank-M pompki-waskie-M zwis-M brzuszki-K dipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
-const clipFor = id => { const s = SEX === 'K' ? 'K' : 'M'; return [`${id}-${s}`, `${id}-${s === 'K' ? 'M' : 'K'}`].find(c => CLIPS.has(c)) || null; };
+// Kto ćwiczy z Tobą: trenerka (K) albo trener (M); na starcie według płci z ankiety, zmiana w ustawieniach (od 2.12.2026).
+const FIG = () => load('postac', null) || (SEX === 'K' ? 'K' : 'M');
+const clipFor = id => { const s = FIG(); return [`${id}-${s}`, `${id}-${s === 'K' ? 'M' : 'K'}`].find(c => CLIPS.has(c)) || null; };
 const clipFig = id => { const c = clipFor(id); return c ? `<div class="anim"><video src="render/cw/${c}.mp4" poster="render/cw/${c}.jpg" autoplay muted loop playsinline preload="auto" aria-label="${t('moveAria')}"></video></div>` : moveFig(id); };
 const thumbFig = id => { const c = clipFor(id); return c ? `<span class="thumb"><img src="render/cw/${c}.jpg" alt="" loading="lazy"></span>` : moveFig(id); };
 // Animacja ruchu z legendą (ćwiczenie spoza biblioteki nie ma animacji, zostaje opis i wideo).
@@ -1266,17 +1295,24 @@ function openSheet(k) {
   sheetNow = k; sheetText();
   if (k === 'diet') { dietDay = null; renderDiet(); store('otwartaDieta', load('dietaAt', 0)); kropkaDiety(); } // dieta zawsze otwiera się na dzisiejszym dniu
   if (k === 'hist') { calM = 0; renderCal(); renderProg(); }
-  if (k === 'set') dniRysuj();
+  if (k === 'set') { dniRysuj(); figPick(); }
   if (k === 'rep') renderRep();
   for (const s of Object.keys(SHEETS)) $('p-' + s).hidden = s !== k;
-  $('sheet').showModal(); $('sheet').focus();
+  // Pełne ekrany: menu na dole z zaznaczonym miejscem; przejście między nimi bez zamykania okna.
+  const full = ['lib', 'diet', 'hist'].includes(k); $('sheet').classList.toggle('full', full); $('sheetNav').hidden = !full;
+  if (full) { $('sheetNav').innerHTML = $('dolMenu').innerHTML.replace(/ id="[^"]*"/g, '').replace(/ aria-current="page"/g, ''); $('sheetNav').querySelector(`[data-sheet="${k}"]`)?.setAttribute('aria-current', 'page'); }
+  if (!$('sheet').open) $('sheet').showModal(); $('sheet').scrollTop = 0; $('sheet').focus();
 }
 // Strzałki nad „zacznij”: widać je na górze ekranu startowego, gdy jest rozpiska; po przewinięciu znikają.
 const wiecej = () => { $('wiecej').hidden = $('home').hidden || !allPlans().length || scrollY > 40; };
 addEventListener('scroll', wiecej, { passive: true });
 $('wiecej').onclick = $('hTip').onclick = () => $('plan').scrollIntoView({ behavior: 'smooth' });
 $('dolMenu').onclick = e => { const k = e.target.closest('[data-sheet]')?.dataset.sheet; if (k) openSheet(k); else if (e.target.closest('#navStart')) scrollTo({ top: 0, behavior: 'smooth' }); };
+$('sheetNav').onclick = e => { const k = e.target.closest('[data-sheet]')?.dataset.sheet; if (k) return openSheet(k); if (!e.target.closest('a')) $('sheet').close(); };
 $('setBtn').onclick = () => openSheet('set');
+// Wybór postaci: zapis w telefonie, od razu nowy film na starcie i klipy w bibliotece (spis ćwiczeń odświeża renderHome).
+const figPick = () => $('figPick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.fig === FIG()));
+$('figPick').onclick = e => { const f = e.target.closest('[data-fig]')?.dataset.fig; if (!f) return; store('postac', f); figPick(); renderLib(); lastFig = ''; renderHome(); };
 $('sheetClose').onclick = () => $('sheet').close();
 // Dieta od trenera: dzień tygodnia (na start dziś), cele dnia i posiłki z przykładami do wyboru.
 const dayName = i => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'long' }); // 1.01.2024 to poniedziałek
@@ -1636,7 +1672,7 @@ function finish() {
   document.querySelector('.cmpkey').hidden = !prev;
   // Karta „najlepiej”: pierwszy rekord z tego treningu.
   $('dBest').hidden = !recs.length;
-  if (recs.length) { const r = recs[0]; $('dBest').innerHTML = `${ico('up')}<span><b>${t('bestT', lcFirst(r.name))}</b><small>${t('rec_' + r.kind, lcFirst(r.name), r.kind === 'kg' ? kgTxt(r.val) : r.val)}</small></span>`; }
+  if (recs.length) { const r = recs[0]; $('dBest').innerHTML = `${ico('up')}<span><b>${t('bestT', esc(lcFirst(r.name)))}</b><small>${esc(t('rec_' + r.kind, lcFirst(r.name), r.kind === 'kg' ? kgTxt(r.val) : r.val))}</small></span>`; }
   show('done');
   drawFigure($('dFig'), muscleLoad(cur.plan.items, (it, k) => s.per[k].vals.length), { plot: true });
   $('sum').textContent = finalText();
@@ -2083,7 +2119,7 @@ function checkAccount(d) {
   store('konto', d.konto);
 }
 function lock(msg) {
-  auth = null; store('auth', null); store('push', null); store('kontakt', null); store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); served = []; servedJson = '';
+  auth = null; store('auth', null); store('push', null); store('kontakt', null); store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); store('postac', null); served = []; servedJson = '';
   store('dieta', null); diet = null; dietJson = ''; store('ankietaBraki', null); surveyOk = false;
   floatText($('gTitle'), t('gateTitle')); $('gMsg').textContent = msg || '';
   show('gate');
@@ -2098,7 +2134,7 @@ async function activate(inicjaly, kod) {
     const d = await r.json();
     auth = { token: d.token, nazwa: d.nazwa }; store('auth', auth); pushAuto();
     // Nowy kod może należeć do innej osoby, więc stara rozpiska znika, zanim przyjdzie nowa.
-    store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); served = []; servedJson = ''; sel = null;
+    store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); store('postac', null); served = []; servedJson = ''; sel = null;
     store('dieta', null); diet = null; dietJson = ''; store('ankietaBraki', null); surveyOk = false;
     // Inne inicjały niż przy ostatnim wejściu albo inne konto (także nowe konto z tymi samymi inicjałami) czyszczą dane poprzedniej osoby.
     const who = inicjaly.replace(/\s/g, '').toUpperCase();
