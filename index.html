@@ -280,7 +280,12 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   #fMsg:empty { display: none }
   /* Biblioteka (A7): lista na tle z cienkimi liniami, miniatury bez ramek; przewija się pełnymi wierszami. */
   #p-lib { display: flex; flex-direction: column }
-  .lib { --row: 74px; max-height: calc(88dvh - 136px); max-height: round(down, 88dvh - 136px, 74px) }
+  .lib { --row: 74px; max-height: calc(92dvh - 250px); max-height: round(down, 92dvh - 250px, 74px) }
+  .libq { width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); font: 400 15px var(--font); color: var(--ink) }
+  .libq:focus { outline: 0; box-shadow: var(--sh), inset 0 0 0 2px var(--blue-rest) }
+  .libf { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -16px 4px; padding: 0 16px 2px }
+  .libf button { flex: none; min-height: 36px; padding: 0 12px; font-size: 13px }
+  .libf button[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: none }
   .lib button { width: 100%; background: none; box-shadow: none; border-radius: 0; justify-content: flex-start; text-align: left; text-transform: none; padding: 0 2px; gap: 12px; min-height: 0; font-weight: 600 }
   .lib button + button { box-shadow: inset 0 1px 0 var(--line) }
   .lib .move { width: 60px; height: 60px; flex: none; margin: 0; border-radius: 6px; aspect-ratio: auto !important }
@@ -702,7 +707,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     <button id="quitBtn" data-t="quit">zakończ trening i pokaż wyniki</button>
     <button id="cancelWo" class="wyloguj" data-t="cancelWo">przerwij trening bez zapisu</button>
   </div>
-  <div id="p-lib" class="pane"><div id="lib" class="lib rows"></div><button class="pos" data-for="lib" hidden></button></div>
+  <div id="p-lib" class="pane"><input id="libQ" class="libq" type="search" autocomplete="off" placeholder="szukaj ćwiczenia" data-tp="libSearch" aria-label="szukaj ćwiczenia"><div id="libF" class="libf" role="group"></div><div id="lib" class="lib rows"></div><p id="libNone" class="stone" hidden data-t="libNone">Nic nie pasuje. Spróbuj innego słowa albo pokaż wszystkie.</p><button class="pos" data-for="lib" hidden></button></div>
   <div id="p-upd" class="pane">
     <p data-t="updText">Jest nowsza wersja aplikacji. Historia i zapisane treningi zostają na miejscu.</p>
     <div class="row"><button id="updBtn" class="primary" data-t="update">zaktualizuj</button><button id="updLater" data-t="later">później</button></div>
@@ -1027,7 +1032,7 @@ function liveStop() {
 // Klipy z trenerem i trenerką (od 2.12.2026): render/cw/{ćwiczenie}-{K|M}.mp4, 720×720, tło jak tło aplikacji, pętla; obok miniatura .jpg.
 // Klip płci z ankiety, a gdy go nie ma, klip drugiej płci (decyzja właściciela: klip lepszy niż brak). Bez klipu zostaje stara animacja
 // na ciemnym polu; nowe klipy dopisuje się do CLIPS.
-const CLIPS = new Set('brzuszki-K dipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
+const CLIPS = new Set('brzuszki-M gleboki-przysiad-M pajacyki-M plank-M pompki-waskie-M zwis-M brzuszki-Kdipy-M gleboki-przysiad-K goblet-kettlebell-K goblet-kettlebell-M krazenia-ramion-K martwy-rumunski-K martwy-rumunski-M pajacyki-K plank-K podciaganie-K podciaganie-M podciaganie-podchwyt-K pompki-K pompki-M pompki-waskie-K prostowanie-nog-K prostowanie-nog-M przysiad-K przysiad-M przysiad-bulgarski-K przysiad-bulgarski-M sciaganie-drazka-K sciaganie-drazka-M uginanie-hantle-K uginanie-hantle-M uginanie-mlotkowe-K uginanie-mlotkowe-M unoszenie-bokiem-K unoszenie-bokiem-M wioslowanie-wyciag-K wioslowanie-wyciag-M wspiecia-hantle-K wspiecia-hantle-M wyciskanie-hantli-nad-glowe-K wyciskanie-hantli-nad-glowe-M wyciskanie-maszyna-K wykroki-K wykroki-M wypychanie-nog-K wypychanie-nog-M zwis-K'.split(' '));
 const clipFor = id => { const s = SEX === 'K' ? 'K' : 'M'; return [`${id}-${s}`, `${id}-${s === 'K' ? 'M' : 'K'}`].find(c => CLIPS.has(c)) || null; };
 const clipFig = id => { const c = clipFor(id); return c ? `<div class="anim"><video src="render/cw/${c}.mp4" poster="render/cw/${c}.jpg" autoplay muted loop playsinline preload="auto" aria-label="${t('moveAria')}"></video></div>` : moveFig(id); };
 const thumbFig = id => { const c = clipFor(id); return c ? `<span class="thumb"><img src="render/cw/${c}.jpg" alt="" loading="lazy"></span>` : moveFig(id); };
@@ -1157,11 +1162,22 @@ $('hist').onclick = e => {
   if (e.target.id === 'histBtn') send(past.slice(0, 10).map(pastText).join('\n\n'));
   if (e.target.id === 'histClr') ask(t('askClearHist'), t('clear')).then(ok => { if (ok) { past = []; store('history', past); renderHome(); } });
 };
+// Biblioteka (wzór A7): szukanie po nazwie i filtr partii; „w planie” = ćwiczenia z obecnej rozpiski.
+const LIB_GROUPS = { all: null, plan: null, legs: ['quads', 'hamstrings', 'glutes', 'calves', 'adductors'], back: ['lats', 'midback', 'lowerback', 'traps'], chest: ['chest'],
+  shoulders: ['shoulders'], arms: ['biceps', 'triceps', 'forearms'], core: ['abs', 'obliques'] };
+let libGroup = 'all';
 function renderLib() {
-  $('lib').innerHTML = Object.entries(EXERCISES).map(([id, e]) => [id, exLoc(e)]).sort((a, b) => a[1].name.localeCompare(b[1].name, LANG))
-    .map(([id, e]) => `<button data-ex="${id}">${thumbFig(id)}<span>${esc(e.name)}<small>${e.p.map(m => muscleName(m)).join(', ')}</small></span></button>`).join('');
+  const q = $('libQ').value.trim().toLowerCase(), inPlan = new Set(allPlans().flatMap(p => p.items.map(i => i.ex))), g = LIB_GROUPS[libGroup];
+  $('libF').innerHTML = Object.keys(LIB_GROUPS).filter(k => k !== 'plan' || inPlan.size).map(k => `<button data-g="${k}" aria-pressed="${k === libGroup}">${t('libG_' + k)}</button>`).join('');
+  const list = Object.entries(EXERCISES).map(([id, e]) => [id, exLoc(e)])
+    .filter(([id, e]) => (!q || e.name.toLowerCase().includes(q)) && (libGroup !== 'plan' || inPlan.has(id)) && (!g || e.p.some(m => g.includes(m))))
+    .sort((a, b) => a[1].name.localeCompare(b[1].name, LANG));
+  $('lib').innerHTML = list.map(([id, e]) => `<button data-ex="${id}">${thumbFig(id)}<span>${esc(e.name)}<small>${e.p.map(m => muscleName(m)).join(', ')}</small></span></button>`).join('');
+  $('libNone').hidden = !!list.length;
   stillMoves($('lib'));
 }
+$('libQ').oninput = () => renderLib();
+$('libF').onclick = e => { const k = e.target.closest('[data-g]')?.dataset.g; if (k) { libGroup = k; renderLib(); $('lib').scrollTop = 0; } };
 renderLib();
 $('lib').onclick = e => { const id = e.target.closest('button')?.dataset.ex; if (id) showExercise({ ex: id }); };
 // Pod każdą listą przewijaną wierszami: „1–8 z 36”. Znika, gdy cała lista mieści się na ekranie.
