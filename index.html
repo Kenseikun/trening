@@ -69,7 +69,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .gear { position: relative; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; box-shadow: none; flex: none; color: var(--ink) }
   .gear .ico { width: 22px; height: 22px }
   /* Menu dolne (wzór A6): pływa nad treścią jak szkło, „trener” wystaje na środku na niebiesko. */
-  :is(#dolMenu, .sheetnav) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 26px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
+  :is(#dolMenu, .sheetnav) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 43px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
     border-radius: var(--r-nav); background: rgba(255,255,255,.86); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--sh-up) }
   :is(#dolMenu, .sheetnav) > * { all: unset; position: relative; display: grid; justify-items: center; gap: 3px; min-height: 44px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
   :is(#dolMenu, .sheetnav) > [hidden] { display: none } :is(#dolMenu, .sheetnav) > :focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px; border-radius: var(--r) }
@@ -151,11 +151,11 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .stats.lines i { text-align: right; grid-column: 2; font-size: 13px }
 
   /* Pierwsza strona startu kończy się równo z ekranem: po przewinięciu zaczyna się spis ćwiczeń. */
-  .page1 { min-height: calc(100dvh - 14px - 166px - env(safe-area-inset-bottom)); display: flex; flex-direction: column }
+  .page1 { height: calc(100dvh - 14px - 196px - env(safe-area-inset-bottom)); min-height: 320px; display: flex; flex-direction: column }
   #planHead { flex: 1; min-height: 0; display: flex; flex-direction: column }
-  .noplan .page1 { min-height: 0 }
+  .noplan .page1 { min-height: 0; height: auto }
   /* Postać na starcie (A6): film trenera albo trenerki (przód i tył) wprost na tle, bez ramki; wypełnia wolne miejsce. */
-  #hFig { flex: 1 1 0; min-height: 200px; position: relative; margin: 4px -16px 0 }
+  #hFig { flex: 1 1 0; min-height: 0; position: relative; margin: 4px -16px 0 }
   .hero-fig { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
   /* Wejście „rentgen” (wzór A6): przy pierwszym otwarciu niebieska linia skanu odsłania postać od głowy do stóp. */
   #hFig.rentgen .hero-fig { animation: rentgen 1.8s var(--ease) both }
@@ -587,9 +587,11 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     #work .stats > div { padding: 5px 12px 6px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px }
     #work .stats small { flex-basis: 100% } #work .stats b { display: inline; font-size: 20px } #work .stats i { display: inline }
     #work .primary { min-height: 48px }
-    #hFig { min-height: 150px }
-    #dolMenu { margin-top: 22px }
+
+    #dolMenu { margin-top: 43px }
   }
+  /* Niski ekran (iPhone SE w Safari): na starcie bez uwagi trenera (jest w spisie ćwiczeń) i z dwiema liniami danych, żeby postać zachowała wysokość. */
+  @media (max-height: 680px) { .gate .fig { height: 130px } .gate h1 { font-size: 26px } #hTip { display: none } #hSub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden } .hgreet { min-height: 30px } }
   @media (max-height: 600px) { #work .mus, .mot, #work .mv figcaption, .page1 .key { display: none } #hName { font-size: 30px } }
   @media (prefers-reduced-motion: reduce) {
     .plot *, .float span, .strip i, .bump, .body .ld, .wiecej { animation: none !important }
