@@ -69,17 +69,20 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .gear { position: relative; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r); background: none; box-shadow: none; flex: none; color: var(--ink) }
   .gear .ico { width: 22px; height: 22px }
   /* Menu dolne (wzór A6): pływa nad treścią jak szkło, „trener” wystaje na środku na niebiesko. */
-  :is(#dolMenu, .sheetnav) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; margin: 43px -6px calc(8px + env(safe-area-inset-bottom)); padding: 9px 4px 8px;
+  /* Menu przypięte do dołu ekranu w tym samym miejscu na każdym ekranie (start, ćwiczenia, dieta, historia), żeby nie skakało przy przełączaniu.
+     Zaznaczona pozycja: czerwone tło na całej wysokości menu (prośba właściciela z 2.12.2026). */
+  :is(#dolMenu, .sheetnav) { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6; max-width: 540px; margin: 0 auto !important;
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; gap: 2px; height: 66px; padding: 5px;
     border-radius: var(--r-nav); background: rgba(255,255,255,.86); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--sh-up) }
-  :is(#dolMenu, .sheetnav) > * { all: unset; position: relative; display: grid; justify-items: center; gap: 3px; min-height: 44px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
+  :is(#dolMenu, .sheetnav) > * { all: unset; position: relative; display: grid; justify-items: center; align-content: end; gap: 3px; padding: 0 0 6px; border-radius: 13px; color: var(--ink2); font-size: 12px; font-weight: 500; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent }
   :is(#dolMenu, .sheetnav) > [hidden] { display: none } :is(#dolMenu, .sheetnav) > :focus-visible { outline: 2px solid var(--blue-rest); outline-offset: 2px; border-radius: var(--r) }
   :is(#dolMenu, .sheetnav) .ico { width: 22px; height: 22px; stroke-width: 1.5 }
-  :is(#dolMenu, .sheetnav) [aria-current] { color: var(--red-ink); font-weight: 600 } :is(#dolMenu, .sheetnav) [aria-current] .ico { background: var(--red-soft); border-radius: 8px; padding: 2px 12px; width: 46px; box-sizing: content-box; margin: -2px 0 }
+  :is(#dolMenu, .sheetnav) [aria-current] { color: var(--red-ink); font-weight: 600; background: var(--red-soft) }
   :is(#dolMenu, .sheetnav) .mid { color: var(--blue-ink); font-weight: 600 }
   :is(#dolMenu, .sheetnav) .kropka { position: absolute; top: 0; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff }
   :is(#dolMenu, .sheetnav) .krag { display: grid; place-items: center; width: 50px; height: 50px; margin-top: -22px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--bg), 0 8px 18px -10px rgba(15,30,40,.45) }
   :is(#dolMenu, .sheetnav) .krag .ico { width: 24px; height: 24px; stroke-width: 1.6 }
-  #home > .dock { padding-top: 6px; background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
+  #home > .dock { padding-top: 6px; padding-bottom: calc(126px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
   /* Strzałki nad „zacznij”: niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
   .wiecej { display: none !important; position: absolute; left: 50%; top: -30px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink2); animation: wiecej 1.4s ease-in-out .8s 3 }
   .wiecej .ico { width: 24px; height: 24px; stroke-width: 1.8 } .wiecej[hidden] { display: none } .wiecej:active { background: none; transform: none }
@@ -158,9 +161,9 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   #hFig { flex: 1 1 0; min-height: 0; position: relative; margin: 4px -16px 0 }
   .hero-fig { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
   /* Wejście „rentgen” (wzór A6): przy pierwszym otwarciu niebieska linia skanu odsłania postać od głowy do stóp. */
-  #hFig.rentgen .hero-fig { animation: rentgen 1.8s var(--ease) both }
+  #hFig.rentgen .hero-fig { animation: rentgen 3.2s cubic-bezier(.4,0,.3,1) both }
   @keyframes rentgen { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
-  #hFig.rentgen::after { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: var(--blue); animation: skan 1.8s var(--ease) both; pointer-events: none }
+  #hFig.rentgen::after { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: var(--blue); animation: skan 3.2s cubic-bezier(.4,0,.3,1) both; pointer-events: none }
   @keyframes skan { from { top: 0; opacity: 1 } 90% { opacity: 1 } to { top: 100%; opacity: 0 } }
   @media (prefers-reduced-motion: reduce) { #hFig.rentgen .hero-fig, #hFig.rentgen::after { animation: none } #hFig.rentgen::after { display: none } }
   .page1.resuming #hFig { min-height: 160px }
@@ -527,9 +530,9 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   dialog:focus { outline: none }
   /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
   /* Pełny ekran (biblioteka, dieta, historia): okno na całą wysokość, bez zaokrągleń, menu przyklejone na dole. */
-  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: 0 } #sheet.full[open] { display: flex; flex-direction: column } #sheet.full .sheetnav { margin-top: auto !important }
+  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: calc(100px + env(safe-area-inset-bottom)) } #sheet.full[open] { display: flex; flex-direction: column }
   #sheet.full .sheet-head { top: -18px }
-  .sheetnav { position: sticky; bottom: 0; z-index: 2; margin-top: 18px !important } .sheetnav[hidden] { display: none !important }
+  .sheetnav[hidden] { display: none !important }
   #sheet.full .lib { max-height: calc(100dvh - 330px); max-height: round(down, 100dvh - 330px, 74px) }
   #sheet { background: var(--bg); color: var(--ink); border: 0; border-radius: 16px 16px 0 0; padding: 18px 16px 22px; width: min(560px, 100vw); max-width: 100vw; max-height: 92dvh; overflow-y: auto;
     margin: auto auto 0; box-shadow: 0 -10px 30px -10px rgba(15,30,40,.3) }
@@ -588,7 +591,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     #work .stats small { flex-basis: 100% } #work .stats b { display: inline; font-size: 20px } #work .stats i { display: inline }
     #work .primary { min-height: 48px }
 
-    #dolMenu { margin-top: 43px }
+
   }
   /* Niski ekran (iPhone SE w Safari): na starcie bez uwagi trenera (jest w spisie ćwiczeń) i z dwiema liniami danych, żeby postać zachowała wysokość. */
   @media (max-height: 680px) { .gate .fig { height: 130px } .gate h1 { font-size: 26px } #hTip { display: none } #hSub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden } .hgreet { min-height: 30px } }
@@ -1193,7 +1196,7 @@ const ileTren = () => allPlans().filter(p => !p.extra).length;
 function renderHome() {
   const plans = allPlans();
   $('repCard').hidden = !repDue(); netNote();
-  $('today').textContent = (myName() ? ' · ' : '') + new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
+  $('today').textContent = (myName() ? ' · ' : '') + new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
   hello(); kropkaDiety();
   $('resume').hidden = !cur;
   netNote(); // z banerem „w toku” albo informacją o serwisie legenda się chowa, żeby pierwsza strona się mieściła
@@ -1223,7 +1226,7 @@ function renderHome() {
   $('hSub').textContent = [p.extra && t('extra'), t('nExercises', p.items.length), p.name.match(/\((.*)\)\s*$/)?.[1], `~${estimate(p)} min`, week && t('week', week)].filter(Boolean).join('\n'); // w kolumnie po prawej od nazwy (wzór A6); bez dnia tygodnia: data jest u góry
   // Postać rysuje się tylko, gdy coś się zmieniło (trening, płeć, język, ekran): drugie odświeżenie po pobraniu rozpiski nie przerywa
   // animacji rysowania przy starcie (poprawka z 2026-10-22). Animacja zużywa się dopiero na widocznym ekranie.
-  const widac = !$('home').hidden, figKey = [sel, p.name, p.items.map(i => i.ex + ':' + i.sets).join(), SEX, LANG, innerWidth, innerHeight, widac].join('|');
+  const widac = !$('home').hidden, figKey = [sel, p.name, p.items.map(i => i.ex + ':' + i.sets).join(), SEX, FIG(), LANG, innerWidth, innerHeight, widac].join('|');
   if (figKey !== lastFig || !plotted && widac) { const plot = !plotted && widac, load = muscleLoad(p.items); heroFig($('hFig')); if (plot) { $('hFig').classList.remove('rentgen'); void $('hFig').offsetWidth; $('hFig').classList.add('rentgen'); } lastFig = figKey; if (widac) plotted = true; }
   wiecej();
   $('hBlock').innerHTML = cells([[t('sets'), steps(p).length], [t('time'), `~${estimate(p)}`, t('minutes', estimate(p))], [t('lastTime'), prev ? prev.reps : '—', prev ? t('repsOn', day(prev.t0)) : t('none')]]);
@@ -1918,7 +1921,7 @@ function renderCal() {
   $('cal').innerHTML = `<div class="calh"><button data-cm="-1" aria-label="${t('calPrev')}">‹</button><b>${first.toLocaleDateString(locale(), { month: 'long', year: 'numeric' })}</b>
     <button data-cm="1" aria-label="${t('calNext')}"${calM >= 0 ? ' disabled' : ''}>›</button></div>
     <div class="grid">${names.map(d => `<span>${d}</span>`).join('')}${'<i></i>'.repeat(off)}${days.join('')}</div>
-    <p class="leg"><span><i style="background:#9DB89A"></i>${t('calDone')}</span><span><i style="background:var(--blue);width:6px;height:6px"></i>${t('calRep')}</span></p>
+    <p class="leg"><span><i style="background:var(--red)"></i>${t('calDone')}</span><span><i style="background:var(--blue);width:6px;height:6px"></i>${t('calRep')}</span></p>
 `;
 }
 // Postęp ćwiczenia: wybór z ćwiczeń z historii i linia z ostatnich 12 treningów (największy ciężar albo najlepsza seria).
@@ -2129,7 +2132,7 @@ function checkAccount(d) {
   store('konto', d.konto);
 }
 function lock(msg) {
-  auth = null; store('auth', null); store('push', null); store('kontakt', null); store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); store('postac', null); served = []; servedJson = '';
+  auth = null; store('auth', null); store('push', null); store('kontakt', null); store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); served = []; servedJson = '';
   store('dieta', null); diet = null; dietJson = ''; store('ankietaBraki', null); surveyOk = false;
   floatText($('gTitle'), t('gateTitle')); $('gMsg').textContent = msg || '';
   show('gate');
@@ -2144,7 +2147,7 @@ async function activate(inicjaly, kod) {
     const d = await r.json();
     auth = { token: d.token, nazwa: d.nazwa }; store('auth', auth); pushAuto();
     // Nowy kod może należeć do innej osoby, więc stara rozpiska znika, zanim przyjdzie nowa.
-    store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); store('postac', null); served = []; servedJson = ''; sel = null;
+    store('plans', null); store('plansAt', null); store('ankieta', null); store('plec', null); served = []; servedJson = ''; sel = null;
     store('dieta', null); diet = null; dietJson = ''; store('ankietaBraki', null); surveyOk = false;
     // Inne inicjały niż przy ostatnim wejściu albo inne konto (także nowe konto z tymi samymi inicjałami) czyszczą dane poprzedniej osoby.
     const who = inicjaly.replace(/\s/g, '').toUpperCase();
