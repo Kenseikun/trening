@@ -157,6 +157,12 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   /* Postać na starcie (A6): film trenera albo trenerki (przód i tył) wprost na tle, bez ramki; wypełnia wolne miejsce. */
   #hFig { flex: 1 1 0; min-height: 200px; position: relative; margin: 4px -16px 0 }
   .hero-fig { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain }
+  /* Wejście „rentgen” (wzór A6): przy pierwszym otwarciu niebieska linia skanu odsłania postać od głowy do stóp. */
+  #hFig.rentgen .hero-fig { animation: rentgen 1.8s var(--ease) both }
+  @keyframes rentgen { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+  #hFig.rentgen::after { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 2px; background: var(--blue); animation: skan 1.8s var(--ease) both; pointer-events: none }
+  @keyframes skan { from { top: 0; opacity: 1 } 90% { opacity: 1 } to { top: 100%; opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { #hFig.rentgen .hero-fig, #hFig.rentgen::after { animation: none } #hFig.rentgen::after { display: none } }
   .page1.resuming #hFig { min-height: 160px }
   #plan, .dpage { display: flex; flex-direction: column }
   #plan { height: calc(100dvh - 92px - env(safe-area-inset-bottom)); padding-top: 18px }
@@ -334,6 +340,8 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .meal li.opt { display: flex; align-items: center; gap: 12px } .meal li.opt > div { flex: 1; min-width: 0 }
   /* Postęp ćwiczenia w historii (A11) */
   .prog { margin: 16px 0 6px } .prog select, .przyp select { width: 100%; height: 48px; padding: 0 14px; background: var(--card); color: var(--ink); border: 0; border-radius: var(--r); box-shadow: var(--sh); font: 500 15px var(--font) }
+  /* Postęp ćwiczenia (A11): słupki na białej karcie, ostatni czerwony. */
+  #prog:not(:empty) { background: var(--card); box-shadow: var(--sh); border-radius: var(--r); padding: 12px 14px } .progsvg rect { fill: var(--track) } .progsvg rect.now { fill: var(--red) }
   .progsvg { display: block; width: 100%; height: auto; margin: 10px 0 2px } .progsvg polyline { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round } .progsvg circle { fill: var(--red) }
   .progsvg text { fill: var(--ink2) } .progsvg line { stroke: var(--track) }
   .shopbtn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 4px 0 12px } .shopbtn .ico { flex: none }
@@ -519,7 +527,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   dialog:focus { outline: none }
   /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
   /* Pełny ekran (biblioteka, dieta, historia): okno na całą wysokość, bez zaokrągleń, menu przyklejone na dole. */
-  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: 0 }
+  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: 0 } #sheet.full[open] { display: flex; flex-direction: column } #sheet.full .sheetnav { margin-top: auto !important }
   #sheet.full .sheet-head { top: -18px }
   .sheetnav { position: sticky; bottom: 0; z-index: 2; margin-top: 18px !important } .sheetnav[hidden] { display: none !important }
   #sheet.full .lib { max-height: calc(100dvh - 330px); max-height: round(down, 100dvh - 330px, 74px) }
@@ -1214,7 +1222,7 @@ function renderHome() {
   // Postać rysuje się tylko, gdy coś się zmieniło (trening, płeć, język, ekran): drugie odświeżenie po pobraniu rozpiski nie przerywa
   // animacji rysowania przy starcie (poprawka z 2026-10-22). Animacja zużywa się dopiero na widocznym ekranie.
   const widac = !$('home').hidden, figKey = [sel, p.name, p.items.map(i => i.ex + ':' + i.sets).join(), SEX, LANG, innerWidth, innerHeight, widac].join('|');
-  if (figKey !== lastFig || !plotted && widac) { const plot = !plotted && widac, load = muscleLoad(p.items); heroFig($('hFig')); lastFig = figKey; if (widac) plotted = true; }
+  if (figKey !== lastFig || !plotted && widac) { const plot = !plotted && widac, load = muscleLoad(p.items); heroFig($('hFig')); if (plot) { $('hFig').classList.remove('rentgen'); void $('hFig').offsetWidth; $('hFig').classList.add('rentgen'); } lastFig = figKey; if (widac) plotted = true; }
   wiecej();
   $('hBlock').innerHTML = cells([[t('sets'), steps(p).length], [t('time'), `~${estimate(p)}`, t('minutes', estimate(p))], [t('lastTime'), prev ? prev.reps : '—', prev ? t('repsOn', day(prev.t0)) : t('none')]]);
   $('hNote').hidden = !p.note; $('hNote').textContent = p.note;
@@ -1923,7 +1931,7 @@ function renderProg() {
   $('prog').innerHTML = `<p class="lbl">${t('progTitle')}</p>
     <select id="progEx" aria-label="${t('progTitle')}">${list.map(id => `<option value="${id}"${id === ex ? ' selected' : ''}>${esc(exName({ ex: id }))}</option>`).join('')}</select>
     ${pts.length > 1 ? `<svg class="progsvg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(`${t(pts[0].kg ? 'progKg' : 'progBest')}: ${val(pts[0])} → ${val(pts.at(-1))}`)}">
-      <polyline points="${xy.map(p => p.join(',')).join(' ')}"/>${xy.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}</svg>
+      ${pts.map((p, i) => { const bw = (W - 2 * P) / pts.length, h = Math.max(4, p.v / (lo + span) * (Hh - 2 * P)); return `<rect class="${i === pts.length - 1 ? 'now' : ''}" x="${(P + i * bw + bw * .15).toFixed(1)}" y="${(Hh - P - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${h.toFixed(1)}" rx="2"/>`; }).join('')}</svg>
       <p class="stone fine">${t(pts[0].kg ? 'progKg' : 'progBest')}: ${day(pts[0])} ${val(pts[0])} → ${day(pts.at(-1))} <b>${val(pts.at(-1))}</b></p>`
       : `<p class="stone fine">${t('progOne')}</p>`}`;
 }
