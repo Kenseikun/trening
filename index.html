@@ -82,6 +82,11 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   :is(#dolMenu, .sheetnav) .kropka { position: absolute; top: 0; left: calc(50% + 8px); width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px #fff }
   :is(#dolMenu, .sheetnav) .krag { display: grid; place-items: center; width: 50px; height: 50px; margin-top: -22px; border-radius: 10px; background: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--bg), 0 8px 18px -10px rgba(15,30,40,.45) }
   :is(#dolMenu, .sheetnav) .krag .ico { width: 24px; height: 24px; stroke-width: 1.6 }
+  /* Na telefonie menu na całą szerokość ekranu, przyklejone do dołu (prośba właściciela z 3.12.2026). */
+  @media (max-width: 600px) {
+    :is(#dolMenu, .sheetnav) { left: 0; right: 0; bottom: 0; max-width: none; height: calc(71px + env(safe-area-inset-bottom)); padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+      border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 -1px 0 rgba(15,30,40,.06), 0 -10px 30px -14px rgba(15,30,40,.3) }
+  }
   #home > .dock { padding-top: 6px; padding-bottom: calc(126px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
   /* Strzałki nad „zacznij”: niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
   .wiecej { display: none !important; position: absolute; left: 50%; top: -30px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink2); animation: wiecej 1.4s ease-in-out .8s 3 }
