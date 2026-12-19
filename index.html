@@ -302,6 +302,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .setlist .li > button, .setlist .li > .walink { width: 100%; min-height: 48px; padding: 0; margin: 0; background: none; box-shadow: none; border-radius: 0; justify-content: space-between; text-align: left; text-transform: none; font-weight: 500; font-size: 15px; color: var(--ink) }
   .setlist .go::after { content: ''; width: 18px; height: 18px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C888E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat }
   .setlist .fine { margin: 0 0 10px } .setlist .row2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px } .setlist .row2 .lbl { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); text-transform: none } .setlist .row2 .langs { width: 190px; flex: none }
+  .setlist #msgSet { padding: 12px 14px } #msgSet .lbl { margin: 0 0 4px; font-size: 13px; color: var(--blue-ink) } #msgSetText { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink) }
   .setlist .przyp { min-height: 56px; margin: 0 } .setlist .dni-przyp .lbl { margin: 12px 0 0; font-size: 15px; font-weight: 500; color: var(--ink); text-transform: none }
   /* Przełączniki w ustawieniach (wzór A13): wiersz z nazwą i przełącznikiem zamiast przycisku z tekstem stanu. */
   #pushBtn, #soundBtn { justify-content: space-between; text-transform: none; font-weight: 500 }
@@ -766,8 +767,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   <details class="how"><summary><span data-t="textForTrainer">Tekst dla trenera</span><svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><pre id="sum"></pre></details>
   </div>
   <div class="dock">
-    <button id="shareBtn" class="primary"><span data-t="send">wyślij do trenera</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-    <button id="saveBtn" class="ghost" data-t="saveHist">zapisz w historii i wróć</button>
+    <button id="saveBtn" class="primary"><span data-t="send">zapisz i wyślij trenerowi</span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -802,8 +802,9 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
       <div class="li"><div class="row2"><p class="lbl" data-t="figTitle">kto ćwiczy z Tobą</p><div id="figPick" class="langs" role="group" aria-label="kto ćwiczy z Tobą" data-ta="figTitle"><button data-fig="K" data-t="figK">trenerka</button><button data-fig="M" data-t="figM">trener</button></div></div>
         <p class="stone fine" data-t="figHint">Na początku według płci z ankiety. Możesz to zmienić w każdej chwili: zmieni się postać na starcie i w ćwiczeniach.</p></div>
     </div>
-    <p class="grp" data-t="setGrpTrainer">trener</p>
-    <div class="setlist">
+    <p class="grp" id="setTrainerGrp" data-t="setGrpTrainer">trener</p>
+    <div class="setlist" id="setTrainer">
+      <div class="li" id="msgSet" hidden><p class="lbl"><span data-t="msgFrom">wiadomość od trenera</span> · <span id="msgSetDate"></span></p><p id="msgSetText"></p></div>
       <div class="li"><a id="waSet" class="walink go" target="_blank" rel="noopener" hidden data-t="waBtn">napisz do trenera (WhatsApp)</a><p id="waSetHint" class="stone fine" hidden data-t="waHint">Skurcz, ból, pytanie albo zmiana planów? Napisz od razu.</p></div>
     </div>
     <p class="grp" data-t="setGrpRem">przypomnienia</p>
@@ -1313,7 +1314,7 @@ function openSheet(k) {
   sheetNow = k; sheetText();
   if (k === 'diet') { dietDay = null; renderDiet(); store('otwartaDieta', load('dietaAt', 0)); kropkaDiety(); } // dieta zawsze otwiera się na dzisiejszym dniu
   if (k === 'hist') { calM = 0; renderCal(); renderProg(); }
-  if (k === 'set') { dniRysuj(); figPick(); }
+  if (k === 'set') { dniRysuj(); figPick(); msgSet(); }
   if (k === 'rep') renderRep();
   for (const s of Object.keys(SHEETS)) $('p-' + s).hidden = s !== k;
   // Pełne ekrany: menu na dole z zaznaczonym miejscem; przejście między nimi bez zamykania okna.
@@ -1331,6 +1332,13 @@ $('setBtn').onclick = () => openSheet('set');
 // Wybór postaci: zapis w telefonie, od razu nowy film na starcie i klipy w bibliotece (spis ćwiczeń odświeża renderHome).
 const figPick = () => $('figPick').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.fig === FIG()));
 $('figPick').onclick = e => { const f = e.target.closest('[data-fig]')?.dataset.fig; if (!f) return; store('postac', f); figPick(); renderLib(); lastFig = ''; renderHome(); };
+// Ostatnia wiadomość od trenera (od 19.12.2026): po pierwszym pokazaniu w okienku zostaje w ustawieniach, z datą.
+// Bez wiadomości i bez numeru WhatsApp grupa „trener” się chowa, zamiast pokazywać pustą kartę.
+function msgSet() {
+  const w = load('wiadomosc', null), wa = !$('waSet').hidden;
+  $('msgSet').hidden = !w; if (w) { $('msgSetDate').textContent = day(w.zapisano); $('msgSetText').textContent = w.tekst; }
+  $('setTrainer').hidden = $('setTrainerGrp').hidden = !w && !wa;
+}
 $('sheetClose').onclick = () => $('sheet').close();
 // Dieta od trenera: dzień tygodnia (na start dziś), cele dnia i posiłki z przykładami do wyboru.
 const dayName = i => new Date(2024, 0, 1 + i).toLocaleDateString(locale(), { weekday: 'long' }); // 1.01.2024 to poniedziałek
@@ -1450,6 +1458,7 @@ document.addEventListener('click', e => {
   if (!$('home').hidden) renderHome();
   if ($('sheet').open) sheetText();
   if ($('sheet').open && sheetNow === 'diet') renderDiet();
+  if ($('sheet').open && sheetNow === 'set') msgSet(); // data wiadomości od trenera w nowym języku
 });
 // Ustawienia: język, ankieta i wylogowanie. Przy wylogowaniu przepustka znika z telefonu; niewysłane wyniki czekają na ponowne wejście tym samym kodem.
 $('surveyBtn').onclick = async () => {
@@ -1914,7 +1923,7 @@ function waLinks() {
   $('waSetHint').hidden = !k;
 }
 waLinks();
-// Kalendarz w historii: miesiąc (wstecz strzałką), zielone dni z treningiem, kropka przy raporcie dnia.
+// Kalendarz w historii: miesiąc (wstecz strzałką), czerwona kropka przy treningu, niebieska przy raporcie dnia.
 // Dotknięcie dnia z treningiem otwiera jego wpis poniżej.
 let calM = 0;
 function renderCal() {
@@ -1957,22 +1966,22 @@ function netNote() {
   $('hNet').hidden = !msg; $('hNet').textContent = msg;
   $('page1').classList.toggle('resuming', !!cur || !!msg || !$('repCard').hidden); // karta raportu też zabiera miejsce legendy
 }
-$('shareBtn').onclick = async () => {
-  if (!API) return send(finalText());
-  const b = $('shareBtn'), label = b.innerHTML;
+// Koniec treningu (od 19.12.2026 jeden przycisk zamiast „wyślij” i „zapisz w historii”): najpierw zapis w historii, bo dane nie mogą
+// przepaść, potem wysyłka do trenera. Na wysyłkę czekamy najwyżej 4 s; dłużej kończy się w tle (informacja na starcie), a bez zasięgu
+// wynik czeka w telefonie i wyśle się sam. Ponowne dotknięcie (np. po zamknięciu aplikacji w trakcie) nie dubluje wpisu w historii.
+$('saveBtn').onclick = async () => {
+  const b = $('saveBtn'), label = b.innerHTML; if (b.disabled) return;
+  const s = stats(cur.plan, cur.log, cur.kg);
+  past = [{ name: cur.plan.name, t0: cur.t0, t1: cur.t1, text: finalText(), reps: s.reps, hold: s.hold, done: s.done, total: s.total, per: s.per.map(p => ({ ex: p.ex, vals: p.vals, kgs: p.kgs })) },
+    ...past.filter(h => h.t0 !== cur.t0)].slice(0, 100);
+  store('history', past);
   b.disabled = true; b.textContent = t('sending');
-  const ok = await queueResult();
-  b.textContent = ok ? t('sent') : t('queued');
-  if (!ok) ask(t('queuedInfo'), t('ok'), null);
-  setTimeout(() => { b.disabled = false; b.innerHTML = label; }, 2500);
-};
-$('saveBtn').onclick = () => {
-  if (API) queueResult(); // zapis w historii zawsze oddaje wynik trenerowi
-  const s = stats(cur.plan, cur.log, cur.kg), text = finalText();
-  past.unshift({ name: cur.plan.name, t0: cur.t0, t1: cur.t1, text, reps: s.reps, hold: s.hold, done: s.done, total: s.total, per: s.per.map(p => ({ ex: p.ex, vals: p.vals, kgs: p.kgs })) });
-  past = past.slice(0, 100); store('history', past);
+  const ok = await Promise.race([queueResult(), new Promise(r => setTimeout(r, 4000, null))]); // null: jeszcze się wysyła
+  if (ok) { b.textContent = t('sent'); await new Promise(r => setTimeout(r, 700)); }
+  b.disabled = false; b.innerHTML = label;
   cur = null; save(); $('doneNote').value = ''; sel = null;
   show('home'); renderHome();
+  if (ok === false) ask(t('queuedInfo'), t('ok'), null);
 };
 
 // Wznowienie po zamknięciu aplikacji: przerwa liczy się dalej, seria na czas zaczyna się od nowa.
