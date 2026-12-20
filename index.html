@@ -87,11 +87,14 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
     :is(#dolMenu, .sheetnav) { left: 0; right: 0; bottom: 0; max-width: none; height: calc(71px + env(safe-area-inset-bottom)); padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
       border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 -1px 0 rgba(15,30,40,.06), 0 -10px 30px -14px rgba(15,30,40,.3) }
   }
-  #home > .dock { padding-top: 6px; padding-bottom: calc(126px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 22px) }
-  /* Strzałki nad „zacznij”: niżej jest spis ćwiczeń. Podskakują trzy razy i znikają po przewinięciu. */
-  .wiecej { display: none !important; position: absolute; left: 50%; top: -30px; translate: -50% 0; width: 48px; height: 32px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink2); animation: wiecej 1.4s ease-in-out .8s 3 }
+  #home > .dock { padding-top: 22px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 14px) }
+  /* Strzałki między zakładkami a „zacznij”: niżej jest spis ćwiczeń. Delikatnie falują (4 px i przygasanie, bez końca; bez ruchu przy
+     „ogranicz ruch”) i znikają po przewinięciu. Od v113 znów widać (v104 je schował, bo nad przyciskiem stanęły zakładki): miejsce daje
+     górny odstęp paska, kosztem pustego pasa nad menu, a pasek ma tę samą wysokość, więc postać nie maleje. Krótsze przejście tła:
+     spis pod paskiem nie prześwituje między zakładkami a przyciskiem. Bez cienia zwykłych przycisków, żeby nie było widać ramki. */
+  .wiecej { position: absolute; left: 50%; top: 2px; translate: -50% 0; width: 48px; height: 24px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink2); animation: wiecej 2.4s ease-in-out infinite }
   .wiecej .ico { width: 24px; height: 24px; stroke-width: 1.8 } .wiecej[hidden] { display: none } .wiecej:active { background: none; transform: none }
-  @keyframes wiecej { 50% { transform: translateY(6px) } }
+  @keyframes wiecej { 0%, 100% { transform: none; opacity: .6 } 50% { transform: translateY(4px); opacity: 1 } }
   /* Start (A6): powitanie i data, duża nazwa treningu, krótkie dane po prawej. */
   .hgreet { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 36px; margin-top: 2px }
   .hgreet > span { display: flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden }
@@ -1148,7 +1151,11 @@ const how = (it, e) => `<h2>${t('howTitle')}</h2>
   <p><a href="${video(it)}" target="_blank" rel="noopener">${t('video')}</a></p>`;
 // Imię zostaje tylko na tym telefonie (nie trafia do serwisu ani do trenera): powitanie na starcie i słowo po treningu.
 const myName = () => load('imie', '') || '';
-function hello() { const n = myName(); $('hello').hidden = !n; $('hello').textContent = n ? t('hello', n) : ''; }
+// Imię i data razem: kropka przed datą tylko przy imieniu, także zaraz po wpisaniu albo usunięciu imienia w okienku (do v112 zostawała stara).
+function hello() {
+  const n = myName(); $('hello').hidden = !n; $('hello').textContent = n ? t('hello', n) : '';
+  $('today').textContent = (n ? '\u00a0· ' : '') + new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
+}
 function askName() {
   $('dlgBody').innerHTML = `<div class="ask-name"><p class="stone">${t('nameText')}</p>
     <input id="nameIn" maxlength="20" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="${t('namePh')}" value="${esc(myName())}">
@@ -1204,7 +1211,6 @@ const ileTren = () => allPlans().filter(p => !p.extra).length;
 function renderHome() {
   const plans = allPlans();
   $('repCard').hidden = !repDue(); netNote();
-  $('today').textContent = (myName() ? ' · ' : '') + new Date().toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' });
   hello(); kropkaDiety();
   $('resume').hidden = !cur;
   netNote(); // z banerem „w toku” albo informacją o serwisie legenda się chowa, żeby pierwsza strona się mieściła
