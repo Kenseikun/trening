@@ -569,6 +569,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .hello { display: block; margin: 0; padding: 0; min-height: 36px; border: 0; border-radius: 0; text-align: left; text-transform: none; font-size: 13px; font-weight: 500; color: var(--ink2); background: none; box-shadow: none }
   .ask-name { display: flex; flex-direction: column; gap: 12px; padding-top: 4px }
   .ask-name p { margin: 0; color: var(--ink2); font-size: 14px }
+  .week .stats, .week .best { margin: 0 } /* podsumowanie tygodnia: odstępy daje kolumna okienka */
   .ask-kg output { text-align: center; font-size: 44px; font-weight: 300; letter-spacing: -.03em; line-height: 1 }
   .ask-kg input[type=range] { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--ink) }
   #dlgBody { flex: 1; min-height: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none }
@@ -1162,7 +1163,8 @@ function askName() {
 // Pytamy raz, po ankiecie, na ekranie startowym; „wolę bez imienia” też jest odpowiedzią.
 function maybeAskName() { if (auth && load('imie', null) === null && !$('home').hidden && !$('sheet').open && !$('dlg').open) askName(); }
 $('hello').onclick = () => askName();
-$('dlg').addEventListener('close', () => $('dlg').classList.remove('small'));
+// Zdarzenie „close” przychodzi po chwili: okienko otwarte od razu po zamknięciu poprzedniego (imię → podsumowanie tygodnia) zostaje małe.
+$('dlg').addEventListener('close', () => { if (!$('dlg').open) $('dlg').classList.remove('small'); });
 // Pytanie i komunikat w stylu aplikacji (zamiast systemowego okienka przeglądarki z adresem strony).
 // ask(tekst, tak, nie) → Promise<boolean>; nie = null: tylko jeden przycisk (komunikat).
 // msg = wiadomość od trenera w osobnej ramce nad tekstem (null = bez ramki).
@@ -1796,6 +1798,7 @@ $('rep').onclick = async e => {
   const ok = await sendReport(r);
   store('raportDzien', r.dzien); if (waga) store('wagaDzien', r.dzien);
   store('raportyDni', [r.dzien, ...load('raportyDni', []).filter(d => d !== r.dzien)].slice(0, 62));
+  store('sen', [[r.dzien, r.sen], ...load('sen', []).filter(([d]) => d !== r.dzien)].slice(0, 14)); // do podsumowania tygodnia (weekly)
   sound('tick'); $('sheet').close(); $('repCard').hidden = $('doneRep').hidden = true; netNote();
   if (!ok) ask(t('repQueued'), t('ok'), null);
 };
@@ -2078,7 +2081,28 @@ function notices() {
   const wm = load('wiadomosc', null), tm = wm && wm.id !== load('wiadomoscWidziana', null) ? wm.tekst : null;
   if (tm) store('wiadomoscWidziana', wm.id);
   if (msgs.length || tm) ask(msgs.join('\n\n'), dietNew ? t('seeDiet') : t('ok'), dietNew ? t('ok') : null, tm).then(yes => { if (yes && dietNew) openSheet('diet'); else tourOnce(); });
-  else tourOnce();
+  else if (!weekly()) tourOnce();
+}
+// Podsumowanie tygodnia (od v112): w niedzielę ten tydzień, a kto nie zajrzał w niedzielę, w poniedziałek poprzedni. Raz na tydzień
+// i tylko po tygodniu z treningiem; same liczby z historii i raportów dnia z tego telefonu, bez odznak i punktów. now: do testów.
+function weekly(now = new Date()) {
+  const dow = now.getDay();
+  if (dow > 1) return false;
+  const od = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (dow ? 7 : 6)).getTime(), key = new Date(od).toLocaleDateString('sv');
+  if (load('tydzien', '') === key) return false;
+  const m = ileTren(), s = weekSum(past, od, allPlans().filter(p => p.extra).map(p => planKind(p.name)), load('sen', []));
+  if (!s.n && !s.extra) return false;
+  store('tydzien', key);
+  const b = s.best, sek = b && !b.kg && allPlans().some(p => p.items.some(it => it.ex === b.ex && it.time)); // historia nie zapisuje, czy seria była na czas
+  const num = v => b.kg ? `${kgTxt(v)}\u00a0kg` : sek ? `${v}\u00a0s` : String(v);
+  $('dlgBody').innerHTML = `<div class="ask-name week"><div class="stats">${cells([[t('weekWorkouts'), m ? t('weekOf', s.n, m) : String(s.n), s.extra && t('weekBonus', s.extra)],
+    s.sen && [t('weekSleep'), `${kgTxt(s.sen.avg)} h`, t('weekSleepSub', s.sen.ile)]])}</div>
+    ${b ? `<div class="best">${ico('up')}<span><b>${esc(t('weekBest', lcFirst(exName({ ex: b.ex }))))}</b><small>${t(b.kg ? 'progKg' : 'progBest')} ${num(b.b)}\u00a0→\u00a0${num(b.v)}</small></span></div>` : ''}
+    <p>${t(m && s.n >= m ? 'weekFull' : 'weekSome')}</p><button id="weekOk" class="primary">${t('ok')}</button></div>`;
+  floatText($('dlgName'), t(dow ? 'weekTitleLast' : 'weekTitle'));
+  $('dlg').classList.add('small'); $('dlg').showModal();
+  $('weekOk').onclick = () => $('dlg').close();
+  return true;
 }
 // Samouczek: przejście po ekranie startowym, jedno miejsce i jedno zdanie na krok. Sam pokazuje się raz (po ankiecie, imieniu
 // i komunikatach), „pomiń” na każdym kroku, a w ustawieniach „pokaż samouczek” powtarza go w każdej chwili (prośba właściciela z 2026-10-15).

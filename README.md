@@ -23,6 +23,7 @@ English: [see below](#in-english).
 - **Ciężar i samopoczucie.** Przy ćwiczeniach z obciążeniem zmieniasz ciężar przyciskami, suwakiem co 0,25 kg albo wpisujesz go sam. Po treningu dwoma dotknięciami oceniasz, jak było, i zgłaszasz, jeśli coś bolało.
 - **Wyniki dla trenera.** Po treningu widzisz liczby, łącznie podniesione kilogramy, swoje rekordy i porównanie z poprzednim razem, a podsumowanie wysyłasz trenerowi jednym przyciskiem.
 - **Raport dnia i kalendarz.** W 30 sekund zaznaczasz sen, wodę, energię i sytość, raz w tygodniu wagę. Kalendarz w historii pokazuje ukończone treningi i Twoje dni treningowe.
+- **Podsumowanie tygodnia.** W niedzielę aplikacja pokazuje w liczbach, jak minął tydzień: ile treningów z planu udało Ci się zrobić, w którym ćwiczeniu był największy postęp i ile średnio śpisz według raportów dnia.
 - **Kontakt z trenerem.** Skurcz, ból albo pytanie? Jednym dotknięciem piszesz do trenera na WhatsAppie.
 - **Przypomnienia.** Jeśli chcesz, aplikacja przypomni o dniu treningowym i o raporcie dnia. Na iPhonie działają w aplikacji dodanej do ekranu początkowego.
 - **Działa bez zasięgu.** Po pierwszym otwarciu aplikacja jest w telefonie i nie potrzebuje internetu.

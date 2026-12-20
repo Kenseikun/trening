@@ -192,6 +192,25 @@ function streak(times, perWeek, now = Date.now()) {
   for (let m = monday(now); (count[m] || 0) >= perWeek; m = monday(m - 3 * 864e5)) w++;
   return w;
 }
+// Podsumowanie tygodnia od poniedziałku `od` (północ, ms); historia od najnowszego. n = treningi z planu, extra = dodatki dla chętnych
+// (extraKinds: ich planKind), best = największy postęp względem ostatniego razu przed tym tygodniem, liczony jak na wykresie postępu
+// (największy ciężar, a bez obciążenia najlepsza seria; wygrywa największa zmiana w %), sen = średnia z raportów dnia, co pół godziny.
+function weekSum(history, od, extraKinds = [], sleep = []) {
+  const a = new Date(od), end = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7).getTime();
+  const all = history.filter(h => typeof h === 'object'), ws = all.filter(h => h.t0 >= od && h.t0 < end);
+  const done = (h, ex) => h.per?.find(p => p.ex === ex && p.vals?.length), val = p => ({ kg: topKg(p), v: topKg(p) || Math.max(...p.vals) });
+  let best = null;
+  for (const ex of new Set(ws.flatMap(h => (h.per || []).filter(p => p.vals?.length).map(p => p.ex)))) {
+    const prev = all.find(h => h.t0 < od && done(h, ex));
+    if (!prev) continue;
+    const b = val(done(prev, ex)), now = ws.filter(h => done(h, ex)).map(h => val(done(h, ex))).filter(x => !x.kg === !b.kg); // ciężar z ciężarem
+    const v = Math.max(0, ...now.map(x => x.v));
+    if (b.v > 0 && v > b.v && (!best || v / b.v > best.v / best.b)) best = { ex, b: b.v, v, kg: !!b.kg };
+  }
+  const s = sleep.filter(([d]) => { const t = Date.parse(d + 'T12:00:00'); return t >= od && t < end; }).map(([, h]) => h);
+  const extra = ws.filter(h => extraKinds.includes(planKind(h.name))).length;
+  return { n: ws.length - extra, extra, best, sen: s.length ? { avg: Math.round(s.reduce((x, y) => x + y, 0) / s.length * 2) / 2, ile: s.length } : null };
+}
 
 // Słowo od trenera po treningu: z liczb, nie ogólnik. name = imię z telefonu (może być puste), sex = płeć z ankiety ('K', 'M' albo brak: forma bezosobowa).
 // Po angielsku bez form zależnych od płci; nazwy ćwiczeń przychodzą w s.per już w języku aplikacji.
@@ -399,6 +418,16 @@ if (typeof module !== 'undefined' && require.main === module) {
   assert.strictEqual(streak([pn, pn + D, pn - 7 * D, pn - 6 * D, pn - 21 * D, pn - 20 * D], 2, pn + D), 2);
   assert.strictEqual(streak([pn], 2, pn), 0);
   assert.strictEqual(streak([pn], 0, pn), 0);
+  // Podsumowanie tygodnia: dodatek dla chętnych osobno, postęp względem ostatniego razu przed tygodniem (największa zmiana w %, ciężar
+  // tylko z ciężarem), sen z raportów tego tygodnia; tydzień ze zmianą czasu (25.10.2026) ma 169 godzin i liczy też niedzielę wieczorem.
+  const od = new Date(2026, 9, 12).getTime(), hw = [{ t0: pn + 6 * D, name: 'T2 · Rozciąganie', per: [] },
+    { t0: pn + 2 * D, name: 'T2 · Góra A (siłownia)', per: [{ ex: 'a', vals: [8], kgs: [42.5] }, { ex: 'b', vals: [8, 6] }, { ex: 'd', vals: [5] }] },
+    { t0: pn, name: 'T2 · Nogi', per: [{ ex: 'c', vals: [10], kgs: [20] }] },
+    { t0: pn - 3 * D, name: 'T1 · Góra A', per: [{ ex: 'a', vals: [8], kgs: [40] }, { ex: 'b', vals: [6, 5] }, { ex: 'c', vals: [12] }, { ex: 'd', vals: [7] }] }, 'stary wpis'];
+  assert.deepStrictEqual(weekSum(hw, od, ['rozciąganie'], [['2026-10-11', 9], ['2026-10-12', 7], ['2026-10-13', 8], ['2026-10-18', 8]]),
+    { n: 2, extra: 1, best: { ex: 'b', b: 6, v: 8, kg: false }, sen: { avg: 7.5, ile: 3 } });
+  assert.deepStrictEqual(weekSum(hw.slice(1, 2), od), { n: 1, extra: 0, best: null, sen: null }); // bez wcześniejszych treningów nie ma postępu
+  assert.strictEqual(weekSum([{ t0: new Date(2026, 9, 25, 23, 30).getTime(), name: 'X', per: [] }], new Date(2026, 9, 19).getTime()).n, 1);
   // Makro dnia: cel dnia, potem suma posiłków, potem cel diety.
   const dm = normalizeDiet({ name: 'x', kcal: 2000, fat: 70, days: Array(7).fill({ meals: [{ name: 'a', kcal: 500, protein: '30', options: ['p', 'q'] }, { name: 'b', kcal: 700, carbs: 80, options: ['p', 'q'] }] }) });
   assert.deepStrictEqual(dayMacros(dm, dm.days[0]), { kcal: 1200, protein: 30, fat: 70, carbs: 80 });
