@@ -94,12 +94,14 @@ wysOkna(); addEventListener('resize', wysOkna); addEventListener('load', wysOkna
     :is(#dolMenu, .sheetnav) { left: 0; right: 0; bottom: 0; max-width: none; height: calc(71px + env(safe-area-inset-bottom)); padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
       border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 -1px 0 rgba(15,30,40,.06), 0 -10px 30px -14px rgba(15,30,40,.3) }
   }
-  #home > .dock { padding-top: 22px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), var(--bg) 14px) }
+  /* v115 (prośba właściciela 21.12): „zacznij” 14 px niżej, a tło przechodzi dłużej i półprzezroczyście, więc pod strzałkami lekko
+     prześwituje dalsza treść (karta notatki albo „Spis ćwiczeń”). Wysokość paska bez zmian, więc zakładki i postać zostają na miejscu. */
+  #home > .dock { padding-top: 36px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(227,233,236,0), rgba(227,233,236,.55) 20px, var(--bg) 34px) }
   /* Strzałki między zakładkami a „zacznij”: niżej jest spis ćwiczeń. Delikatnie falują (4 px i przygasanie, bez końca; bez ruchu przy
      „ogranicz ruch”) i znikają po przewinięciu. Od v113 znów widać (v104 je schował, bo nad przyciskiem stanęły zakładki): miejsce daje
      górny odstęp paska, kosztem pustego pasa nad menu, a pasek ma tę samą wysokość, więc postać nie maleje. Krótsze przejście tła:
      spis pod paskiem nie prześwituje między zakładkami a przyciskiem. Bez cienia zwykłych przycisków, żeby nie było widać ramki. */
-  .wiecej { position: absolute; left: 50%; top: 2px; translate: -50% 0; width: 48px; height: 24px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink2); animation: wiecej 2.4s ease-in-out infinite }
+  .wiecej { position: absolute; left: 50%; top: 9px; translate: -50% 0; width: 48px; height: 24px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink2); animation: wiecej 2.4s ease-in-out infinite }
   .wiecej .ico { width: 24px; height: 24px; stroke-width: 1.8 } .wiecej[hidden] { display: none } .wiecej:active { background: none; transform: none }
   @keyframes wiecej { 0%, 100% { transform: none; opacity: .6 } 50% { transform: translateY(4px); opacity: 1 } }
   /* Start (A6): powitanie i data, duża nazwa treningu, krótkie dane po prawej. */
