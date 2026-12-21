@@ -9,6 +9,12 @@
 // Od 14.10.2026 aplikacja jest pod treningapp.com/aplikacja: stary adres przekierowuje tam od razu (z ?apk= i #kod=, żeby działały
 // link aktywacyjny i podpowiedź nowego pliku APK). Dane z telefonu nie przechodzą; po przekierowaniu logowanie kodem od trenera.
 if (location.host === 'kenseikun.github.io') location.replace('https://treningapp.com/aplikacja/' + location.search + location.hash);
+// Wysokość okna dla układu ekranów: var(--vh) w CSS zamiast 100dvh. Na Androidzie w aplikacji z ikony 100dvh wyszło o ~54 px większe
+// od okna (wliczało pasek stanu), więc zakładki treningów na starcie chowały się pod przyklejonym „zacznij” (zrzut 21.12.2026).
+// innerHeight to okno, do którego przykleja się dół ekranu. Ustawiane przed pierwszym rysowaniem; bez skryptu CSS bierze 100dvh.
+// Zero (przeglądarka w aplikacji, np. z Instagrama, zanim dostanie rozmiar) zostawia 100dvh do pierwszego „resize” albo „load”.
+const wysOkna = () => innerHeight && document.documentElement.style.setProperty('--vh', innerHeight + 'px');
+wysOkna(); addEventListener('resize', wysOkna); addEventListener('load', wysOkna);
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192px.png">
@@ -26,6 +32,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
      i „zrobione”, czerwień mięśni #FF6B6B, niebieski = trener i przerwa. Animacje ćwiczeń wprost na tle, bez ramek.
      Wzór i zasady: modele ekranów nowy-wyglad-2026-12 (lokalnie, poza repo). */
   :root {
+    --vh: 100dvh; /* wysokość okna; skrypt w <head> podmienia ją na innerHeight */
     --bg: #E3E9EC; --card: #fff; --ink: #121718; --ink2: #58656B; --ink3: #7C888E; --track: #D0D9DE; --line: #D0D9DE;
     --red: #C2412F; --red-ink: #A3321F; --red-soft: #FBE7E3; --red-deep: #831C1E; --muscle: #FF6B6B;
     --blue: #6AA7FF; --blue-ink: #1F5FBF; --blue-rest: #3C7BE0; --blue-soft: #E6F0FF; --navy: #0B2A55;
@@ -40,10 +47,10 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   * { box-sizing: border-box }
   [hidden] { display: none !important }
   html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-padding-bottom: 200px; background: var(--bg) }
-  body { margin: 0; color: var(--ink); font: 400 15px/1.45 var(--font); font-variant-numeric: tabular-nums; background: var(--bg); min-height: 100dvh;
+  body { margin: 0; color: var(--ink); font: 400 15px/1.45 var(--font); font-variant-numeric: tabular-nums; background: var(--bg); min-height: var(--vh);
     -webkit-tap-highlight-color: transparent; caret-color: var(--blue-rest); -webkit-font-smoothing: antialiased }
   ::selection { background: var(--red); color: #fff }
-  .sheet { max-width: 560px; margin: 0 auto; min-height: 100dvh; padding: 14px 16px 0; display: flex; flex-direction: column }
+  .sheet { max-width: 560px; margin: 0 auto; min-height: var(--vh); padding: 14px 16px 0; display: flex; flex-direction: column }
   h1 { font-size: 30px; line-height: 1.05; font-weight: 300; letter-spacing: -.03em; margin: 4px 0 2px; text-wrap: balance }
   h2 { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: .01em; margin: 26px 0 10px }
   h2::after { content: ''; flex: 1; height: 1px; background: var(--line) }
@@ -162,7 +169,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   .stats.lines i { text-align: right; grid-column: 2; font-size: 13px }
 
   /* Pierwsza strona startu kończy się równo z ekranem: po przewinięciu zaczyna się spis ćwiczeń. */
-  .page1 { height: calc(100dvh - 14px - 196px - env(safe-area-inset-bottom)); min-height: 320px; display: flex; flex-direction: column }
+  .page1 { height: calc(var(--vh) - 14px - 196px - env(safe-area-inset-bottom)); min-height: 320px; display: flex; flex-direction: column }
   #planHead { flex: 1; min-height: 0; display: flex; flex-direction: column }
   .noplan .page1 { min-height: 0; height: auto }
   /* Postać na starcie (A6): film trenera albo trenerki (przód i tył) wprost na tle, bez ramki; wypełnia wolne miejsce. */
@@ -176,13 +183,13 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   @media (prefers-reduced-motion: reduce) { #hFig.rentgen .hero-fig, #hFig.rentgen::after { animation: none } #hFig.rentgen::after { display: none } }
   .page1.resuming #hFig { min-height: 160px }
   #plan, .dpage { display: flex; flex-direction: column }
-  #plan { height: calc(100dvh - 92px - env(safe-area-inset-bottom)); padding-top: 18px }
+  #plan { height: calc(var(--vh) - 92px - env(safe-area-inset-bottom)); padding-top: 18px }
   #donePage1 { min-height: calc(100dvh - 14px - 132px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; padding-bottom: 12px }
   .dpage { height: calc(100dvh - 132px - env(safe-area-inset-bottom)) }
   #donePage3 { height: auto }
   .figpage { height: auto } .figpage .garden, .figpage .views { flex: 0 1 auto }
   .figpage .views figure { display: flex; flex-direction: column; min-height: 0 }
-  .figpage .body { flex: 0 1 auto; height: auto; width: 100%; aspect-ratio: 222 / 360; max-height: max(200px, calc(100dvh - 300px - env(safe-area-inset-bottom))) }
+  .figpage .body { flex: 0 1 auto; height: auto; width: 100%; aspect-ratio: 222 / 360; max-height: max(200px, calc(var(--vh) - 300px - env(safe-area-inset-bottom))) }
   #donePage2 { height: auto; max-height: calc(100dvh - 132px - env(safe-area-inset-bottom)) } #donePage2 .fit { flex: 0 1 auto; overflow-y: auto }
   .dpage > h2:first-child { margin-top: 16px }
   #donePage3 textarea { flex: none; min-height: 140px }
@@ -320,7 +327,7 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   #fMsg:empty { display: none }
   /* Biblioteka (A7): lista na tle z cienkimi liniami, miniatury bez ramek; przewija się pełnymi wierszami. */
   #p-lib { display: flex; flex-direction: column }
-  .lib { --row: 74px; max-height: calc(92dvh - 250px); max-height: round(down, 92dvh - 250px, 74px) }
+  .lib { --row: 74px; max-height: calc(var(--vh) * .92 - 250px); max-height: round(down, var(--vh) * .92 - 250px, 74px) }
   .libq { width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); font: 400 15px var(--font); color: var(--ink) }
   .libq:focus { outline: 0; box-shadow: var(--sh), inset 0 0 0 2px var(--blue-rest) }
   .libf { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -16px 4px; padding: 0 16px 2px }
@@ -539,19 +546,19 @@ if (location.host === 'kenseikun.github.io') location.replace('https://treningap
   dialog:focus { outline: none }
   /* Arkusze od dołu (wzór A9–A13): tło aplikacji, zaokrąglona góra, uchwyt. */
   /* Pełny ekran (biblioteka, dieta, historia): okno na całą wysokość, bez zaokrągleń, menu przyklejone na dole. */
-  #sheet.full { height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: calc(100px + env(safe-area-inset-bottom)) } #sheet.full[open] { display: flex; flex-direction: column }
+  #sheet.full { height: var(--vh); max-height: var(--vh); border-radius: 0; margin: 0 auto; box-shadow: none; padding-bottom: calc(100px + env(safe-area-inset-bottom)) } #sheet.full[open] { display: flex; flex-direction: column }
   #sheet.full .sheet-head { top: -18px }
   .sheetnav[hidden] { display: none !important }
-  #sheet.full .lib { max-height: calc(100dvh - 330px); max-height: round(down, 100dvh - 330px, 74px) }
-  #sheet { background: var(--bg); color: var(--ink); border: 0; border-radius: 16px 16px 0 0; padding: 18px 16px 22px; width: min(560px, 100vw); max-width: 100vw; max-height: 92dvh; overflow-y: auto;
+  #sheet.full .lib { max-height: calc(var(--vh) - 330px); max-height: round(down, var(--vh) - 330px, 74px) }
+  #sheet { background: var(--bg); color: var(--ink); border: 0; border-radius: 16px 16px 0 0; padding: 18px 16px 22px; width: min(560px, 100vw); max-width: 100vw; max-height: calc(var(--vh) * .92); overflow-y: auto;
     margin: auto auto 0; box-shadow: 0 -10px 30px -10px rgba(15,30,40,.3) }
   #sheet::backdrop, dialog::backdrop { background: rgba(18,23,24,.38) }
-  dialog { background: var(--bg); color: var(--ink); border: 0; border-radius: var(--r-lg); padding: 18px 16px; width: min(560px, 94vw); max-height: 90dvh; overflow-y: auto; box-shadow: 0 20px 50px -20px rgba(15,30,40,.5) }
+  dialog { background: var(--bg); color: var(--ink); border: 0; border-radius: var(--r-lg); padding: 18px 16px; width: min(560px, 94vw); max-height: calc(var(--vh) * .9); overflow-y: auto; box-shadow: 0 20px 50px -20px rgba(15,30,40,.5) }
   dialog, #dlgBody { overscroll-behavior: contain } html:has(dialog[open]), html:has(dialog[open]) body { overflow: hidden }
   dialog h1 { font-size: 30px; margin: 0; flex: 1 }
   dialog h2 { margin: 6px 0 8px }
   /* Karta ćwiczenia „jak wykonać” (A8): animacja na całą szerokość wprost na tle, potem mięśnie, wskazówka trenera, kroki. */
-  #dlg[open] { display: flex; flex-direction: column; height: 92dvh; overflow: hidden; width: min(560px, 100vw); max-width: 100vw; margin: auto auto 0; border-radius: 16px 16px 0 0 }
+  #dlg[open] { display: flex; flex-direction: column; height: calc(var(--vh) * .92); overflow: hidden; width: min(560px, 100vw); max-width: 100vw; margin: auto auto 0; border-radius: 16px 16px 0 0 }
   #dlg.small[open] { height: fit-content; margin: auto; border-radius: var(--r-lg); width: min(420px, 92vw) }
   #dlg.small #dlgBody { flex: 0 1 auto }
   #tour { position: fixed; inset: 0; z-index: 20 }
