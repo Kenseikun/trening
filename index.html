@@ -200,6 +200,10 @@ wysOkna(); addEventListener('resize', wysOkna); addEventListener('load', wysOkna
   .fit { flex: 1 1 0; min-height: 0 }
   .rows { display: grid; grid-auto-rows: var(--row); max-height: 100%; max-height: round(down, 100%, var(--row)); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none }
   .rows > * { scroll-snap-align: start; min-height: 0 }
+  /* v117: spis ćwiczeń na starcie przewija się razem ze stroną. Osobne przewijanie listy (z przyciąganiem do wierszy) zajmowało prawie cały
+     ekran, więc palec na liście cofał tylko listę i powrót do góry „blokował się” (zgłoszenie 21.12). Licznik „1–6 z 11” tu niepotrzebny. */
+  #plan { height: auto !important; min-height: calc(var(--vh) - 92px - env(safe-area-inset-bottom)) } #plan .fit { flex: none }
+  #plan .rows { max-height: none; overflow: visible; scroll-snap-type: none } #plan .pos { display: none !important }
   .pos { flex: none; align-self: center; background: none; box-shadow: none; min-height: 44px; padding: 0 10px; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink2) }
   #done h2 { flex: none }
 
